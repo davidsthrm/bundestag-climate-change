@@ -1,6 +1,6 @@
 # Paper and presentation
 
-Purpose: what has to be handed in, how it is graded, how the pages are split and when things are due.
+Purpose: what has to be handed in, how it is graded, how the pages are split; due dates are GitHub milestones.
 Work items: #15 (paper), #16 (slides). `#N` = issue N of this repository.
 
 ## Format
@@ -34,12 +34,9 @@ Work items: #15 (paper), #16 (slides). `#N` = issue N of this repository.
 - The Astro app in `viz/` is only a helper for understanding the data, not the deployment.
 - Key numbers per chapter: README of the matching `results/` phase.
 
-## Dates (2026)
-- 6 Dec: draft (internal).
-- 11 Dec: dry run of the talk (internal).
-- 14 Dec: final version (internal).
-- 16 Dec: submission.
-- 17–18 Dec: talks.
+## Dates
+Only in the GitHub milestones: [Paper submitted](https://github.com/davidsthrm/bundestag-climate-change/milestone/1)
+and [Talk ready](https://github.com/davidsthrm/bundestag-climate-change/milestone/2).
 
 ## Still open with the lecturer
 - Template.
