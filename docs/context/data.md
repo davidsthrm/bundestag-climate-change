@@ -129,13 +129,16 @@ Columns below were read from the real files on 11 Nov 2026, unless marked otherw
 ## Climate-relevant sentences
 - File: `data/interim/sentences_relevant.parquet`, written by `src/02_relevance.py` (#5).
 - All 5,142,813 sentences with the columns of `sentences.parquet`, plus `relevant`,
-  `hit_klima_plain` (relevant only through the standalone word Klima), `energy`, `sceptic`,
-  `matched` (matched core terms, `;`-separated), and per speech `speech_n`, `speech_hits`,
-  `speech_share`, `main_topic`.
-- 54,664 relevant sentences (1.06 %), 0.56 % in WP15 up to 1.78 % in WP21; 2,408 main-topic speeches.
+  `hit_klima_prefix` (relevant only through the klima prefix rule), `hit_klima_plain` (only through
+  the standalone word Klima), `energy`, `sceptic`, `matched` (matched core terms, or the klima words
+  for prefix-only hits, `;`-separated), and per speech `speech_n`, `speech_hits`, `speech_share`,
+  `main_topic`.
+- 64,906 relevant sentences (1.26 %), 0.72 % in WP15 up to 2.11 % in WP21; 6,283 only through the
+  prefix rule, 4,769 only through the standalone word Klima; 3,111 main-topic speeches.
 - 7 months have no relevant sentence (small or constituent-session months): 2005-10, 2009-10,
   2012-07, 2013-10, 2015-08, 2017-10, 2021-10.
-- Tables: `results/3_data_preparation/tables/02_counts_month_party.csv`, `02_keyword_hits.csv`.
+- Tables: `results/3_data_preparation/tables/02_counts_month_party.csv`, `02_keyword_hits.csv`,
+  `02_klima_words.csv` (`word, n_sentences, rule`).
 
 ## Planned outputs (scripts are stubs)
 - `data/interim/windows_stance.parquet` (`src/03_stance.py`).
