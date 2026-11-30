@@ -126,6 +126,20 @@ Columns below were read from the real files on 11 Nov 2026, unless marked otherw
   - Some events have a start month after the export date (2026-11, 2026-12); outside the window.
   - Per-year counts (unique events per year): `results/3_data_preparation/tables/04b_disasters_per_year.csv`.
 
+## Climate-relevant sentences
+- File: `data/interim/sentences_relevant.parquet`, written by `src/02_relevance.py` (#5).
+- All 5,142,813 sentences with the columns of `sentences.parquet`, plus `relevant`,
+  `hit_klima_prefix` (relevant only through the klima prefix rule), `hit_klima_plain` (only through
+  the standalone word Klima), `energy`, `sceptic`, `matched` (matched core terms, or the klima words
+  for prefix-only hits, `;`-separated), and per speech `speech_n`, `speech_hits`, `speech_share`,
+  `main_topic`.
+- 64,891 relevant sentences (1.26 %), 0.72 % in WP15 up to 2.11 % in WP21; 6,268 only through the
+  prefix rule, 4,769 only through the standalone word Klima; 3,111 main-topic speeches.
+- 7 months have no relevant sentence (small or constituent-session months): 2005-10, 2009-10,
+  2012-07, 2013-10, 2015-08, 2017-10, 2021-10.
+- Tables: `results/3_data_preparation/tables/02_counts_month_party.csv`, `02_keyword_hits.csv`,
+  `02_klima_words.csv` (`word, n_sentences, rule`).
+
 ## Heat-related deaths (RKI)
 - Origin: RKI weekly report on heat-related mortality ("Wochenbericht zur hitzebedingten Mortalität"),
   `src/00_download.py rki`; URLs in `config/sources.yaml` (`rki_heat`). RKI terms (rki.de/legal-notice):
@@ -161,6 +175,5 @@ Columns below were read from the real files on 11 Nov 2026, unless marked otherw
   - 2026-09 has only 2 modelled weeks (report ended with week 37).
 
 ## Planned outputs (scripts are stubs)
-- `data/interim/sentences_relevant.parquet` (`src/02_relevance.py`, #5).
 - `data/interim/windows_stance.parquet` (`src/03_stance.py`).
 - `data/processed/panel_monthly.csv` (`src/06_merge.py`, #8).

@@ -87,3 +87,18 @@ Table: [README.md, "Units of analysis"](../../README.md#units-of-analysis). Valu
   contra (#3).
 - If a window contains both positions, the speaker's own position decides (PR #18).
 - Stance windows are also the unit for H1b (#3).
+
+## Relevance filter (#5)
+Details and numbers: [methods.md](methods.md#relevance-5); terms in `config/keywords_de.yaml`.
+
+- Sentence-level keyword match: lowercased text, "CO 2"/"CO₂" → "co2", substring match so compounds
+  count; `whole_word` terms (ccs) only as whole words; no lemmatiser, no fuzzy matching (PR #28).
+- Relevant = a `core` term, or any word starting with "klima" (minus `klima_prefix.exclude`, plus
+  `klima_prefix.also`), or the bare word Klima/Klimas unless the sentence has a phrase from
+  `klima_plain.exclude` (PR #28).
+- klimatisch* counts only in the listed phrases, because it is often about weather (PR #28).
+- Climate, not environment: biodiversity, Artenschutz, Umweltschutz stay out; ambiguous terms
+  (`left_out`) are left out on purpose. Energy terms and sceptic markers are flags only; core + energy
+  is a robustness variant (PR #28).
+- Quality check: precision per new term and of the prefix rule, recall on unflagged sentences;
+  labelled blind by one team member, then κ against the Claude labels (PR #28).

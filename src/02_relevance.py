@@ -1,4 +1,198 @@
 """Flag climate-relevant sentences with config/keywords_de.yaml (attention_unit in settings.yaml).
 Also flags speeches with climate as main topic (main_topic_threshold, main_topic_min_hits).
-Output: data/interim/sentences_relevant.parquet
+
+Matching: text lowercased, "co 2" / "co₂" -> "co2", then substring match of the core terms, so
+compounds match (klimaschutz -> Klimaschutzgesetz); terms in whole_word only as whole words.
+Every word starting with "klima" also counts (klima_prefix, minus its exclude list, plus its also
+list). The bare word "Klima"/"Klimas" and "Klima- und ..." count unless the sentence has a phrase
+from klima_plain.exclude. Energy terms and sceptic markers are flags only, not relevant on their own.
+
+Input : data/interim/sentences.parquet
+Output: data/interim/sentences_relevant.parquet  (all sentences + flags + speech-level columns)
+        results/3_data_preparation/tables/02_counts_month_party.csv
+        results/3_data_preparation/tables/02_keyword_hits.csv
+        results/3_data_preparation/tables/02_klima_words.csv    (every word containing "klima", with counts)
+        annotation/02_relevance_check_2.csv  (second check sample, only with --sample or if missing;
+                                             the first one, 02_relevance_check.csv, comes from commit e94dcf3)
+
+python src/02_relevance.py                # flag and write the tables
+python src/02_relevance.py --sample       # also (re)write the second check sample
+python src/02_relevance.py --summarise    # precision/recall from a marked check sample (default round 1;
+python src/02_relevance.py --summarise 2  #   round 2 = 02_relevance_check_2.csv)
 """
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+import pandas as pd
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+IN = ROOT / "data" / "interim" / "sentences.parquet"
+OUT = ROOT / "data" / "interim" / "sentences_relevant.parquet"
+TABLES = ROOT / "results" / "3_data_preparation" / "tables"
+CHECKS = {"1": ROOT / "annotation" / "02_relevance_check.csv", "2": ROOT / "annotation" / "02_relevance_check_2.csv"}
+SETTINGS = yaml.safe_load((ROOT / "config" / "settings.yaml").read_text(encoding="utf-8"))
+KEYWORDS = yaml.safe_load((ROOT / "config" / "keywords_de.yaml").read_text(encoding="utf-8"))
+
+KLIMA_PLAIN = re.compile(r"\bklimas?\b|\bklima-\s")
+KLIMA_WORD = re.compile(r"\b[\w-]*klima[\w-]*")
+BARE = {"klima", "klimas"}
+PREFIX_EXCLUDE = tuple(KEYWORDS["klima_prefix"]["exclude"])
+RECALL_KINDS = ("nonhit", "recall")  # kind prefixes of check-sample rows that are not flagged
+
+
+def any_of(terms: list[str]) -> re.Pattern:
+    return re.compile("|".join(re.escape(t) for t in terms))
+
+
+def term_pattern(term: str) -> str:
+    return rf"\b{re.escape(term)}\b" if term in KEYWORDS["whole_word"] else re.escape(term)
+
+
+CORE = re.compile("|".join(term_pattern(t) for t in KEYWORDS["core"]))
+
+
+def normalise(text: pd.Series) -> pd.Series:
+    return text.str.lower().str.replace(r"\bco\s?[2₂]", "co2", regex=True)
+
+
+def word_rule(word: str) -> str:
+    """How the klima rules treat one word that contains "klima" (parts of hyphenated words count
+    as words: eu-klimafonds -> klimafonds). Words with a core term are flagged through core anyway."""
+    w = word.strip("-")
+    if w in BARE:
+        return "bare (klima_plain rule)"
+    if CORE.search(w):
+        return "core"
+    parts = [p for p in w.split("-") if p.startswith("klima") and p not in BARE]
+    if parts:
+        return "prefix" if any(not p.startswith(PREFIX_EXCLUDE) for p in parts) else "excluded prefix"
+    if any(a in w for a in KEYWORDS["klima_prefix"]["also"]):
+        return "also"
+    # klima-cop, eu-klima: the part "klima" is a bare word, so the sentence-level plain rule applies
+    return "bare (klima_plain rule)" if any(p in BARE for p in w.split("-")) else "not counted"
+
+
+def flag(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.Series, pd.Series]:
+    norm = normalise(df["text"])
+    words = norm[norm.str.contains("klima", regex=False)].str.findall(KLIMA_WORD)
+    prefix_words = words.map(lambda ws: sorted({w.strip("-") for w in ws if word_rule(w) == "prefix"}))
+    prefix = (prefix_words.str.len() > 0).reindex(df.index, fill_value=False)
+    prefix |= norm.str.contains(any_of(KEYWORDS["klima_prefix"]["also"]))
+    core = norm.str.contains(CORE)
+    plain = (norm.str.contains(KLIMA_PLAIN)
+             & ~norm.str.contains(any_of(KEYWORDS["klima_plain"]["exclude"])))
+    df["relevant"] = core | prefix | plain
+    df["hit_klima_prefix"] = prefix & ~core
+    df["hit_klima_plain"] = plain & ~core & ~prefix
+    df["energy"] = norm.str.contains(any_of(KEYWORDS["energy"]))
+    df["sceptic"] = norm.str.contains(any_of(KEYWORDS["sceptic_markers"]))
+    df["matched"] = None
+    df.loc[core, "matched"] = norm[core].str.findall(CORE).map(lambda m: ";".join(sorted(set(m))))
+    pre = df.index[df["hit_klima_prefix"]]
+    df.loc[pre, "matched"] = [";".join(prefix_words.get(i, [])) or "klima_prefix.also" for i in pre]
+    df.loc[df["hit_klima_plain"], "matched"] = "klima"
+
+    speech = df.groupby("speech_id")["relevant"].agg(speech_n="size", speech_hits="sum")
+    speech["speech_share"] = speech["speech_hits"] / speech["speech_n"]
+    speech["main_topic"] = ((speech["speech_share"] >= SETTINGS["main_topic_threshold"])
+                            & (speech["speech_hits"] >= SETTINGS["main_topic_min_hits"]))
+    return df.join(speech, on="speech_id"), norm, words
+
+
+def tables(df: pd.DataFrame, norm: pd.Series, words: pd.Series) -> None:
+    TABLES.mkdir(parents=True, exist_ok=True)
+    speeches = df.drop_duplicates("speech_id")
+    counts = df.groupby(["month", "party"], dropna=False).agg(
+        n_sentences=("relevant", "size"), n_relevant=("relevant", "sum"))
+    counts["share"] = (counts["n_relevant"] / counts["n_sentences"]).round(5)
+    counts = counts.join(speeches.groupby(["month", "party"], dropna=False).agg(
+        n_speeches=("speech_id", "size"), n_main_topic=("main_topic", "sum")))
+    counts.reset_index().to_csv(TABLES / "02_counts_month_party.csv", index=False)
+
+    rows = [{"group": g, "term": t, "n_sentences": int(norm.str.contains(term_pattern(t)).sum())}
+            for g in ("core", "energy", "sceptic_markers") for t in KEYWORDS[g]]
+    rows.append({"group": "klima_prefix", "term": "klima*", "n_sentences": int(df["hit_klima_prefix"].sum())})
+    rows.append({"group": "klima_plain", "term": "klima", "n_sentences": int(df["hit_klima_plain"].sum())})
+    pd.DataFrame(rows).to_csv(TABLES / "02_keyword_hits.csv", index=False)
+
+    # sentences per word (a sentence counts once per word), for the word list on the slides
+    per_word = words.map(lambda ws: {w.strip("-") for w in ws}).explode().dropna().value_counts()
+    klima_words = per_word.rename_axis("word").reset_index(name="n_sentences")
+    klima_words["rule"] = klima_words["word"].map(word_rule)
+    klima_words.to_csv(TABLES / "02_klima_words.csv", index=False)
+
+
+def check_sample(df: pd.DataFrame, norm: pd.Series) -> None:
+    """Second check sample: precision per new term and of the prefix rule; recall in groups of
+    unflagged sentences where missed climate sentences are likely."""
+    seed, s = SETTINGS["relevance_sample_seed"], SETTINGS
+    only_rule = ~df["hit_klima_prefix"] & ~df["hit_klima_plain"]
+    parts = []
+    for term in s["relevance_sample2_terms"]:
+        only = df[only_rule & (df["matched"] == term)]  # flagged through this term alone
+        parts.append(only.sample(min(len(only), s["relevance_sample2_per_term"]), random_state=seed)
+                     .assign(kind=f"term: {term}"))
+    parts.append(df[df["hit_klima_prefix"]].sample(s["relevance_sample2_prefix"], random_state=seed)
+                 .assign(kind="klima_prefix"))
+    unflagged = ~df["relevant"]
+    groups = {"left_out": norm.str.contains(any_of(KEYWORDS["left_out"])),
+              "energy": df["energy"], "main_topic": df["main_topic"]}
+    taken = pd.Series(False, index=df.index)  # groups are disjoint, first one in settings order wins
+    for name, n in s["relevance_sample2_recall"].items():
+        pool = df[unflagged & groups[name] & ~taken]
+        taken |= groups[name]
+        parts.append(pool.sample(min(n, len(pool)), random_state=seed).assign(kind=f"recall: {name}"))
+    sample = pd.concat(parts).sample(frac=1, random_state=seed)  # mixed, so kind is not obvious
+    sample["id"] = sample["speech_id"].astype(str) + "_" + sample["seq_no"].astype(str)
+    sample["is_climate"] = ""
+    sample[["id", "lp", "kind", "matched", "text", "is_climate"]].to_csv(CHECKS["2"], index=False)
+    print(f"wrote {CHECKS['2'].relative_to(ROOT)}: {len(sample)} sentences "
+          f"({sample['kind'].value_counts().to_dict()})")
+
+
+def summarise(round_: str) -> None:
+    check = CHECKS[round_]
+    s = pd.read_csv(check)
+    if s["is_climate"].isna().any():
+        sys.exit(f"{s['is_climate'].isna().sum()} rows in {check.relative_to(ROOT)} are not marked yet (1/0)")
+    flagged = s[~s["kind"].str.startswith(RECALL_KINDS)]
+    out = pd.concat([
+        s.groupby("kind")["is_climate"].agg(n="size", climate_share="mean"),
+        flagged.groupby("lp")["is_climate"].agg(n="size", climate_share="mean").rename(lambda lp: f"lp {lp}"),
+        pd.DataFrame({"n": [len(flagged)], "climate_share": [flagged["is_climate"].mean()]}, index=["all flagged"]),
+    ]).round(3)
+    out.index.name = "subset"
+    name = "02_relevance_check_summary.csv" if round_ == "1" else f"02_relevance_check_{round_}_summary.csv"
+    out.to_csv(TABLES / name)
+    print(out.to_string())
+    print("\nprecision = climate_share of the flagged kinds / all flagged; for nonhit / recall: ..., "
+          "climate_share = missed climate sentences among unflagged sentences")
+
+
+def main() -> None:
+    if "--summarise" in sys.argv:
+        rest = sys.argv[sys.argv.index("--summarise") + 1:]
+        return summarise(rest[0] if rest else "1")
+    df = pd.read_parquet(IN)
+    df, norm, words = flag(df)
+    df.to_parquet(OUT, index=False)
+    tables(df, norm, words)
+    if "--sample" in sys.argv or not CHECKS["2"].exists():
+        check_sample(df, norm)
+
+    speeches = df.drop_duplicates("speech_id")
+    print(f"wrote {OUT.relative_to(ROOT)}: {len(df):,} sentences, {df['relevant'].sum():,} relevant "
+          f"({df['relevant'].mean():.2%}), of these {df['hit_klima_prefix'].sum():,} only via the klima prefix, "
+          f"{df['hit_klima_plain'].sum():,} only via 'klima'")
+    print(f"main-topic speeches: {speeches['main_topic'].sum():,} of {len(speeches):,}")
+    print("relevant share per term:", df.groupby("lp")["relevant"].mean().round(4).to_dict())
+    months = df.groupby("month")["relevant"].sum()
+    print("months without hits:", list(months[months == 0].index))
+
+
+if __name__ == "__main__":
+    main()
