@@ -266,7 +266,7 @@ klimagesetze,12,prefix
 klimaanpassungen,12,core
 klimaanpassungsmanager,12,core
 klimakanzler,12,prefix
-klima-raf,12,not counted
+klima-raf,12,bare (klima_plain rule)
 klimaextremismus,12,prefix
 klimaschutzregime,11,core
 meinungsklima,11,not counted
@@ -301,14 +301,14 @@ bundes-klimaschutzgesetzes,10,core
 klimaneutralem,10,core
 klimaresilienter,10,prefix
 klimaproteste,10,prefix
-klima-cop,10,not counted
+klima-cop,10,bare (klima_plain rule)
 klimafeindlich,9,prefix
 klimaschutzaspekten,9,core
 klimakosten,9,prefix
 klimaschutzmittel,9,core
 klimapakt,9,prefix
 klimabericht,9,prefix
-eu-klima,9,not counted
+eu-klima,9,bare (klima_plain rule)
 klimaschützenden,9,prefix
 klimatisierten,9,excluded prefix
 un-klimaverhandlungen,9,prefix
@@ -341,7 +341,7 @@ stallklima,8,not counted
 un-klimagipfel,8,core
 autoklimaanlagen,8,not counted
 klimafreundlichste,8,core
-klimatechnik,8,prefix
+klimatechnik,8,excluded prefix
 klimainvestitionen,8,prefix
 klimaschutzstandards,8,core
 klimastandards,8,prefix
@@ -384,7 +384,7 @@ klimazölle,7,prefix
 klimaleistungen,7,prefix
 klimaanpassungsstrategien,7,core
 klimakrisen,7,core
-klima-voodoo,7,not counted
+klima-voodoo,7,bare (klima_plain rule)
 klimakoalition,7,prefix
 klimaausschuss,7,prefix
 klimaschutzleistungen,6,core
@@ -405,7 +405,7 @@ klimaschonendes,6,prefix
 klimagelder,6,prefix
 klimaskeptiker,6,prefix
 klimaneutralisierung,6,core
-klima-allianz,6,not counted
+klima-allianz,6,bare (klima_plain rule)
 klimaschutzvertrag,6,core
 klimaschutzministeriums,6,core
 klimaresistente,6,prefix
@@ -505,7 +505,7 @@ klimaschutzdebatten,4,core
 klimaschutzoffensive,4,core
 klimanutzen,4,prefix
 klimaretterin,4,prefix
-klima-kanzlerin,4,not counted
+klima-kanzlerin,4,bare (klima_plain rule)
 klimaschutzpolitisch,4,core
 klimaverträglichste,4,prefix
 weltklimakrise,4,core
@@ -514,7 +514,7 @@ klimabremser,4,prefix
 klimaforschern,4,prefix
 klimabeschlüssen,4,prefix
 klimabedingt,4,prefix
-klima-schutz,4,not counted
+klima-schutz,4,bare (klima_plain rule)
 diskussionsklima,4,not counted
 fahrzeugklimaanlagen,4,not counted
 pkw-klimaanlagen,4,excluded prefix
@@ -527,7 +527,7 @@ klimasteuern,4,prefix
 klimainitiativen,4,prefix
 klimaschutzgipfel,4,core
 klimaministerin,4,prefix
-klima-aktionsprogramm,4,not counted
+klima-aktionsprogramm,4,bare (klima_plain rule)
 klimarisikoversicherung,4,prefix
 klimaangepasster,4,prefix
 klimaschutz-aktionsprogramm,4,core
@@ -547,7 +547,7 @@ klimahysterikern,4,prefix
 klimajugend,4,prefix
 debattenklima,4,not counted
 klimaneutralitätsnetz,4,core
-klima-sozialfonds,4,not counted
+klima-sozialfonds,4,bare (klima_plain rule)
 klimaschutzministers,4,core
 klimareligiösen,4,prefix
 klimabürokratie,4,prefix
@@ -629,10 +629,10 @@ klimaschutzbilanz,3,core
 klimagipfeln,3,core
 klimaschutzbremser,3,core
 klimafeindlichen,3,prefix
-klimatechnisch,3,prefix
+klimatechnisch,3,excluded prefix
 klimaschutzaktionsplan,3,core
 klimaschutz-index,3,core
-klima-risiko-index,3,not counted
+klima-risiko-index,3,bare (klima_plain rule)
 klimatologischen,3,prefix
 klimazug,3,prefix
 klimademo,3,prefix
@@ -703,7 +703,7 @@ klimasozialplan,3,prefix
 klimaquatsch,3,prefix
 klimakirchentag,3,prefix
 klimamanipulation,3,prefix
-klima-turbo,3,not counted
+klima-turbo,3,bare (klima_plain rule)
 konsumklimaindikator,2,not counted
 kfw-klimaschutzfonds,2,core
 klimaschutzaktivitäten,2,core
@@ -745,7 +745,7 @@ klimainitiative,2,prefix
 weltklimaretter,2,also
 klimaschutzaufgaben,2,core
 klimaschutzorientierte,2,core
-klima-gau,2,not counted
+klima-gau,2,bare (klima_plain rule)
 klimafrevel,2,prefix
 klimaforschungsinitiative,2,prefix
 klimakongress,2,prefix
@@ -763,7 +763,7 @@ klimazerstörenden,2,prefix
 klimahandwerks,2,prefix
 klimaqueen,2,prefix
 klimaschutzkonzepten,2,core
-klima-queen,2,not counted
+klima-queen,2,bare (klima_plain rule)
 klimaschutzstudie,2,core
 klimagift,2,prefix
 klimarelevanter,2,prefix
@@ -803,13 +803,13 @@ un-klimasekretariat,2,prefix
 antiklimakanzlerin,2,not counted
 klimaschutzkommission,2,core
 un-klimagipfels,2,core
-klima-aktionsplan,2,not counted
+klima-aktionsplan,2,bare (klima_plain rule)
 klimaak-tionsprogramm,2,prefix
 klimapoli-tik,2,prefix
 klimareserve,2,prefix
 superklimagasen,2,not counted
 klimaschutzministerin,2,core
-klima-uhr,2,not counted
+klima-uhr,2,bare (klima_plain rule)
 co2-klimaanlagen,2,core
 klimawandelbedingten,2,core
 klimakompetenzzentren,2,prefix
@@ -837,7 +837,7 @@ klimabeiträgen,2,prefix
 klimageldern,2,prefix
 klimamitteln,2,prefix
 klimaforschungsbereich,2,prefix
-klima-konsortium,2,not counted
+klima-konsortium,2,bare (klima_plain rule)
 klimaskeptisches,2,prefix
 klimasubventionen,2,prefix
 klimaschutzkabinett,2,core
@@ -892,7 +892,7 @@ klimastabil,2,prefix
 klimadeichen,2,prefix
 klimaleugnerischen,2,prefix
 klimadiskurs,2,prefix
-klima-geschichte,2,not counted
+klima-geschichte,2,bare (klima_plain rule)
 klimavorreiter,2,prefix
 klimapaktes,2,prefix
 klimasektierer,2,prefix
@@ -906,7 +906,7 @@ klimavertagungsprogramm,2,prefix
 klimastreiks,2,prefix
 klimapfad,2,prefix
 klimaneutralitätshaus,2,core
-klima-beschluss,2,not counted
+klima-beschluss,2,bare (klima_plain rule)
 klimakooperation,2,prefix
 klimaschutzmanager,2,core
 klimasünde,2,prefix
@@ -917,7 +917,7 @@ klimabeauftragten,2,prefix
 klimakanzlers,2,prefix
 klimadeiche,2,prefix
 klimaextremist,2,prefix
-klimatechniker,2,prefix
+klimatechniker,2,excluded prefix
 klimazone,2,prefix
 klimaleugnerlobby,2,prefix
 klimarisikoanalysen,2,prefix
@@ -972,7 +972,7 @@ klimaschutzgelder,2,core
 klimaschmutz,2,prefix
 klimakollektivismus,2,prefix
 klimaglauben,2,prefix
-eu-klima-sozialfonds,2,not counted
+eu-klima-sozialfonds,2,bare (klima_plain rule)
 klimaklau,2,prefix
 klimaklientel,2,prefix
 klimagott,2,prefix
@@ -1019,7 +1019,7 @@ klimagutschriften,1,prefix
 klimaschutzprotokolls,1,core
 klimaschutzpro-blem,1,core
 klimaschutz-regime,1,core
-klima-taskforce,1,not counted
+klima-taskforce,1,bare (klima_plain rule)
 csu-klimaschutzziele,1,core
 eu-klimaschutzregime,1,core
 klimagefahren,1,prefix
@@ -1055,8 +1055,8 @@ klimazoll,1,prefix
 klimagaseinsparungen,1,prefix
 klimaverschiebungen,1,prefix
 klimaschutznotwendigkeiten,1,core
-klima-plänen,1,not counted
-klima-verantwortung,1,not counted
+klima-plänen,1,bare (klima_plain rule)
+klima-verantwortung,1,bare (klima_plain rule)
 acare2020-klimaschutzzielen,1,core
 klimaschutzpolitiken,1,core
 forschungsklimas,1,not counted
@@ -1097,7 +1097,7 @@ klimareports,1,prefix
 treibhausklima,1,not counted
 klimaschutzkonvention,1,core
 klimapolitiken,1,core
-klima-fossil,1,not counted
+klima-fossil,1,bare (klima_plain rule)
 depressionsklima,1,not counted
 klimaschutzanregungen,1,core
 klimaignoranten,1,prefix
@@ -1107,8 +1107,8 @@ klimaschutzeffizienztechnologien,1,core
 klimaschutzberater,1,core
 klimaschutzeffektes,1,core
 klimakillerkohle,1,prefix
-klimaschutztaten,1,core
 klimaschutzworten,1,core
+klimaschutztaten,1,core
 schönwetterklimaschutz,1,core
 klimakurses,1,prefix
 klimaschutzvorteil,1,core
@@ -1140,7 +1140,7 @@ klimaschutzblockierer,1,core
 klimaschutzwidrig,1,core
 klimaunfreundlich,1,prefix
 klimainstitut,1,prefix
-klima-freundliche,1,not counted
+klima-freundliche,1,bare (klima_plain rule)
 klimagaszoll,1,prefix
 klimaankündigungen,1,prefix
 klimabewusstes,1,prefix
@@ -1152,20 +1152,20 @@ klimagaskonzentrationen,1,prefix
 un-klimaabkommen,1,core
 un-klimaschutzabkommen,1,core
 klimaschutzanspruch,1,core
-klima-tischen,1,not counted
+klima-tischen,1,bare (klima_plain rule)
 autoklimaanlagenwelt,1,not counted
-klima-neutralen,1,not counted
+klima-neutralen,1,bare (klima_plain rule)
 klimakurve,1,prefix
 un-klimaprozess,1,prefix
-klima-komitees,1,not counted
+klima-komitees,1,bare (klima_plain rule)
 klimaschutzfinanzierungen,1,core
 eu-klimaschutzzieles,1,core
 klimaschutzfreundliche,1,core
 nrw-klimaschutzkommune,1,core
-klimakammern,1,prefix
-klima-küche,1,not counted
+klimakammern,1,excluded prefix
+klima-küche,1,bare (klima_plain rule)
 riesenklimakiller,1,not counted
-klima-fußabdruck,1,not counted
+klima-fußabdruck,1,bare (klima_plain rule)
 un-klimagipfeln,1,core
 klimarahmenübereinkommens,1,prefix
 klimafinanzierungsarchitektur,1,core
@@ -1180,12 +1180,12 @@ klimaroadmap,1,prefix
 30-prozent-klimaziels,1,core
 klimaanlagensysteme,1,excluded prefix
 kohlendioxid-klimaanlagen,1,core
-klima-bedingte,1,not counted
+klima-bedingte,1,bare (klima_plain rule)
 klimaanpas-sung,1,prefix
 klimaschutzfinanzhilfen,1,core
 klimaschutzoption,1,core
 klimaabläufe,1,prefix
-klima-ziele,1,not counted
+klima-ziele,1,bare (klima_plain rule)
 klimaverhältnissen,1,prefix
 klimaschutztauglich,1,core
 klimaverschmutzer,1,prefix
@@ -1196,8 +1196,8 @@ klimaschutzregelungen,1,core
 klimaschutzvorstellungen,1,core
 klimaschäd-liche,1,prefix
 klimaverhältnisse,1,prefix
-wald-klima-fonds,1,not counted
-klima-gerecht,1,not counted
+wald-klima-fonds,1,bare (klima_plain rule)
+klima-gerecht,1,bare (klima_plain rule)
 klimakomponenten,1,prefix
 klimazerstörende,1,prefix
 klimabeeinflussung,1,prefix
@@ -1209,21 +1209,21 @@ klimaschutzparagrafen,1,core
 klimaphrasen,1,prefix
 klimagesetzgebung,1,prefix
 klimaini-tiativen,1,prefix
-klima-kompensation,1,not counted
-klima-neutrale,1,not counted
+klima-kompensation,1,bare (klima_plain rule)
+klima-neutrale,1,bare (klima_plain rule)
 klimaschutz-pfad,1,core
 skandalklima,1,not counted
 klimaschutzforderungen,1,core
 klimaschutzsiedlung,1,core
 klimatauglich,1,prefix
-klima-bilanzen,1,not counted
+klima-bilanzen,1,bare (klima_plain rule)
 klimaschutzanträgen,1,core
 klimaschutzproblems,1,core
 30-prozent-eu-klimaziel,1,core
 bottom-up-klimaschutz,1,core
 klimabeobachtung,1,prefix
 klimaschutzverträglichkeit,1,core
-klima-politik,1,not counted
+klima-politik,1,bare (klima_plain rule)
 klimanation,1,prefix
 klimazeuginnen,1,prefix
 klimaschiene,1,prefix
@@ -1240,10 +1240,10 @@ klimaschutzsteuer,1,core
 klimapolizei,1,prefix
 weltklimaschutzabkommen,1,core
 klimaschutzdialog,1,core
-klima-wohngeldes,1,not counted
-klima-bafög,1,not counted
-klima-kindergeld,1,not counted
-klima-essensgeld,1,not counted
+klima-wohngeldes,1,bare (klima_plain rule)
+klima-bafög,1,bare (klima_plain rule)
+klima-kindergeld,1,bare (klima_plain rule)
+klima-essensgeld,1,bare (klima_plain rule)
 klimawandelleugnerin,1,core
 klimaschutztreiber,1,core
 klimafreundlicheres,1,core
@@ -1276,7 +1276,7 @@ klimaschutzförderung,1,core
 vn-klimagipfel,1,core
 beratungsklimas,1,not counted
 ifo-wirtschaftsklimaindex,1,not counted
-klima-abkommen,1,not counted
+klima-abkommen,1,bare (klima_plain rule)
 klimaaktionsprogramms,1,prefix
 misstrauensklima,1,not counted
 klimabezogener,1,prefix
@@ -1297,9 +1297,9 @@ frankenstein-klimaingenieuren,1,prefix
 klimaschutz--aktionsplan,1,core
 klimaschutztermine,1,core
 klimaschutzrelevante,1,core
-klima-bündnis,1,not counted
+klima-bündnis,1,bare (klima_plain rule)
 klimagespräche,1,prefix
-eu-2030-klima-und-energiepaket,1,not counted
+eu-2030-klima-und-energiepaket,1,bare (klima_plain rule)
 klimapolitikerinnen,1,core
 welt-klimarat,1,prefix
 klimaposition,1,prefix
@@ -1319,19 +1319,19 @@ klimazerstörerischen,1,prefix
 klimaerwärmend,1,prefix
 klimaaktivitäten,1,prefix
 klimaschutzblockiererin,1,core
-klima-zielen,1,not counted
+klima-zielen,1,bare (klima_plain rule)
 klimaregionen,1,prefix
 klimabelastender,1,prefix
 klimasondergipfels,1,prefix
-klima-anpassungsmaßnahmen,1,not counted
+klima-anpassungsmaßnahmen,1,bare (klima_plain rule)
 weltklimasystems,1,also
 klimaschonenderen,1,prefix
 ban-ki-moon-klimagipfel,1,core
 eu-klimaschutzpolitik,1,core
 klimaschutzversprechen,1,core
-klima-schutzplan,1,not counted
+klima-schutzplan,1,bare (klima_plain rule)
 klimaaktionspro-gramm,1,prefix
-klima-gerechtigkeit,1,not counted
+klima-gerechtigkeit,1,bare (klima_plain rule)
 2-grad-klimaziel,1,core
 klimaschutzabgaben,1,core
 klimaschutzgedanken,1,core
@@ -1349,7 +1349,7 @@ klimaunfreundliche,1,prefix
 klimawandelinduzierte,1,core
 klimastabilisator,1,prefix
 klimarevolution,1,prefix
-klima-wischiwaschi,1,not counted
+klima-wischiwaschi,1,bare (klima_plain rule)
 klimazielzusagen,1,core
 klimavertriebene,1,prefix
 klimasachstandsbericht,1,prefix
@@ -1357,7 +1357,7 @@ klimaschutz-erreichungs-überprüfungs-gesetz,1,core
 klimaschutzelement,1,core
 klimaschutzfreundlicher,1,core
 un-klimafonds,1,prefix
-klima-finanzierung,1,not counted
+klima-finanzierung,1,bare (klima_plain rule)
 investi-tionsklima,1,not counted
 un-klimarats,1,prefix
 klimawandelopfern,1,core
@@ -1370,7 +1370,7 @@ klimaanpassungsprogramme,1,core
 klimareporte,1,prefix
 klimaschutz-politik,1,core
 klimaaktionsprogramme,1,prefix
-klima-aktionsplans,1,not counted
+klima-aktionsplans,1,bare (klima_plain rule)
 klimaschutzfinanzierungsministerium,1,core
 klimafinanztransfers,1,prefix
 klimasauerei,1,prefix
@@ -1397,8 +1397,8 @@ weltklimavertrages,1,also
 klimaparlamentarier,1,prefix
 klimagasneutral,1,prefix
 klimaschmutzplan,1,prefix
-pentagon-klima-report,1,not counted
-klima-politikerin,1,not counted
+pentagon-klima-report,1,bare (klima_plain rule)
+klima-politikerin,1,bare (klima_plain rule)
 klimaerklärung,1,prefix
 energetisch-klimaneu-tralen,1,prefix
 klimaforschungsinstituten,1,prefix
@@ -1447,7 +1447,7 @@ praxisklimaschützer,1,not counted
 co2-klimareduktion,1,core
 klimarettungsmaßnahmen,1,prefix
 eu-klimazieles,1,core
-klima-panel,1,not counted
+klima-panel,1,bare (klima_plain rule)
 klimaschutzerkenntnisse,1,core
 klimazuschüssen,1,prefix
 klimapositiven,1,prefix
@@ -1465,7 +1465,7 @@ klimaschädlicheres,1,core
 klimaprophetin,1,prefix
 klimaleugners,1,prefix
 klimaaskese,1,prefix
-klima-ag,1,not counted
+klima-ag,1,bare (klima_plain rule)
 klimarisiko,1,prefix
 klimacomputermodellen,1,prefix
 klimaanpassungsfonds,1,core
@@ -1491,8 +1491,8 @@ klimaratspräsidentschaft,1,prefix
 klimaschutzberichten,1,core
 klimaschutzvorschlägen,1,core
 klimaschutzklauseln,1,core
-klima-universität,1,not counted
-klima-uni,1,not counted
+klima-universität,1,bare (klima_plain rule)
+klima-uni,1,bare (klima_plain rule)
 co2-klimareligion,1,core
 klimasonderschule,1,prefix
 klimaleistung,1,prefix
@@ -1515,22 +1515,22 @@ klimagerechtigkeitsgründen,1,core
 weltklimaerhitzung,1,also
 klimaaufzeichnungen,1,prefix
 klimakaiser,1,prefix
-klimatechnische,1,prefix
+klimatechnische,1,excluded prefix
 klimaleugnerin,1,prefix
 klimaschutzlücken,1,core
 klimareaktionen,1,prefix
 klimaparadies,1,prefix
 klimaschutz-sofortmaßnahmen-programms,1,core
 klimagrenzwerte,1,prefix
-klimaschutzberichte,1,core
 un-klimaberichte,1,prefix
+klimaschutzberichte,1,core
 klimaängsten,1,prefix
 klimawandelskeptizismus,1,core
 eu-klimavorschriften,1,prefix
 klimastreikbewegung,1,prefix
 klimaschutzgesetzespaket,1,core
 klimaterror,1,prefix
-klima-ranger,1,not counted
+klima-ranger,1,bare (klima_plain rule)
 klimafitte,1,prefix
 klimateil,1,prefix
 klimaanleihen,1,prefix
@@ -1550,9 +1550,9 @@ klimatisch-politisch,1,excluded prefix
 klimaschutzjahre,1,core
 eu-klimagesetz,1,prefix
 klimaschutzänderungsgesetzes,1,core
-klima-gulag,1,not counted
+klima-gulag,1,bare (klima_plain rule)
 klimakonsensen,1,prefix
-klima-fiktion,1,not counted
+klima-fiktion,1,bare (klima_plain rule)
 klimaexpertinnen,1,prefix
 klimarealismus,1,prefix
 klimaschutzsektor,1,core
@@ -1608,7 +1608,7 @@ klimapraktiker,1,prefix
 klimafinanzzusagen,1,prefix
 klimaverantwortlichen,1,prefix
 klimaalarm,1,prefix
-klima-index,1,not counted
+klima-index,1,bare (klima_plain rule)
 klimafreund,1,prefix
 klimakapitel,1,prefix
 klimahetze,1,prefix
@@ -1626,11 +1626,11 @@ klimaritter,1,prefix
 klimainnovationsland,1,prefix
 klimaforschungs-rahmenprogramm,1,prefix
 klimaeckpunkte,1,prefix
-groko-klimas,1,not counted
+groko-klimas,1,bare (klima_plain rule)
 klimaaktionismus,1,prefix
-klima-monitoringbericht,1,not counted
+klima-monitoringbericht,1,bare (klima_plain rule)
 klimagünstigsten,1,prefix
-klima-impacts,1,not counted
+klima-impacts,1,bare (klima_plain rule)
 klimavertriebenen,1,prefix
 klimaherausforderung,1,prefix
 klimafunktionen,1,prefix
@@ -1661,7 +1661,7 @@ klimakinos,1,prefix
 klimazweifler,1,prefix
 klimakatastrophenhölle,1,core
 fast-klimamilliardär,1,prefix
-klima-religion,1,not counted
+klima-religion,1,bare (klima_plain rule)
 klimapanikpolitik,1,prefix
 klimakarawane,1,prefix
 klimaschutzjugend,1,core
@@ -1670,10 +1670,10 @@ klimathematik,1,prefix
 klimaabdruck,1,prefix
 klimaausstoß,1,prefix
 klimasünderin,1,prefix
-klima-maut,1,not counted
+klima-maut,1,bare (klima_plain rule)
 klimaschutzhauses,1,core
 klimavertrages,1,prefix
-klima-greta,1,not counted
+klima-greta,1,bare (klima_plain rule)
 klimaschutzverordnung,1,core
 klimazerstörer,1,prefix
 klimaschutzindustrie,1,core
@@ -1696,7 +1696,7 @@ klimaschänder,1,prefix
 klimakompass,1,prefix
 klimaneutralitätspfad,1,core
 klimawerkern,1,prefix
-klima-geschwafel,1,not counted
+klima-geschwafel,1,bare (klima_plain rule)
 klimaparade,1,prefix
 klimaschamane,1,prefix
 klimaschutzstudien,1,core
@@ -1725,22 +1725,22 @@ klimajoch,1,prefix
 klimaschutzgebotes,1,core
 menschgemachter-klimawandel-ideologie,1,core
 klimaschutzprämie,1,core
-klima-updates,1,not counted
+klima-updates,1,bare (klima_plain rule)
 csu-klimapolitik,1,core
 klimaschutz-update,1,core
 klimaknechtschaft,1,prefix
 klimaschutzknechtschaft,1,core
 klimaschutzinvestitionsprämie,1,core
-klima-krediteʼ,1,not counted
+klima-krediteʼ,1,bare (klima_plain rule)
 klimawandelhysterie,1,core
-moral-klima-ansätzen,1,not counted
+moral-klima-ansätzen,1,bare (klima_plain rule)
 klimaschutzurteil,1,core
 klimaignoranz,1,prefix
 klimarettungsideologie,1,prefix
 klimawahngesetz,1,prefix
 klimaschutzzielvorgaben,1,core
 5-grad-klimaschutzpfad,1,core
-klima-kids,1,not counted
+klima-kids,1,bare (klima_plain rule)
 klimaschutzrichtlinien,1,core
 klimaersatzreligion,1,prefix
 klimaumbrüche,1,prefix
@@ -1751,8 +1751,8 @@ akklimatisierung,1,not counted
 klimaperiode,1,prefix
 klimaleugnerinnen,1,prefix
 klimashow,1,prefix
-klimapartys,1,prefix
 klimaschickeria,1,prefix
+klimapartys,1,prefix
 klimaschutzrechtliche,1,core
 klimasofortprogrammen,1,prefix
 klimareligionen,1,prefix
@@ -1766,7 +1766,7 @@ klimaschutzkommissar,1,core
 klimahöllenprophezeiung,1,prefix
 klimaschutzmoratorium,1,core
 klimaschädigendes,1,prefix
-klima-zertifikate,1,not counted
+klima-zertifikate,1,bare (klima_plain rule)
 klimaschutzausgleichsprojekte,1,core
 klimareligiöse,1,prefix
 klimapseudowissenschaftlern,1,prefix
@@ -1797,7 +1797,7 @@ klimarettungsziele,1,prefix
 klimawahnauflagen,1,prefix
 klimaextreme,1,prefix
 split-klimaanlagen,1,excluded prefix
-klima-apokalypse,1,not counted
+klima-apokalypse,1,bare (klima_plain rule)
 weltklimakatastrophe,1,core
 klimawirtschaft,1,prefix
 klimainstruments,1,prefix
@@ -1808,7 +1808,7 @@ klimaspinnern,1,prefix
 co2-klimaanpassung,1,core
 klimafeministischen,1,prefix
 klimanegativen,1,prefix
-klima-voodoo-sekte,1,not counted
+klima-voodoo-sekte,1,bare (klima_plain rule)
 klimakredite,1,prefix
 klimasektor,1,prefix
 klimaredaktion,1,prefix
@@ -1841,7 +1841,7 @@ klimaerfahrene,1,prefix
 klimafolgenanpassungen,1,core
 klimainduzierte,1,prefix
 klimaverbänden,1,prefix
-klima-und-transformations-sondervermögen,1,not counted
+klima-und-transformations-sondervermögen,1,bare (klima_plain rule)
 klimadesaster,1,prefix
 klimakatastrophenschutz,1,core
 klimaprüfstand,1,prefix
@@ -1853,7 +1853,7 @@ klimaregularien,1,prefix
 klimafundamentalisten,1,prefix
 klimaebene,1,prefix
 klimaeinsparungsmaßnahmen,1,prefix
-wohnkosten-klima-dilemma,1,not counted
+wohnkosten-klima-dilemma,1,bare (klima_plain rule)
 klimaentscheid,1,prefix
 klimaindustrien,1,prefix
 klimaräte,1,prefix
@@ -1910,10 +1910,10 @@ klimabüro,1,prefix
 ard-klimaexperten,1,prefix
 klimazirkus,1,prefix
 klimaforschungsschiff,1,prefix
-klima-milliarden,1,not counted
+klima-milliarden,1,bare (klima_plain rule)
 klimaschutz-co2-ideologie,1,core
 klimaanfällig,1,prefix
-klima-team,1,not counted
+klima-team,1,bare (klima_plain rule)
 klimaaußenschutzpolitikstrategie,1,prefix
 klimaverwirrten,1,prefix
 klimasumpf,1,prefix
@@ -1921,8 +1921,8 @@ klimarummelplatz,1,prefix
 klimaschutzreform,1,core
 klimaorientierte,1,prefix
 klimabemühungen,1,prefix
-klima-ngos,1,not counted
 klimaweltuntergang,1,prefix
+klima-ngos,1,bare (klima_plain rule)
 klimaprotestes,1,prefix
 klimaktivistinnen,1,prefix
 klimakatastrophenlagen,1,core
@@ -1940,10 +1940,10 @@ klimaextremistische,1,prefix
 klimamillionäre,1,prefix
 klimarebellion,1,prefix
 klimakriminelle,1,prefix
-klima-extremismus,1,not counted
+klima-extremismus,1,bare (klima_plain rule)
 klimaaktionen,1,prefix
 klimaschutzaktivisten,1,core
-klimageräten,1,prefix
+klimageräten,1,excluded prefix
 klimatisierungsleistung,1,excluded prefix
 unionsklimaschutzgesetz,1,core
 klimaschutzförderlichen,1,core
@@ -1958,7 +1958,7 @@ klimasʼ,1,prefix
 klimaresilienzprüfung,1,prefix
 akklimatisieren,1,not counted
 klimaradikalisierung,1,prefix
-klima-expertenrat,1,not counted
+klima-expertenrat,1,bare (klima_plain rule)
 klimaboot,1,prefix
 klimaaktive,1,prefix
 klimavorreiterprojekte,1,prefix
@@ -1972,11 +1972,11 @@ klimaschutz-programm,1,core
 klimaschutzfolgenbereinigung,1,core
 klimaneutraleren,1,core
 klimaartikel,1,prefix
-klima-bauprogramm,1,not counted
+klima-bauprogramm,1,bare (klima_plain rule)
 klimawarnung,1,prefix
 klimaanpassungsnetzwerke,1,core
 klimawandelfolgen,1,core
-klima-staatssekretärin,1,not counted
+klima-staatssekretärin,1,bare (klima_plain rule)
 klimaschutzanpassungen,1,core
 klimatismus,1,prefix
 klimakultes,1,prefix
@@ -1993,10 +1993,10 @@ klimamaßnahme,1,prefix
 klimaurteils,1,prefix
 klimasozialistischer,1,prefix
 klimamumpitz,1,prefix
-klima-urteil,1,not counted
+klima-urteil,1,bare (klima_plain rule)
 klimadogmatismus,1,prefix
 klimakampftruppen,1,prefix
-klima-sozialplan,1,not counted
+klima-sozialplan,1,bare (klima_plain rule)
 klimarettungswahn,1,prefix
 klimaner,1,prefix
 klimaantrags,1,prefix
@@ -2034,7 +2034,7 @@ klimasparhaushalt,1,prefix
 klimaträume,1,prefix
 klimaimperialismus,1,prefix
 klimaschädigend,1,prefix
-klima-sachverständigenrat,1,not counted
+klima-sachverständigenrat,1,bare (klima_plain rule)
 klimaorganisationen,1,prefix
 klimamärchen,1,prefix
 klimacamps,1,prefix
@@ -2049,13 +2049,13 @@ klimaflügel,1,prefix
 klimamodifikationen,1,prefix
 klimaphysik,1,prefix
 antiklimakampagne,1,not counted
-klima-kurs,1,not counted
+klima-kurs,1,bare (klima_plain rule)
+klima-expertinnen,1,bare (klima_plain rule)
 klimadiplomatisches,1,prefix
-klima-expertinnen,1,not counted
 klimaschutzirrsinn,1,core
 klimageister,1,prefix
 klimaturboprogramm,1,prefix
-klima-vizekanzler,1,not counted
+klima-vizekanzler,1,bare (klima_plain rule)
 klimahafen,1,prefix
 klimakleber-szene,1,prefix
 klimafixierung,1,prefix
@@ -2080,7 +2080,7 @@ klimaschutzregeln,1,core
 klimawandelereignissen,1,core
 klimaschutzerwägungen,1,core
 scheinklimaneutrale,1,core
-klima-start-ups,1,not counted
+klima-start-ups,1,bare (klima_plain rule)
 klimaneutralerer,1,core
 klimaveto,1,prefix
 klimabedenken,1,prefix
@@ -2100,7 +2100,7 @@ klimaanpassungsmaßnahmengebiete,1,core
 antiklimaschutzhardliner,1,core
 klimaaufruf,1,prefix
 klimavorhersage,1,prefix
-klima-kurzarbeitergeld,1,not counted
+klima-kurzarbeitergeld,1,bare (klima_plain rule)
 klimaleugnerideologie,1,prefix
 500-milliarden-euro-klimasondervermögen,1,prefix
 klimaplanung,1,prefix
@@ -2118,7 +2118,7 @@ klimaanpassungstitels,1,core
 klimaorientierten,1,prefix
 klimakrisenverschärfungsgesetze,1,core
 klimaterrorist,1,prefix
-klima-gaga,1,not counted
+klima-gaga,1,bare (klima_plain rule)
 klimaformel,1,prefix
 klimaanpassungsmanagement,1,core
 klimaberufe,1,prefix
