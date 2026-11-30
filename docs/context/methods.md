@@ -18,8 +18,8 @@ Agreed thresholds and criteria: [decisions.md](decisions.md). Values: `config/se
   klimatischen auswirkung are core.
 - co2-preis and co2-steuer are listed under `energy` but are always core too, through "co2".
 - Boundary: climate, not environment. Biodiversity, Artenschutz, Umweltschutz stay out; ambiguous
-  terms left out on purpose: emission(en), methan, menschengemacht, ausstoß, emittieren, bepreisung,
-  transformationsfonds (PR #28 review).
+  terms are left out on purpose (`left_out` in `config/keywords_de.yaml`: emission, methan,
+  menschengemacht, ausstoß, emittier, bepreisung, transformationsfonds; PR #28 review).
 - `energy` and `sceptic_markers` are flags only (15,511 of 18,481 energy sentences have no climate
   term). Core + energy is a robustness variant.
 - Word list for the slides: every word containing "klima" with its sentence count and rule,
@@ -31,8 +31,11 @@ Agreed thresholds and criteria: [decisions.md](decisions.md). Values: `config/se
   44 of 50 unflagged "klima" sentences were about climate, which led to the prefix rule.
 - Quality, round 2 (current rules): `annotation/02_relevance_check_2.csv`, written by
   `src/02_relevance.py --sample`: up to 10 sentences flagged only through each new core term, 20
-  only through the prefix rule, 50 unflagged sentences without "klima" (recall). Labelled blind
-  by one annotator, then κ against Claude labels; summary with `--summarise 2`.
+  only through the prefix rule, and for recall 50 unflagged sentences from groups where missed climate
+  sentences are likely: 20 with a `left_out` term, 15 with the energy flag, 15 from main-topic speeches
+  (a random draw from all ~5 M unflagged sentences would find almost none). Labelled blind by one
+  annotator (columns `kind` and `matched` hidden), then κ against Claude labels; summary with
+  `--summarise 2`.
 - Main-topic threshold (20 %, ≥ 2 hits) is kept for now; 3,111 speeches pass, 419 of them have
   ≤ 5 sentences.
 

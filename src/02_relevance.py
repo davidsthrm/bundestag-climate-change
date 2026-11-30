@@ -41,7 +41,7 @@ KLIMA_PLAIN = re.compile(r"\bklimas?\b|\bklima-\s")
 KLIMA_WORD = re.compile(r"\b[\w-]*klima[\w-]*")
 BARE = {"klima", "klimas"}
 PREFIX_EXCLUDE = tuple(KEYWORDS["klima_prefix"]["exclude"])
-RECALL_KINDS = {"nonhit", "noklima"}  # check-sample rows that are not flagged
+RECALL_KINDS = ("nonhit", "recall")  # kind prefixes of check-sample rows that are not flagged
 
 
 def any_of(terms: list[str]) -> re.Pattern:
@@ -70,7 +70,10 @@ def word_rule(word: str) -> str:
     parts = [p for p in w.split("-") if p.startswith("klima") and p not in BARE]
     if parts:
         return "prefix" if any(not p.startswith(PREFIX_EXCLUDE) for p in parts) else "excluded prefix"
-    return "also" if any(a in w for a in KEYWORDS["klima_prefix"]["also"]) else "not counted"
+    if any(a in w for a in KEYWORDS["klima_prefix"]["also"]):
+        return "also"
+    # klima-cop, eu-klima: the part "klima" is a bare word, so the sentence-level plain rule applies
+    return "bare (klima_plain rule)" if any(p in BARE for p in w.split("-")) else "not counted"
 
 
 def flag(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.Series, pd.Series]:
@@ -124,7 +127,8 @@ def tables(df: pd.DataFrame, norm: pd.Series, words: pd.Series) -> None:
 
 
 def check_sample(df: pd.DataFrame, norm: pd.Series) -> None:
-    """Second check sample: precision per new term and of the prefix rule, recall outside "klima"."""
+    """Second check sample: precision per new term and of the prefix rule; recall in groups of
+    unflagged sentences where missed climate sentences are likely."""
     seed, s = SETTINGS["relevance_sample_seed"], SETTINGS
     only_rule = ~df["hit_klima_prefix"] & ~df["hit_klima_plain"]
     parts = []
@@ -134,8 +138,14 @@ def check_sample(df: pd.DataFrame, norm: pd.Series) -> None:
                      .assign(kind=f"term: {term}"))
     parts.append(df[df["hit_klima_prefix"]].sample(s["relevance_sample2_prefix"], random_state=seed)
                  .assign(kind="klima_prefix"))
-    noklima = df[~df["relevant"] & ~norm.str.contains("klima", regex=False)]
-    parts.append(noklima.sample(s["relevance_sample2_noklima"], random_state=seed).assign(kind="noklima"))
+    unflagged = ~df["relevant"]
+    groups = {"left_out": norm.str.contains(any_of(KEYWORDS["left_out"])),
+              "energy": df["energy"], "main_topic": df["main_topic"]}
+    taken = pd.Series(False, index=df.index)  # groups are disjoint, first one in settings order wins
+    for name, n in s["relevance_sample2_recall"].items():
+        pool = df[unflagged & groups[name] & ~taken]
+        taken |= groups[name]
+        parts.append(pool.sample(min(n, len(pool)), random_state=seed).assign(kind=f"recall: {name}"))
     sample = pd.concat(parts).sample(frac=1, random_state=seed)  # mixed, so kind is not obvious
     sample["id"] = sample["speech_id"].astype(str) + "_" + sample["seq_no"].astype(str)
     sample["is_climate"] = ""
@@ -149,7 +159,7 @@ def summarise(round_: str) -> None:
     s = pd.read_csv(check)
     if s["is_climate"].isna().any():
         sys.exit(f"{s['is_climate'].isna().sum()} rows in {check.relative_to(ROOT)} are not marked yet (1/0)")
-    flagged = s[~s["kind"].isin(RECALL_KINDS)]
+    flagged = s[~s["kind"].str.startswith(RECALL_KINDS)]
     out = pd.concat([
         s.groupby("kind")["is_climate"].agg(n="size", climate_share="mean"),
         flagged.groupby("lp")["is_climate"].agg(n="size", climate_share="mean").rename(lambda lp: f"lp {lp}"),
@@ -159,7 +169,7 @@ def summarise(round_: str) -> None:
     name = "02_relevance_check_summary.csv" if round_ == "1" else f"02_relevance_check_{round_}_summary.csv"
     out.to_csv(TABLES / name)
     print(out.to_string())
-    print("\nprecision = climate_share of the flagged kinds / all flagged; for nonhit / noklima, "
+    print("\nprecision = climate_share of the flagged kinds / all flagged; for nonhit / recall: ..., "
           "climate_share = missed climate sentences among unflagged sentences")
 
 

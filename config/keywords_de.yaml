@@ -63,6 +63,9 @@ klima_prefix:      # every word starting with "klima" counts (klimafonds, klimap
     - klimatisch
     - klimax
     - klimakter
+    - klimatechni      # air conditioning: Klimatechnik, Klimatechniker (not Klimatechnologien)
+    - klimagerät
+    - klimakammer
   also:            # compounds that do not start with "klima" but count (substring)
     - weltklima
     - waldklimafonds
@@ -99,3 +102,11 @@ sceptic_markers:   # flag only, helpful later for stance validation, not for fil
   - klimakleber
   - klimaterror
   - rückerwärmung
+left_out:          # ambiguous terms left out of core on purpose (PR #28 review); only used to draw
+  - emission       # the recall check sample (unflagged sentences with one of these terms)
+  - methan
+  - menschengemacht
+  - ausstoß
+  - emittier
+  - bepreisung
+  - transformationsfonds
