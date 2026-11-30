@@ -94,6 +94,7 @@ Read only the files the task needs.
 | Relevance, stance, time series | [docs/context/methods.md](docs/context/methods.md), `config/settings.yaml` |
 | Annotation | [annotation/README.md](annotation/README.md) |
 | Paper, slides, grading, dates | [docs/context/paper.md](docs/context/paper.md) |
+| Dashboard, GitHub Pages | [docs/context/dashboard.md](docs/context/dashboard.md) |
 | Figures, tables, key numbers | `results/<phase>/README.md` of the matching phase |
 
 ## Keeping context current
