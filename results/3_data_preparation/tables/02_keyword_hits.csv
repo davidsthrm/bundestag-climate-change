@@ -30,17 +30,42 @@ core,klimapaket,407
 core,weltklimarat,186
 core,klimagerecht,344
 core,ipcc,254
+core,dekarbonisier,485
+core,"1,5-grad",102
+core,"1,5 grad",97
+core,2-grad-,202
+core,zwei-grad-,7
+core,emissionshandel,3027
+core,ccs,842
+core,erwärmung,687
+core,meeresspiegelanstieg,25
+core,anstieg des meeresspiegels,26
+core,steigende meeresspiegel,8
+core,extremwetter,232
+core,fridays for future,148
+core,letzte generation,73
+core,treibhausneutral,2
+core,klimatische veränderung,12
+core,klimatischen veränderung,21
+core,klimatisch bedingt,3
+core,klimatischen auswirkung,4
 energy,erneuerbare energien,2592
 energy,energiewende,7322
 energy,kohleausstieg,1118
 energy,windkraft,1596
 energy,windräder,584
 energy,photovoltaik,1342
-energy,emissionshandel,3027
 energy,co2-preis,848
 energy,co2-steuer,378
-sceptic_markers,klimahysterie,81
+energy,fossil,3267
+sceptic_markers,klimahysteri,110
 sceptic_markers,klimareligion,57
 sceptic_markers,klimapanik,12
 sceptic_markers,klimaideologie,62
-klima_plain,klima,4899
+sceptic_markers,klimawahn,67
+sceptic_markers,klimasekte,37
+sceptic_markers,klimakleber,37
+sceptic_markers,klimaterror,34
+sceptic_markers,rückerwärmung,3
+klima_prefix,klima*,6283
+klima_plain,klima,4769

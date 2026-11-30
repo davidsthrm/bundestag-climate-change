@@ -12,3 +12,11 @@ relevance_sample_hits: 80         # core hits, spread evenly over the Bundestag 
 relevance_sample_klima_plain: 20  # hits only through the standalone word "Klima"
 relevance_sample_nonhits: 50      # sentences containing "klima" that are not flagged (recall check)
 speaker_roles: [mp, government, federal_council]   # PoliCorp roles kept (not: presidency, misc, parliamentary_commissioner)
+# second check sample of src/02_relevance.py (#5, PR #28 review): precision per new rule, recall outside "klima"
+relevance_sample2_per_term: 10    # sentences flagged only through this term
+relevance_sample2_prefix: 20      # sentences flagged only through the klima prefix rule (incl. klima_prefix.also)
+relevance_sample2_noklima: 50     # unflagged sentences without "klima" (recall)
+relevance_sample2_terms: [dekarbonisier, "1,5-grad", "1,5 grad", 2-grad-, zwei-grad-, emissionshandel, ccs,
+  erwärmung, meeresspiegelanstieg, anstieg des meeresspiegels, steigende meeresspiegel, extremwetter,
+  fridays for future, letzte generation, treibhausneutral, klimatische veränderung, klimatischen veränderung,
+  klimatisch bedingt, klimatischen auswirkung]
