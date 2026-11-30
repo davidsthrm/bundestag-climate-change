@@ -133,7 +133,7 @@ Columns below were read from the real files on 11 Nov 2026, unless marked otherw
   the standalone word Klima), `energy`, `sceptic`, `matched` (matched core terms, or the klima words
   for prefix-only hits, `;`-separated), and per speech `speech_n`, `speech_hits`, `speech_share`,
   `main_topic`.
-- 64,906 relevant sentences (1.26 %), 0.72 % in WP15 up to 2.11 % in WP21; 6,283 only through the
+- 64,891 relevant sentences (1.26 %), 0.72 % in WP15 up to 2.11 % in WP21; 6,268 only through the
   prefix rule, 4,769 only through the standalone word Klima; 3,111 main-topic speeches.
 - 7 months have no relevant sentence (small or constituent-session months): 2005-10, 2009-10,
   2012-07, 2013-10, 2015-08, 2017-10, 2021-10.
