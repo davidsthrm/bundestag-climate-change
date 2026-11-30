@@ -1,6 +1,6 @@
 ---
 import "../styles/global.css";
-import data from "../data/viz.json";
+import data from "../data/load.js";
 
 const { meta } = data;
 const int = (x: number | null) => (x == null ? "–" : x.toLocaleString("en-US"));
@@ -23,6 +23,7 @@ const corrSpeech = data.correlations.filter((d) => d.target === "Climate speech 
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Bundestag Climate Explorer</title>
+    <link rel="icon" href="data:," />
   </head>
   <body>
     <main>
@@ -31,16 +32,18 @@ const corrSpeech = data.correlations.filter((d) => d.target === "Climate speech 
           <h1>Heat Without Debate?</h1>
           <p class="lede">
             Climate change in the German Bundestag next to the physical climate signal and public attention,{" "}
-            {meta.first_month} to {meta.last_month}. Exploratory view of the pipeline outputs so far.
+            {meta.first_month} to {meta.last_month}. Exploratory view of the pipeline outputs so far.{" "}
+            <a href="../">Project hub</a>
           </p>
         </div>
         <button class="theme" id="theme-toggle" type="button">Toggle theme</button>
       </header>
 
       <p class="note">
-        <strong>Provisional:</strong> “climate-related” means a sentence contains one of the {meta.keywords.core.length}{" "}
-        <em>core</em> keywords from <code>config/keywords_de.yaml</code> (simple substring match). This is a stand-in until
-        step 2 (<code>src/02_relevance.py</code>) exists. Stance (step 3) is not available yet.
+        <strong>Provisional:</strong> “climate-related” means a sentence is flagged by step 2
+        (<code>src/02_relevance.py</code>): one of the {meta.keywords.core.length} <em>core</em> keywords from
+        <code>config/keywords_de.yaml</code> or the word “Klima”. The keyword filter is not validated yet (precision and
+        recall check pending, see <code>results/3_data_preparation/README.md</code>). Stance (step 3) is not available yet.
       </p>
 
       <div class="tiles">
@@ -235,19 +238,25 @@ const corrSpeech = data.correlations.filter((d) => d.target === "Climate speech 
         <h2>Notes and caveats</h2>
         <ul class="notes">
           <li>Speeches: PoliCorp-GermaParl2-PLUS (15th–20th Bundestag) plus the 21st Bundestag converted from Bundestag Open Data XML. Interjections excluded; speaker roles MPs, government, Bundesrat.</li>
-          <li>Climate relevance is a provisional keyword match on the <em>core</em> list only. Substring matching means e.g. “Klimaschutzgesetz” counts, but so would false hits. Replace with step 2 output.</li>
-          <li>Many protocols write CO₂ as “CO 2” (all of 2009, most of 2008, 2018 and 2019), which the keyword “co2” misses. This page treats “CO 2” as “co2”; step 2 needs the same fix.</li>
+          <li>Climate relevance is the provisional keyword filter of step 2. Substring matching means e.g. “Klimaschutzgesetz” counts, but so would false hits.</li>
+          <li>Many protocols write CO₂ as “CO 2” (all of 2009, most of 2008, 2018 and 2019); step 2 reads “CO 2” and “CO₂” as “co2”.</li>
           <li>The sentence share depends on how sentences are split; PoliCorp and the XML converter split slightly differently (not yet validated on this machine).</li>
           <li>Correlations are descriptive Pearson coefficients on monthly data, not models. Time-series methods (detrending, lags, ARIMA/VAR) belong in the real analysis.</li>
           <li>Google Trends values are sampled by Google; a re-export on another day can differ slightly.</li>
           <li>Data ends {meta.last_month} (<code>end_date</code> in <code>config/settings.yaml</code>).</li>
-          <li>Rebuild the data: <code>python viz/export_data.py</code>, then <code>npm run dev</code> in <code>viz/</code>.</li>
+          <li>Rebuild the data: <code>python src/07_dashboard_tables.py</code> (writes <code>results/2_data_understanding/tables/07_*.csv</code>), then <code>npm run dev</code> in <code>viz/</code>.</li>
         </ul>
       </section>
+      <footer class="foot">
+        Sources: speeches from PoliCorp-GermaParl2-PLUS (<a href="https://doi.org/10.5281/zenodo.21295610">Zenodo</a>,
+        CC BY 4.0) and Deutscher Bundestag Open Data (21st Bundestag); temperature from Deutscher Wetterdienst, Climate
+        Data Center (CC BY 4.0) and NASA GISTEMP v4; search interest from Google Trends (Google LLC). Shown are aggregates
+        computed by this project; all numbers are provisional.
+      </footer>
     </main>
 
     <script>
-      import data from "../data/viz.json";
+      import data from "../data/load.js";
       import { render } from "../scripts/charts.js";
 
       const root = document.documentElement;

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Presentation Slides</title>
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 <script src="common.js"></script>
 <style>
@@ -61,8 +62,8 @@ function go(i) {
 
 async function load(path) {
   $("src").textContent = path;
-  $("raw").href = `/repo/${path}`;
-  const md = await (await fetch(`/repo/${path}`)).text();
+  $("raw").href = repoUrl(path);
+  const md = await (await fetch(repoUrl(path))).text();
   try {
     const { Marp } = await import("https://esm.sh/@marp-team/marp-core@4.4.0?bundle");
     const { html, css } = new Marp({ html: true, math: "katex" }).render(md);

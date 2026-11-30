@@ -1,8 +1,17 @@
 // Shared helpers: top bar, theme, API access, formatting, party colours, a small SVG line chart.
 
+// Static mode (GitHub Pages, #31): web/build_site.py replaces the next line with the repo and commit.
+const SITE = null;
+const STATIC = SITE !== null;
+// climate explorer (viz/): part of the static site; locally run `npm run dev` in viz/
+const VIZ_URL = STATIC ? "viz/" : "http://localhost:4321/bundestag-climate-change/viz/";
+// repository files: served under /repo/ by web/server.py, copied next to the pages on the static site
+const repoUrl = p => (STATIC ? "" : "/repo/") + p;
+
 const PAGES = [
   ["index.html", "Overview"],
-  ["explorer.html", "Data & speeches"],
+  ...(STATIC ? [] : [["explorer.html", "Data & speeches"]]),
+  [VIZ_URL, "Climate explorer"],
   ["results.html", "Results"],
   ["board.html", "Board"],
   ["slides.html", "Slides"],
@@ -27,11 +36,56 @@ function topbar() {
     window.dispatchEvent(new Event("themechange"));
   };
 }
+function footer() {
+  const f = document.createElement("footer");
+  f.className = "site-foot";
+  f.innerHTML = `<div class="in">Sources: speeches from PoliCorp-GermaParl2-PLUS
+    (<a href="https://doi.org/10.5281/zenodo.21295610">Zenodo</a>, CC BY 4.0) and Deutscher Bundestag Open Data;
+    temperature from Deutscher Wetterdienst (CC BY 4.0) and NASA GISTEMP v4; search interest from Google Trends.
+    Aggregates computed by this project; all numbers are provisional.
+    ${STATIC ? `Built from <a href="https://github.com/${esc(SITE.repo)}/commit/${esc(SITE.commit)}">${esc(SITE.commit)}</a> on ${esc(SITE.built)}.` : ""}</div>`;
+  document.body.append(f);
+}
 try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
-document.addEventListener("DOMContentLoaded", topbar);
+document.addEventListener("DOMContentLoaded", () => { topbar(); footer(); });
+
+// CSV as written by pandas -> {columns, rows}; empty -> null, numeric -> number ("2004-01" stays text)
+function parseCsv(text) {
+  const out = [];
+  let row = [], field = "", quoted = false;
+  text = text.replace(/^\uFEFF/, "");
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) {
+      if (c === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (c === '"') quoted = false;
+      else field += c;
+    } else if (c === '"') quoted = true;
+    else if (c === ",") { row.push(field); field = ""; }
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && text[i + 1] === "\n") i++;
+      row.push(field); out.push(row); row = []; field = "";
+    } else field += c;
+  }
+  if (field !== "" || row.length) { row.push(field); out.push(row); }
+  const num = /^-?\d+(\.\d+)?(e-?\d+)?$/i;
+  const [columns = [], ...rows] = out;
+  return { columns, rows: rows.map(r => columns.map((_, j) => {
+    const v = r[j] ?? "";
+    return v === "" ? null : num.test(v) ? Number(v) : v;
+  })) };
+}
+
+// static site: CSVs are fetched directly, the rest from api/<name>.json written by web/build_site.py
+async function staticApi(name, params) {
+  const r = await fetch(name === "csv" ? params.path : `api/${name}.json`);
+  if (!r.ok) throw new Error(`not available on the static site: ${name} (HTTP ${r.status})`);
+  return name === "csv" ? parseCsv(await r.text()) : r.json();
+}
 
 // API: retries while the server is still loading the corpus (HTTP 503 + loading)
 async function api(name, params = {}, onWait) {
+  if (STATIC) return staticApi(name, params);
   const qs = new URLSearchParams(Object.entries(params).filter(([, v]) => v !== "" && v != null));
   for (;;) {
     const r = await fetch(`/api/${name}?${qs}`);

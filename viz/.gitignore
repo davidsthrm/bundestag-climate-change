@@ -1,5 +1,5 @@
 node_modules/
 dist/
 .astro/
-# derived data, built by export_data.py
+# old derived data file (replaced by results/2_data_understanding/tables/07_*.csv, #31)
 src/data/viz.json

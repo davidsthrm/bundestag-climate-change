@@ -130,3 +130,5 @@ td.n { text-align: right; font-variant-numeric: tabular-nums; }
   .brand { display: none; }
   input[type=search] { width: 100%; }
 }
+.site-foot { border-top: 1px solid var(--border); margin-top: 32px; padding: 16px 0 32px; color: var(--ink-2); font-size: 13px; }
+.site-foot .in { max-width: 1400px; margin: 0 auto; padding: 0 16px; }

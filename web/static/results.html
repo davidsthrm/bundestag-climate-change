@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Project Results</title>
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 <script src="common.js"></script>
 <style>
@@ -29,15 +30,15 @@ const md = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/#(\d+)\
 async function openFile(btn, path, view) {
   btn.parentElement.querySelectorAll(".btn").forEach(b => b.classList.toggle("on", b === btn && !b.classList.contains("on")));
   if (!btn.classList.contains("on")) { view.innerHTML = ""; return; }
-  if (/\.(png|svg|jpe?g)$/i.test(path)) { view.innerHTML = `<img src="/repo/${esc(path)}" alt="${esc(path)}">`; return; }
+  if (/\.(png|svg|jpe?g)$/i.test(path)) { view.innerHTML = `<img src="${esc(repoUrl(path))}" alt="${esc(path)}">`; return; }
   if (path.endsWith(".csv")) {
     view.innerHTML = `<p class="muted">Loading …</p>`;
     const d = await api("csv", { path });
-    view.innerHTML = `<p class="muted small">${d.rows.length} rows · <a href="/repo/${esc(path)}">raw</a></p><div></div>`;
+    view.innerHTML = `<p class="muted small">${d.rows.length} rows · <a href="${esc(repoUrl(path))}">raw</a></p><div></div>`;
     renderTable(view.lastElementChild, d.columns, d.rows);
     return;
   }
-  view.innerHTML = `<a href="/repo/${esc(path)}">open ${esc(path)}</a>`;
+  view.innerHTML = `<a href="${esc(repoUrl(path))}">open ${esc(path)}</a>`;
 }
 function fileBlock(title, files) {
   const box = document.createElement("div");
@@ -69,6 +70,7 @@ function fileBlock(title, files) {
     sec.append(fileBlock("Tables & figures", ph.files));
     out.append(sec);
   }
+  if (STATIC) return;  // annotation files (speech sentences) are not on the static site
   const ann = document.createElement("section");
   ann.className = "card phase";
   ann.innerHTML = `<h2>Annotation</h2><p class="muted small">Check samples and gold-set files in <code>annotation/</code>.</p>`;

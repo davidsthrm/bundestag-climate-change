@@ -152,3 +152,4 @@ code { font-size: 0.85em; }
 /* let grid columns shrink below their content width (wide tables scroll inside their card) */
 .grid-2 > *, .grid-3 > *, .grid-4 > *, .tiles > * { min-width: 0; }
 header.top > div { min-width: 0; }
+.foot { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--baseline); color: var(--text-secondary); font-size: 0.85rem; }
