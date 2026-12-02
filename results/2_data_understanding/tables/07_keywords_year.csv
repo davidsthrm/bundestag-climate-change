@@ -712,6 +712,443 @@ ipcc,core,2023,11
 ipcc,core,2024,5
 ipcc,core,2025,5
 ipcc,core,2026,27
+dekarbonisier,core,2004,0
+dekarbonisier,core,2005,0
+dekarbonisier,core,2006,0
+dekarbonisier,core,2007,0
+dekarbonisier,core,2008,1
+dekarbonisier,core,2009,1
+dekarbonisier,core,2010,0
+dekarbonisier,core,2011,2
+dekarbonisier,core,2012,2
+dekarbonisier,core,2013,0
+dekarbonisier,core,2014,11
+dekarbonisier,core,2015,41
+dekarbonisier,core,2016,28
+dekarbonisier,core,2017,6
+dekarbonisier,core,2018,11
+dekarbonisier,core,2019,16
+dekarbonisier,core,2020,31
+dekarbonisier,core,2021,33
+dekarbonisier,core,2022,65
+dekarbonisier,core,2023,99
+dekarbonisier,core,2024,55
+dekarbonisier,core,2025,53
+dekarbonisier,core,2026,30
+"1,5-grad",core,2004,0
+"1,5-grad",core,2005,0
+"1,5-grad",core,2006,0
+"1,5-grad",core,2007,0
+"1,5-grad",core,2008,0
+"1,5-grad",core,2009,0
+"1,5-grad",core,2010,0
+"1,5-grad",core,2011,0
+"1,5-grad",core,2012,0
+"1,5-grad",core,2013,0
+"1,5-grad",core,2014,0
+"1,5-grad",core,2015,7
+"1,5-grad",core,2016,4
+"1,5-grad",core,2017,0
+"1,5-grad",core,2018,4
+"1,5-grad",core,2019,13
+"1,5-grad",core,2020,3
+"1,5-grad",core,2021,18
+"1,5-grad",core,2022,10
+"1,5-grad",core,2023,20
+"1,5-grad",core,2024,11
+"1,5-grad",core,2025,7
+"1,5-grad",core,2026,5
+"1,5 grad",core,2004,0
+"1,5 grad",core,2005,0
+"1,5 grad",core,2006,0
+"1,5 grad",core,2007,0
+"1,5 grad",core,2008,2
+"1,5 grad",core,2009,0
+"1,5 grad",core,2010,1
+"1,5 grad",core,2011,0
+"1,5 grad",core,2012,0
+"1,5 grad",core,2013,0
+"1,5 grad",core,2014,2
+"1,5 grad",core,2015,17
+"1,5 grad",core,2016,9
+"1,5 grad",core,2017,0
+"1,5 grad",core,2018,18
+"1,5 grad",core,2019,14
+"1,5 grad",core,2020,4
+"1,5 grad",core,2021,7
+"1,5 grad",core,2022,9
+"1,5 grad",core,2023,4
+"1,5 grad",core,2024,2
+"1,5 grad",core,2025,5
+"1,5 grad",core,2026,3
+2-grad-,core,2004,0
+2-grad-,core,2005,1
+2-grad-,core,2006,0
+2-grad-,core,2007,9
+2-grad-,core,2008,9
+2-grad-,core,2009,23
+2-grad-,core,2010,24
+2-grad-,core,2011,20
+2-grad-,core,2012,8
+2-grad-,core,2013,5
+2-grad-,core,2014,28
+2-grad-,core,2015,39
+2-grad-,core,2016,5
+2-grad-,core,2017,4
+2-grad-,core,2018,9
+2-grad-,core,2019,2
+2-grad-,core,2020,4
+2-grad-,core,2021,4
+2-grad-,core,2022,2
+2-grad-,core,2023,1
+2-grad-,core,2024,3
+2-grad-,core,2025,1
+2-grad-,core,2026,1
+zwei-grad-,core,2004,0
+zwei-grad-,core,2005,0
+zwei-grad-,core,2006,3
+zwei-grad-,core,2007,2
+zwei-grad-,core,2008,1
+zwei-grad-,core,2009,1
+zwei-grad-,core,2010,0
+zwei-grad-,core,2011,0
+zwei-grad-,core,2012,0
+zwei-grad-,core,2013,0
+zwei-grad-,core,2014,0
+zwei-grad-,core,2015,0
+zwei-grad-,core,2016,0
+zwei-grad-,core,2017,0
+zwei-grad-,core,2018,0
+zwei-grad-,core,2019,0
+zwei-grad-,core,2020,0
+zwei-grad-,core,2021,0
+zwei-grad-,core,2022,0
+zwei-grad-,core,2023,0
+zwei-grad-,core,2024,0
+zwei-grad-,core,2025,0
+zwei-grad-,core,2026,0
+emissionshandel,core,2004,389
+emissionshandel,core,2005,70
+emissionshandel,core,2006,118
+emissionshandel,core,2007,263
+emissionshandel,core,2008,248
+emissionshandel,core,2009,143
+emissionshandel,core,2010,94
+emissionshandel,core,2011,94
+emissionshandel,core,2012,97
+emissionshandel,core,2013,266
+emissionshandel,core,2014,177
+emissionshandel,core,2015,59
+emissionshandel,core,2016,47
+emissionshandel,core,2017,19
+emissionshandel,core,2018,120
+emissionshandel,core,2019,200
+emissionshandel,core,2020,168
+emissionshandel,core,2021,74
+emissionshandel,core,2022,45
+emissionshandel,core,2023,96
+emissionshandel,core,2024,58
+emissionshandel,core,2025,90
+emissionshandel,core,2026,92
+ccs,core,2004,0
+ccs,core,2005,0
+ccs,core,2006,9
+ccs,core,2007,24
+ccs,core,2008,57
+ccs,core,2009,118
+ccs,core,2010,51
+ccs,core,2011,213
+ccs,core,2012,13
+ccs,core,2013,9
+ccs,core,2014,4
+ccs,core,2015,5
+ccs,core,2016,9
+ccs,core,2017,2
+ccs,core,2018,2
+ccs,core,2019,11
+ccs,core,2020,2
+ccs,core,2021,3
+ccs,core,2022,6
+ccs,core,2023,151
+ccs,core,2024,56
+ccs,core,2025,81
+ccs,core,2026,18
+erwärmung,core,2004,20
+erwärmung,core,2005,11
+erwärmung,core,2006,13
+erwärmung,core,2007,57
+erwärmung,core,2008,38
+erwärmung,core,2009,29
+erwärmung,core,2010,22
+erwärmung,core,2011,13
+erwärmung,core,2012,13
+erwärmung,core,2013,12
+erwärmung,core,2014,25
+erwärmung,core,2015,47
+erwärmung,core,2016,19
+erwärmung,core,2017,7
+erwärmung,core,2018,60
+erwärmung,core,2019,56
+erwärmung,core,2020,29
+erwärmung,core,2021,27
+erwärmung,core,2022,41
+erwärmung,core,2023,40
+erwärmung,core,2024,32
+erwärmung,core,2025,33
+erwärmung,core,2026,43
+meeresspiegelanstieg,core,2004,1
+meeresspiegelanstieg,core,2005,1
+meeresspiegelanstieg,core,2006,0
+meeresspiegelanstieg,core,2007,0
+meeresspiegelanstieg,core,2008,0
+meeresspiegelanstieg,core,2009,0
+meeresspiegelanstieg,core,2010,0
+meeresspiegelanstieg,core,2011,0
+meeresspiegelanstieg,core,2012,0
+meeresspiegelanstieg,core,2013,0
+meeresspiegelanstieg,core,2014,0
+meeresspiegelanstieg,core,2015,0
+meeresspiegelanstieg,core,2016,0
+meeresspiegelanstieg,core,2017,0
+meeresspiegelanstieg,core,2018,10
+meeresspiegelanstieg,core,2019,2
+meeresspiegelanstieg,core,2020,4
+meeresspiegelanstieg,core,2021,0
+meeresspiegelanstieg,core,2022,0
+meeresspiegelanstieg,core,2023,2
+meeresspiegelanstieg,core,2024,2
+meeresspiegelanstieg,core,2025,2
+meeresspiegelanstieg,core,2026,1
+anstieg des meeresspiegels,core,2004,3
+anstieg des meeresspiegels,core,2005,0
+anstieg des meeresspiegels,core,2006,1
+anstieg des meeresspiegels,core,2007,2
+anstieg des meeresspiegels,core,2008,4
+anstieg des meeresspiegels,core,2009,0
+anstieg des meeresspiegels,core,2010,4
+anstieg des meeresspiegels,core,2011,0
+anstieg des meeresspiegels,core,2012,0
+anstieg des meeresspiegels,core,2013,0
+anstieg des meeresspiegels,core,2014,1
+anstieg des meeresspiegels,core,2015,1
+anstieg des meeresspiegels,core,2016,0
+anstieg des meeresspiegels,core,2017,0
+anstieg des meeresspiegels,core,2018,4
+anstieg des meeresspiegels,core,2019,0
+anstieg des meeresspiegels,core,2020,0
+anstieg des meeresspiegels,core,2021,1
+anstieg des meeresspiegels,core,2022,3
+anstieg des meeresspiegels,core,2023,1
+anstieg des meeresspiegels,core,2024,1
+anstieg des meeresspiegels,core,2025,0
+anstieg des meeresspiegels,core,2026,0
+steigende meeresspiegel,core,2004,0
+steigende meeresspiegel,core,2005,1
+steigende meeresspiegel,core,2006,0
+steigende meeresspiegel,core,2007,1
+steigende meeresspiegel,core,2008,1
+steigende meeresspiegel,core,2009,0
+steigende meeresspiegel,core,2010,0
+steigende meeresspiegel,core,2011,1
+steigende meeresspiegel,core,2012,0
+steigende meeresspiegel,core,2013,0
+steigende meeresspiegel,core,2014,1
+steigende meeresspiegel,core,2015,0
+steigende meeresspiegel,core,2016,0
+steigende meeresspiegel,core,2017,0
+steigende meeresspiegel,core,2018,0
+steigende meeresspiegel,core,2019,0
+steigende meeresspiegel,core,2020,1
+steigende meeresspiegel,core,2021,0
+steigende meeresspiegel,core,2022,2
+steigende meeresspiegel,core,2023,0
+steigende meeresspiegel,core,2024,0
+steigende meeresspiegel,core,2025,0
+steigende meeresspiegel,core,2026,0
+extremwetter,core,2004,0
+extremwetter,core,2005,0
+extremwetter,core,2006,0
+extremwetter,core,2007,0
+extremwetter,core,2008,0
+extremwetter,core,2009,0
+extremwetter,core,2010,0
+extremwetter,core,2011,1
+extremwetter,core,2012,2
+extremwetter,core,2013,3
+extremwetter,core,2014,5
+extremwetter,core,2015,5
+extremwetter,core,2016,5
+extremwetter,core,2017,5
+extremwetter,core,2018,14
+extremwetter,core,2019,11
+extremwetter,core,2020,12
+extremwetter,core,2021,12
+extremwetter,core,2022,25
+extremwetter,core,2023,25
+extremwetter,core,2024,44
+extremwetter,core,2025,38
+extremwetter,core,2026,25
+fridays for future,core,2004,0
+fridays for future,core,2005,0
+fridays for future,core,2006,0
+fridays for future,core,2007,0
+fridays for future,core,2008,0
+fridays for future,core,2009,0
+fridays for future,core,2010,0
+fridays for future,core,2011,0
+fridays for future,core,2012,0
+fridays for future,core,2013,0
+fridays for future,core,2014,0
+fridays for future,core,2015,0
+fridays for future,core,2016,0
+fridays for future,core,2017,0
+fridays for future,core,2018,0
+fridays for future,core,2019,83
+fridays for future,core,2020,17
+fridays for future,core,2021,5
+fridays for future,core,2022,17
+fridays for future,core,2023,13
+fridays for future,core,2024,4
+fridays for future,core,2025,7
+fridays for future,core,2026,2
+letzte generation,core,2004,0
+letzte generation,core,2005,0
+letzte generation,core,2006,0
+letzte generation,core,2007,0
+letzte generation,core,2008,0
+letzte generation,core,2009,0
+letzte generation,core,2010,0
+letzte generation,core,2011,0
+letzte generation,core,2012,0
+letzte generation,core,2013,0
+letzte generation,core,2014,0
+letzte generation,core,2015,1
+letzte generation,core,2016,2
+letzte generation,core,2017,1
+letzte generation,core,2018,3
+letzte generation,core,2019,0
+letzte generation,core,2020,2
+letzte generation,core,2021,0
+letzte generation,core,2022,29
+letzte generation,core,2023,33
+letzte generation,core,2024,2
+letzte generation,core,2025,0
+letzte generation,core,2026,0
+treibhausneutral,core,2004,0
+treibhausneutral,core,2005,0
+treibhausneutral,core,2006,0
+treibhausneutral,core,2007,0
+treibhausneutral,core,2008,0
+treibhausneutral,core,2009,0
+treibhausneutral,core,2010,0
+treibhausneutral,core,2011,0
+treibhausneutral,core,2012,0
+treibhausneutral,core,2013,0
+treibhausneutral,core,2014,0
+treibhausneutral,core,2015,0
+treibhausneutral,core,2016,0
+treibhausneutral,core,2017,0
+treibhausneutral,core,2018,0
+treibhausneutral,core,2019,2
+treibhausneutral,core,2020,0
+treibhausneutral,core,2021,0
+treibhausneutral,core,2022,0
+treibhausneutral,core,2023,0
+treibhausneutral,core,2024,0
+treibhausneutral,core,2025,0
+treibhausneutral,core,2026,0
+klimatische veränderung,core,2004,0
+klimatische veränderung,core,2005,0
+klimatische veränderung,core,2006,0
+klimatische veränderung,core,2007,0
+klimatische veränderung,core,2008,0
+klimatische veränderung,core,2009,0
+klimatische veränderung,core,2010,0
+klimatische veränderung,core,2011,2
+klimatische veränderung,core,2012,0
+klimatische veränderung,core,2013,0
+klimatische veränderung,core,2014,1
+klimatische veränderung,core,2015,0
+klimatische veränderung,core,2016,0
+klimatische veränderung,core,2017,1
+klimatische veränderung,core,2018,0
+klimatische veränderung,core,2019,0
+klimatische veränderung,core,2020,1
+klimatische veränderung,core,2021,1
+klimatische veränderung,core,2022,1
+klimatische veränderung,core,2023,0
+klimatische veränderung,core,2024,1
+klimatische veränderung,core,2025,3
+klimatische veränderung,core,2026,1
+klimatischen veränderung,core,2004,0
+klimatischen veränderung,core,2005,0
+klimatischen veränderung,core,2006,0
+klimatischen veränderung,core,2007,3
+klimatischen veränderung,core,2008,1
+klimatischen veränderung,core,2009,1
+klimatischen veränderung,core,2010,0
+klimatischen veränderung,core,2011,2
+klimatischen veränderung,core,2012,3
+klimatischen veränderung,core,2013,0
+klimatischen veränderung,core,2014,0
+klimatischen veränderung,core,2015,0
+klimatischen veränderung,core,2016,0
+klimatischen veränderung,core,2017,0
+klimatischen veränderung,core,2018,0
+klimatischen veränderung,core,2019,1
+klimatischen veränderung,core,2020,2
+klimatischen veränderung,core,2021,0
+klimatischen veränderung,core,2022,2
+klimatischen veränderung,core,2023,2
+klimatischen veränderung,core,2024,1
+klimatischen veränderung,core,2025,1
+klimatischen veränderung,core,2026,2
+klimatisch bedingt,core,2004,0
+klimatisch bedingt,core,2005,0
+klimatisch bedingt,core,2006,0
+klimatisch bedingt,core,2007,0
+klimatisch bedingt,core,2008,0
+klimatisch bedingt,core,2009,0
+klimatisch bedingt,core,2010,0
+klimatisch bedingt,core,2011,2
+klimatisch bedingt,core,2012,1
+klimatisch bedingt,core,2013,0
+klimatisch bedingt,core,2014,0
+klimatisch bedingt,core,2015,0
+klimatisch bedingt,core,2016,0
+klimatisch bedingt,core,2017,0
+klimatisch bedingt,core,2018,0
+klimatisch bedingt,core,2019,0
+klimatisch bedingt,core,2020,0
+klimatisch bedingt,core,2021,0
+klimatisch bedingt,core,2022,0
+klimatisch bedingt,core,2023,0
+klimatisch bedingt,core,2024,0
+klimatisch bedingt,core,2025,0
+klimatisch bedingt,core,2026,0
+klimatischen auswirkung,core,2004,0
+klimatischen auswirkung,core,2005,0
+klimatischen auswirkung,core,2006,0
+klimatischen auswirkung,core,2007,1
+klimatischen auswirkung,core,2008,0
+klimatischen auswirkung,core,2009,0
+klimatischen auswirkung,core,2010,0
+klimatischen auswirkung,core,2011,1
+klimatischen auswirkung,core,2012,0
+klimatischen auswirkung,core,2013,0
+klimatischen auswirkung,core,2014,0
+klimatischen auswirkung,core,2015,0
+klimatischen auswirkung,core,2016,2
+klimatischen auswirkung,core,2017,0
+klimatischen auswirkung,core,2018,0
+klimatischen auswirkung,core,2019,0
+klimatischen auswirkung,core,2020,0
+klimatischen auswirkung,core,2021,0
+klimatischen auswirkung,core,2022,0
+klimatischen auswirkung,core,2023,0
+klimatischen auswirkung,core,2024,0
+klimatischen auswirkung,core,2025,0
+klimatischen auswirkung,core,2026,0
 erneuerbare energien,energy,2004,100
 erneuerbare energien,energy,2005,53
 erneuerbare energien,energy,2006,101
@@ -850,29 +1287,6 @@ photovoltaik,energy,2023,159
 photovoltaik,energy,2024,53
 photovoltaik,energy,2025,39
 photovoltaik,energy,2026,61
-emissionshandel,energy,2004,389
-emissionshandel,energy,2005,70
-emissionshandel,energy,2006,118
-emissionshandel,energy,2007,263
-emissionshandel,energy,2008,248
-emissionshandel,energy,2009,143
-emissionshandel,energy,2010,94
-emissionshandel,energy,2011,94
-emissionshandel,energy,2012,97
-emissionshandel,energy,2013,266
-emissionshandel,energy,2014,177
-emissionshandel,energy,2015,59
-emissionshandel,energy,2016,47
-emissionshandel,energy,2017,19
-emissionshandel,energy,2018,120
-emissionshandel,energy,2019,200
-emissionshandel,energy,2020,168
-emissionshandel,energy,2021,74
-emissionshandel,energy,2022,45
-emissionshandel,energy,2023,96
-emissionshandel,energy,2024,58
-emissionshandel,energy,2025,90
-emissionshandel,energy,2026,92
 co2-preis,energy,2004,0
 co2-preis,energy,2005,0
 co2-preis,energy,2006,0
@@ -919,29 +1333,52 @@ co2-steuer,energy,2023,23
 co2-steuer,energy,2024,13
 co2-steuer,energy,2025,104
 co2-steuer,energy,2026,77
-klimahysterie,sceptic_markers,2004,0
-klimahysterie,sceptic_markers,2005,0
-klimahysterie,sceptic_markers,2006,0
-klimahysterie,sceptic_markers,2007,0
-klimahysterie,sceptic_markers,2008,0
-klimahysterie,sceptic_markers,2009,0
-klimahysterie,sceptic_markers,2010,0
-klimahysterie,sceptic_markers,2011,0
-klimahysterie,sceptic_markers,2012,0
-klimahysterie,sceptic_markers,2013,0
-klimahysterie,sceptic_markers,2014,0
-klimahysterie,sceptic_markers,2015,0
-klimahysterie,sceptic_markers,2016,0
-klimahysterie,sceptic_markers,2017,0
-klimahysterie,sceptic_markers,2018,2
-klimahysterie,sceptic_markers,2019,15
-klimahysterie,sceptic_markers,2020,12
-klimahysterie,sceptic_markers,2021,7
-klimahysterie,sceptic_markers,2022,7
-klimahysterie,sceptic_markers,2023,10
-klimahysterie,sceptic_markers,2024,5
-klimahysterie,sceptic_markers,2025,13
-klimahysterie,sceptic_markers,2026,10
+fossil,energy,2004,49
+fossil,energy,2005,26
+fossil,energy,2006,54
+fossil,energy,2007,88
+fossil,energy,2008,109
+fossil,energy,2009,93
+fossil,energy,2010,92
+fossil,energy,2011,74
+fossil,energy,2012,98
+fossil,energy,2013,43
+fossil,energy,2014,143
+fossil,energy,2015,93
+fossil,energy,2016,106
+fossil,energy,2017,43
+fossil,energy,2018,75
+fossil,energy,2019,110
+fossil,energy,2020,106
+fossil,energy,2021,60
+fossil,energy,2022,582
+fossil,energy,2023,336
+fossil,energy,2024,150
+fossil,energy,2025,257
+fossil,energy,2026,480
+klimahysteri,sceptic_markers,2004,0
+klimahysteri,sceptic_markers,2005,0
+klimahysteri,sceptic_markers,2006,0
+klimahysteri,sceptic_markers,2007,0
+klimahysteri,sceptic_markers,2008,0
+klimahysteri,sceptic_markers,2009,0
+klimahysteri,sceptic_markers,2010,0
+klimahysteri,sceptic_markers,2011,0
+klimahysteri,sceptic_markers,2012,0
+klimahysteri,sceptic_markers,2013,0
+klimahysteri,sceptic_markers,2014,0
+klimahysteri,sceptic_markers,2015,0
+klimahysteri,sceptic_markers,2016,0
+klimahysteri,sceptic_markers,2017,0
+klimahysteri,sceptic_markers,2018,3
+klimahysteri,sceptic_markers,2019,20
+klimahysteri,sceptic_markers,2020,14
+klimahysteri,sceptic_markers,2021,9
+klimahysteri,sceptic_markers,2022,7
+klimahysteri,sceptic_markers,2023,14
+klimahysteri,sceptic_markers,2024,9
+klimahysteri,sceptic_markers,2025,22
+klimahysteri,sceptic_markers,2026,12
 klimareligion,sceptic_markers,2004,0
 klimareligion,sceptic_markers,2005,0
 klimareligion,sceptic_markers,2006,0
@@ -1011,3 +1448,118 @@ klimaideologie,sceptic_markers,2023,8
 klimaideologie,sceptic_markers,2024,5
 klimaideologie,sceptic_markers,2025,21
 klimaideologie,sceptic_markers,2026,10
+klimawahn,sceptic_markers,2004,0
+klimawahn,sceptic_markers,2005,0
+klimawahn,sceptic_markers,2006,0
+klimawahn,sceptic_markers,2007,0
+klimawahn,sceptic_markers,2008,0
+klimawahn,sceptic_markers,2009,0
+klimawahn,sceptic_markers,2010,0
+klimawahn,sceptic_markers,2011,0
+klimawahn,sceptic_markers,2012,0
+klimawahn,sceptic_markers,2013,0
+klimawahn,sceptic_markers,2014,0
+klimawahn,sceptic_markers,2015,0
+klimawahn,sceptic_markers,2016,0
+klimawahn,sceptic_markers,2017,0
+klimawahn,sceptic_markers,2018,1
+klimawahn,sceptic_markers,2019,6
+klimawahn,sceptic_markers,2020,2
+klimawahn,sceptic_markers,2021,0
+klimawahn,sceptic_markers,2022,5
+klimawahn,sceptic_markers,2023,9
+klimawahn,sceptic_markers,2024,8
+klimawahn,sceptic_markers,2025,19
+klimawahn,sceptic_markers,2026,17
+klimasekte,sceptic_markers,2004,0
+klimasekte,sceptic_markers,2005,0
+klimasekte,sceptic_markers,2006,0
+klimasekte,sceptic_markers,2007,0
+klimasekte,sceptic_markers,2008,0
+klimasekte,sceptic_markers,2009,0
+klimasekte,sceptic_markers,2010,0
+klimasekte,sceptic_markers,2011,0
+klimasekte,sceptic_markers,2012,0
+klimasekte,sceptic_markers,2013,0
+klimasekte,sceptic_markers,2014,0
+klimasekte,sceptic_markers,2015,0
+klimasekte,sceptic_markers,2016,0
+klimasekte,sceptic_markers,2017,0
+klimasekte,sceptic_markers,2018,0
+klimasekte,sceptic_markers,2019,7
+klimasekte,sceptic_markers,2020,1
+klimasekte,sceptic_markers,2021,1
+klimasekte,sceptic_markers,2022,3
+klimasekte,sceptic_markers,2023,9
+klimasekte,sceptic_markers,2024,0
+klimasekte,sceptic_markers,2025,13
+klimasekte,sceptic_markers,2026,3
+klimakleber,sceptic_markers,2004,0
+klimakleber,sceptic_markers,2005,0
+klimakleber,sceptic_markers,2006,0
+klimakleber,sceptic_markers,2007,0
+klimakleber,sceptic_markers,2008,0
+klimakleber,sceptic_markers,2009,0
+klimakleber,sceptic_markers,2010,0
+klimakleber,sceptic_markers,2011,0
+klimakleber,sceptic_markers,2012,0
+klimakleber,sceptic_markers,2013,0
+klimakleber,sceptic_markers,2014,0
+klimakleber,sceptic_markers,2015,0
+klimakleber,sceptic_markers,2016,0
+klimakleber,sceptic_markers,2017,0
+klimakleber,sceptic_markers,2018,0
+klimakleber,sceptic_markers,2019,0
+klimakleber,sceptic_markers,2020,0
+klimakleber,sceptic_markers,2021,0
+klimakleber,sceptic_markers,2022,6
+klimakleber,sceptic_markers,2023,24
+klimakleber,sceptic_markers,2024,3
+klimakleber,sceptic_markers,2025,2
+klimakleber,sceptic_markers,2026,2
+klimaterror,sceptic_markers,2004,0
+klimaterror,sceptic_markers,2005,0
+klimaterror,sceptic_markers,2006,0
+klimaterror,sceptic_markers,2007,0
+klimaterror,sceptic_markers,2008,0
+klimaterror,sceptic_markers,2009,0
+klimaterror,sceptic_markers,2010,0
+klimaterror,sceptic_markers,2011,0
+klimaterror,sceptic_markers,2012,0
+klimaterror,sceptic_markers,2013,0
+klimaterror,sceptic_markers,2014,0
+klimaterror,sceptic_markers,2015,0
+klimaterror,sceptic_markers,2016,0
+klimaterror,sceptic_markers,2017,0
+klimaterror,sceptic_markers,2018,0
+klimaterror,sceptic_markers,2019,1
+klimaterror,sceptic_markers,2020,0
+klimaterror,sceptic_markers,2021,0
+klimaterror,sceptic_markers,2022,14
+klimaterror,sceptic_markers,2023,9
+klimaterror,sceptic_markers,2024,2
+klimaterror,sceptic_markers,2025,0
+klimaterror,sceptic_markers,2026,8
+rückerwärmung,sceptic_markers,2004,0
+rückerwärmung,sceptic_markers,2005,0
+rückerwärmung,sceptic_markers,2006,0
+rückerwärmung,sceptic_markers,2007,0
+rückerwärmung,sceptic_markers,2008,0
+rückerwärmung,sceptic_markers,2009,0
+rückerwärmung,sceptic_markers,2010,0
+rückerwärmung,sceptic_markers,2011,0
+rückerwärmung,sceptic_markers,2012,0
+rückerwärmung,sceptic_markers,2013,0
+rückerwärmung,sceptic_markers,2014,0
+rückerwärmung,sceptic_markers,2015,0
+rückerwärmung,sceptic_markers,2016,0
+rückerwärmung,sceptic_markers,2017,0
+rückerwärmung,sceptic_markers,2018,2
+rückerwärmung,sceptic_markers,2019,1
+rückerwärmung,sceptic_markers,2020,0
+rückerwärmung,sceptic_markers,2021,0
+rückerwärmung,sceptic_markers,2022,0
+rückerwärmung,sceptic_markers,2023,0
+rückerwärmung,sceptic_markers,2024,0
+rückerwärmung,sceptic_markers,2025,0
+rückerwärmung,sceptic_markers,2026,0
