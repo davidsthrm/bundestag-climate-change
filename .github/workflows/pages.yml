@@ -1,10 +1,13 @@
-# Publish the project page (hub, board, results, slides, climate explorer) to GitHub Pages (#31).
+# Publish the project page (hub, board, results, climate explorer) to GitHub Pages (#31).
+# Pull requests into main only build (artifact github-pages to download); deploy runs from main.
 # One-time setting by the repo owner: Settings -> Pages -> Source "GitHub Actions".
 # Nothing built is committed; the explorer reads the committed tables in results/.
 name: Pages
 
 on:
   push:
+    branches: [main]
+  pull_request:
     branches: [main]
   workflow_dispatch:
 
@@ -45,6 +48,7 @@ jobs:
           path: _site
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     environment:

@@ -16,6 +16,19 @@ const topMonths = [...data.monthly]
   .slice(0, 15);
 const corrShare = data.correlations.filter((d) => d.target === "Climate sentence share");
 const corrSpeech = data.correlations.filter((d) => d.target === "Climate speech share");
+
+// Same top bar as the project hub (web/static/common.js). On the site the hub sits one level up;
+// with `npm run dev` it is the local server (python web/server.py), which also has the local-only pages.
+const dev = import.meta.env.DEV;
+const hub = dev ? "http://localhost:8000/" : "../";
+const pages: [string, string, boolean?][] = [
+  [`${hub}index.html`, "Overview"],
+  ...(dev ? [[`${hub}explorer.html`, "Data & speeches"] as [string, string]] : []),
+  ["./", "Climate explorer", true],
+  [`${hub}results.html`, "Results"],
+  [`${hub}board.html`, "Board"],
+  ...(dev ? [[`${hub}slides.html`, "Slides"] as [string, string]] : []),
+];
 ---
 
 <html lang="en">
@@ -26,17 +39,22 @@ const corrSpeech = data.correlations.filter((d) => d.target === "Climate speech 
     <link rel="icon" href="data:," />
   </head>
   <body>
+    <header class="topbar">
+      <div class="in">
+        <a class="brand" href={`${hub}index.html`}>Heat Without Debate?</a>
+        <nav>{pages.map(([href, label, on]) => <a href={href} class={on ? "on" : undefined}>{label}</a>)}</nav>
+        <button class="theme" id="theme-toggle" type="button" title="Toggle light / dark">◐</button>
+      </div>
+    </header>
     <main>
       <header class="top">
         <div>
           <h1>Heat Without Debate?</h1>
           <p class="lede">
             Climate change in the German Bundestag next to the physical climate signal and public attention,{" "}
-            {meta.first_month} to {meta.last_month}. Exploratory view of the pipeline outputs so far.{" "}
-            <a href="../">Project hub</a>
+            {meta.first_month} to {meta.last_month}. Exploratory view of the pipeline outputs so far.
           </p>
         </div>
-        <button class="theme" id="theme-toggle" type="button">Toggle theme</button>
       </header>
 
       <p class="note">

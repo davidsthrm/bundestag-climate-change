@@ -1,8 +1,9 @@
-"""Build the static project page for GitHub Pages (#31): hub, board, results, slides and the climate explorer.
+"""Build the static project page for GitHub Pages (#31): hub, board, results and the climate explorer.
 
 The hub pages in web/static/ switch to static mode (const SITE in common.js), repository files are copied
 next to them (the SERVABLE list of web/server.py without annotation/), and the server API answers that
-pages need are written as api/<name>.json. The speech explorer needs data/ and stays local.
+pages need are written as api/<name>.json. The speech explorer needs data/ and the slides are for the talk;
+both stay local.
 
 Run from the repository root, after `npm run build` in viz/:
     python web/build_site.py --out _site --viz viz/dist
@@ -28,8 +29,8 @@ sys.path.insert(0, str(WEB))
 import server  # noqa: E402  (ROOT, SERVABLE, api_results, api_slides; importing loads no data)
 
 ROOT = server.ROOT
-LOCAL_ONLY_PAGES = {"explorer.html"}          # needs data/interim (speech texts)
-LOCAL_ONLY_FILES = ("annotation/",)           # speech sentences; the public page shows aggregates only
+LOCAL_ONLY_PAGES = {"explorer.html", "slides.html"}  # speech texts need data/interim; the talk stays off the page
+LOCAL_ONLY_FILES = ("annotation/", "slides/")  # speech sentences (the page shows aggregates only); the talk
 MARKER = ".site-build"                        # --out is only wiped if it holds this file
 
 
@@ -63,9 +64,10 @@ def check(out: Path, files: list[str]) -> None:
                 problems.append(f"{f}: EM-DAT event rows (licence forbids redistribution)")
             if "text" in header:
                 problems.append(f"{f}: has a text column")
-    for page in ["index.html", "board.html", "results.html", "slides.html", "viz/index.html"]:
+    for page in ["index.html", "board.html", "results.html", "viz/index.html"]:
         if not (out / page).exists():
             problems.append(f"{page}: missing")
+    problems += [f"{p}: local-only page" for p in LOCAL_ONLY_PAGES if (out / p).exists()]
     if problems:
         sys.exit("site check failed:\n  " + "\n  ".join(problems))
 
@@ -104,10 +106,8 @@ def main() -> None:
     for ph in results["phases"]:
         ph["files"] = [f for f in ph["files"] if f in copied]
     results["annotation"] = []
-    slides = {"decks": [d for d in server.api_slides({})["decks"] if d in copied]}
     (out / "api").mkdir()
-    for name, data in (("results", results), ("slides", slides)):
-        (out / "api" / f"{name}.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    (out / "api" / "results.json").write_text(json.dumps(results, ensure_ascii=False), encoding="utf-8")
 
     if a.viz:
         if not (a.viz / "index.html").exists():

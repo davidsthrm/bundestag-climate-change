@@ -2,7 +2,7 @@
 
 Student project for a university NLP module.
 
-Project page: https://davidsthrm.github.io/bundestag-climate-change/ (climate explorer, board, results, slides).
+Project page: https://davidsthrm.github.io/bundestag-climate-change/ (climate explorer, board, results).
 Local hub with the speech explorer: `python web/server.py`; details in [docs/context/dashboard.md](docs/context/dashboard.md).
 
 ## Research question

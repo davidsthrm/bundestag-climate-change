@@ -14,7 +14,7 @@ const PAGES = [
   [VIZ_URL, "Climate explorer"],
   ["results.html", "Results"],
   ["board.html", "Board"],
-  ["slides.html", "Slides"],
+  ...(STATIC ? [] : [["slides.html", "Slides"]]),  // the talk stays off the public site
 ];
 
 function topbar() {

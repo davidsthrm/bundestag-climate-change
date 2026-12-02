@@ -44,7 +44,7 @@
       <p>Key numbers per CRISP-DM phase and all generated tables and figures in <code>results/</code>.</p></a>
     <a class="card link" href="board.html"><div class="k">Work</div><h2>Board</h2>
       <p>GitHub issues as a kanban board: backlog, in progress, in review, done; linked pull requests.</p></a>
-    <a class="card link" href="slides.html"><div class="k">Talk</div><h2>Slides</h2>
+    <a class="card link" id="slides-card" href="slides.html"><div class="k">Talk · local only</div><h2>Slides</h2>
       <p>The Marp presentation in <code>slides/</code>, rendered live from the Markdown.</p></a>
   </div>
 
@@ -71,6 +71,7 @@ const tiles = (rows, first, last, nMonths) => document.getElementById("tiles").i
 // static site: tiles and chart from the committed table of src/07_dashboard_tables.py
 async function staticOverview() {
   document.getElementById("explorer-card").remove();
+  document.getElementById("slides-card").remove();
   document.getElementById("files-card").innerHTML = `<h3>This page</h3><p class="muted small">Static build of the
     project hub. The speech explorer and the pipeline status need the local server: <code>python web/server.py</code>.</p>`;
   const { columns, rows } = await api("csv", { path: "results/2_data_understanding/tables/07_monthly.csv" });

@@ -6,7 +6,8 @@ not the deployment chapter (see [decisions.md](decisions.md)).
 ## What runs where
 | Part | Local (`python web/server.py`, http://localhost:8000) | Project page (GitHub Pages) |
 |---|---|---|
-| Hub, results, slides (`web/static/`) | yes, files via `/repo/...` | yes, files copied next to the pages |
+| Hub, results (`web/static/`) | yes, files via `/repo/...` | yes, files copied next to the pages |
+| Slides (`slides.html`, `slides/`) | yes | no (the talk stays off the public page) |
 | Board | `gh` CLI on the server, shows GitHub usernames | GitHub REST API from the browser, no usernames, 60 requests per hour per IP |
 | Climate explorer (`viz/`) | `npm run dev` in `viz/` | `/viz/` |
 | Speech explorer (`explorer.html`) | yes (needs `data/interim/`) | no |
