@@ -31,7 +31,8 @@ Work items: #15 (paper), #16 (slides). `#N` = issue N of this repository.
 | Conclusion | 0.5 |
 
 - The protocol analyser is the deployment chapter, if we keep it (see [decisions.md](decisions.md)).
-- The Astro app in `viz/` is only a helper for understanding the data, not the deployment.
+- The Astro app in `viz/` (online as part of the project page, #31) is only a helper for understanding
+  the data, not the deployment.
 - Key numbers per chapter: README of the matching `results/` phase.
 
 ## Dates (2026)

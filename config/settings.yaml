@@ -23,3 +23,9 @@ relevance_sample2_terms: [dekarbonisier, "1,5-grad", "1,5 grad", 2-grad-, zwei-g
   erwärmung, meeresspiegelanstieg, anstieg des meeresspiegels, steigende meeresspiegel, extremwetter,
   fridays for future, letzte generation, treibhausneutral, klimatische veränderung, klimatischen veränderung,
   klimatisch bedingt, klimatischen auswirkung]
+# dashboard tables (src/07_dashboard_tables.py, #31)
+dashboard_rolling_months: 12      # window of the smoothed series (_12m columns)
+dashboard_rolling_min: 6          # months with data needed inside one window
+dashboard_corr_lags: [0, 1, 3, 12]  # lags in months for the correlation table
+dashboard_parties: ["CDU/CSU", "SPD", "GRÜNE", "FDP", "DIE LINKE", "AfD", "BSW"]
+dashboard_min_party_year_sentences: 2000   # party-years with fewer sentences are dropped (e.g. BSW 2024)

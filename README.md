@@ -2,6 +2,9 @@
 
 Student project for a university NLP module.
 
+Project page: https://davidsthrm.github.io/bundestag-climate-change/ (climate explorer, board, results).
+Local hub with the speech explorer: `python web/server.py`; details in [docs/context/dashboard.md](docs/context/dashboard.md).
+
 ## Research question
 Does the Bundestag's attention to climate change follow the **physical climate signal** or
 **public attention**? Extension: differences between parties, including the
@@ -65,6 +68,7 @@ government and opposition. Tested with three methods: lexicon + TF-IDF, embeddin
 | 4c | `src/04c_heat_mortality.py` | heat-related deaths in Germany (RKI), monthly 2016–today, yearly 2004–today |
 | 5 | `src/05_trends.py`      | monthly Google Trends index (DE) |
 | 6 | `src/06_merge.py`       | one monthly panel in `data/processed/` |
+| 7 | `src/07_dashboard_tables.py` | aggregate tables for the dashboard (`results/2_data_understanding/tables/07_*.csv`) |
 
 ## Data sources
 | Data | Source | Coverage | How we get it |

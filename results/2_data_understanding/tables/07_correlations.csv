@@ -1,0 +1,13 @@
+target,driver,lag0,lag1,lag3,lag12,lag0_12m
+Climate sentence share,Trends: Klimawandel,0.35709,0.31228,0.25325,0.23398,0.76725
+Climate sentence share,Trends: Klimaschutz,0.34041,0.21778,0.20729,0.14938,0.75319
+Climate sentence share,Trends: Klima,-0.11544,-0.16128,0.00157,-0.26015,-0.46886
+Climate sentence share,Trends: Hitzewelle,0.11246,0.14782,0.18889,0.09711,0.54319
+Climate sentence share,Temp. anomaly DE,0.19806,0.23966,0.28955,0.15532,0.59901
+Climate sentence share,Temp. anomaly global,0.37158,0.38911,0.37226,0.32558,0.63517
+Climate speech share,Trends: Klimawandel,0.29143,0.31542,0.27949,0.25184,
+Climate speech share,Trends: Klimaschutz,0.32791,0.24013,0.25015,0.18273,
+Climate speech share,Trends: Klima,-0.11962,-0.13479,-0.09239,-0.26416,
+Climate speech share,Trends: Hitzewelle,0.16373,0.22231,0.19328,0.19774,
+Climate speech share,Temp. anomaly DE,0.18646,0.2427,0.24445,0.25442,
+Climate speech share,Temp. anomaly global,0.47069,0.4646,0.42907,0.39983,

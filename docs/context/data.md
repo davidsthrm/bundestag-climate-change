@@ -174,6 +174,20 @@ Columns below were read from the real files on 11 Nov 2026, unless marked otherw
     RKI yearly sums.
   - 2026-09 has only 2 modelled weeks (report ended with week 37).
 
+## Dashboard tables
+- Written by `src/07_dashboard_tables.py` (#31) from `sentences_relevant.parquet`, `temperature_monthly.csv`
+  and `trends_monthly.csv` into `results/2_data_understanding/tables/`; committed, read by `viz/` and the
+  project page. Aggregates only: no sentence text, no speaker names, no EM-DAT.
+- Climate / energy / sceptic = the step-2 flags `relevant`, `energy`, `sceptic`. Window and lags:
+  `dashboard_*` in `config/settings.yaml`.
+- `07_monthly.csv`: 273 months; `month, sentences, climate, energy, sceptic, speeches, climate_speeches,
+  main_topic, share, speech_share, share_12m, temp_de, anomaly_de, anomaly_global, anomaly_de_12m,
+  anomaly_global_12m`, one column per Trends term and its `_12m` mean. Months without sittings have
+  empty counts.
+- `07_correlations.csv` (`target, driver, lag0, lag1, lag3, lag12, lag0_12m`), `07_party_year.csv`,
+  `07_party_total.csv`, `07_gov_year.csv`, `07_lp.csv`, `07_role.csv`, `07_keywords_year.csv`
+  (`term, group, year, n`, every term × year, zeros included).
+
 ## Planned outputs (scripts are stubs)
 - `data/interim/windows_stance.parquet` (`src/03_stance.py`).
 - `data/processed/panel_monthly.csv` (`src/06_merge.py`, #8).

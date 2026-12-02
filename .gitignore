@@ -26,3 +26,6 @@ Thumbs.db
 models/
 *.bin
 *.safetensors
+
+# GitHub Pages build output (web/build_site.py)
+/_site/

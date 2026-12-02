@@ -34,6 +34,8 @@ The README is the single source; the bullets below are a short form.
   (PR #20).
 - It is the deployment chapter, if we keep it; the `viz/` app is only a helper for understanding
   the data (PR #20).
+- The dashboard (climate explorer `viz/`, board, project hub) is published as the project page on
+  GitHub Pages from the aggregate tables in `results/`; it stays a helper, not the deployment (#31).
 - Needs the relevance filter (#5) and the best stance method (#9–#13) first.
 
 ## Success criteria
