@@ -30,17 +30,20 @@ Work items: #15 (paper), #16 (slides). `#N` = issue N of this repository.
 | Deployment | 0.5 |
 | Conclusion | 0.5 |
 
-- The protocol analyser is the deployment chapter, if we keep it (see [decisions.md](decisions.md)).
+- The speech analyzer (protocol analyser and speech explorer in one tool, #23) is the deployment
+  chapter, if we keep it (see [decisions.md](decisions.md), #33).
 - The Astro app in `viz/` (online as part of the project page, #31) is only a helper for understanding
   the data, not the deployment.
 - Key numbers per chapter: README of the matching `results/` phase.
 
 ## Dates (2026)
-- 6 Dec: draft (internal).
-- 11 Dec: dry run of the talk (internal).
-- 14 Dec: final version (internal).
+- 12 Dec: results frozen (internal).
+- 14 Dec: paper final (internal).
+- 15 Dec: dry run of the talk (internal).
 - 16 Dec: submission.
-- 17–18 Dec: talks.
+- 17–18 Dec: talks; ours on 18 Dec, 9:00.
+- The paper is written alongside: whoever merges a step writes its paragraphs; results and
+  discussion after 12 Dec (#33).
 
 ## Still open with the lecturer
 - Template.

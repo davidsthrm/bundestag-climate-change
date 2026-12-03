@@ -26,6 +26,12 @@ The README is the single source; the bullets below are a short form.
   methods (#2).
 
 ## Second goal: protocol analyser
+- The speech explorer and the protocol analyser (#23) become one speech analyzer on Pages: every
+  climate passage with party, date, matched keywords and the stance from all four methods next to
+  the gold label, filterable by party, period and method disagreement. All methods write one
+  shared prediction file (window, method, label) that the analyzer reads; analysing a new
+  protocol runs locally with one command (#33).
+- The conditions below still hold: it comes last and is dropped first if time gets tight (#33).
 - Next to answering the research question, we build a protocol analyser: input one plenary
   protocol (XML or session number); the pipeline runs on it (convert, relevance filter, stance);
   the output shows whether climate was a topic and how much, which speakers and parties, and
@@ -37,6 +43,20 @@ The README is the single source; the bullets below are a short form.
 - The dashboard (climate explorer `viz/`, board, project hub) is published as the project page on
   GitHub Pages from the aggregate tables in `results/`; it stays a helper, not the deployment (#31).
 - Needs the relevance filter (#5) and the best stance method (#9–#13) first.
+
+## Work split and plan (#33)
+- Chain A (#8 → #12 → #11 → H3 → #14: panel, time series, LLM) and chain B (#5 → #32 → #6 → #7 →
+  #9, #10 → #13: gold set, classic methods, evaluation) have one owner each, recorded as the
+  assignees of the issues. The final product (#23, results page, #15, #16) is built together (#33).
+- Gold set: 200 windows, both annotators label all of them, κ on all of them (#6, #7); done by
+  7 Dec, because chain A depends on it (#11, H3) (#33).
+- LLM for #11: an open model on the NVIDIA Spark, chosen by chain A by 7 Dec; the embeddings for
+  #10 run there too (#33).
+- One hub, two modes: every page exists once; Pages shows everything legal to publish, anything
+  that needs `data/` runs locally; the local hub also serves the climate explorer (#33).
+- One monthly aggregation: `06_merge.py` builds the panel, `07_dashboard_tables.py` reads it (#33).
+- Timeline: results frozen 12 Dec, paper final 14 Dec, dry run 15 Dec, submission 16 Dec, talk
+  18 Dec; dates in [paper.md](paper.md#dates-2026) (#33).
 
 ## Success criteria
 Full text: [README.md, "Success criteria"](../../README.md#success-criteria).
