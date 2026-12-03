@@ -11,6 +11,12 @@ script prefix (e.g. `02_precision_by_period.csv`).
 |---|---|---|---|
 | 64,891 (1.26 %) | climate-relevant sentences of 5,142,813 | `src/02_relevance.py` | this PR (#5) |
 | 3,111 | main-topic speeches (≥ 20 % relevant, ≥ 2 hits) of 206,915 | `src/02_relevance.py` | this PR (#5) |
+| 42,081 | stance windows (hit sentence ± 2, merged, ≤ 7 sentences) in 19,710 speeches, 215,990 sentences | `src/03_stance.py` | this PR (#32) |
+| 26,288 | windows with one hit sentence | `src/03_stance.py` | this PR (#32) |
+| 22,459 / 19,622 | windows of government / opposition parties | `src/03_stance.py` | this PR (#32) |
+| 11,049 / 10,293 / 9,213 / 4,160 / 3,729 / 3,415 | windows of CDU/CSU / SPD / GRÜNE / DIE LINKE / AfD / FDP (fraktionslos 204, BSW 18); per term in `03_windows_party_lp.csv` | `src/03_stance.py` | this PR (#32) |
+| 1,159 / 5,460 / 5,163 / 4,708 / 9,300 / 10,847 / 5,444 | windows per Bundestag term 15–21 | `src/03_stance.py` | this PR (#32) |
+| 387 | windows with a sceptic marker | `src/03_stance.py` | this PR (#32) |
 | 98 % | round 1, rules before the review: precision of flagged sentences (100 check sentences; labels by Claude) | `src/02_relevance.py --summarise` | e94dcf3 |
 | 88 % | round 1, rules before the review: climate share among unflagged "klima" sentences (50), i.e. a recall gap, fixed by the prefix rule | `src/02_relevance.py --summarise` | e94dcf3 |
 | 273 | months in `disasters_monthly.csv` (2004-01..2026-09), no gaps | `src/04b_disasters.py` | 0dde8fd |
