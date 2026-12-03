@@ -175,8 +175,8 @@ Columns below were read from the real files on 11 Nov 2026, unless marked otherw
   - 2026-09 has only 2 modelled weeks (report ended with week 37).
 
 ## Dashboard tables
-- Written by `src/07_dashboard_tables.py` (#31) from `sentences_relevant.parquet`, `temperature_monthly.csv`
-  and `trends_monthly.csv` into `results/2_data_understanding/tables/`; committed, read by `viz/` and the
+- Written by `src/07_dashboard_tables.py` (#31): `07_monthly.csv` from `panel_monthly.csv` (group `all`, #8),
+  the other tables from `sentences_relevant.parquet`; into `results/2_data_understanding/tables/`; committed, read by `viz/` and the
   project page. Aggregates only: no sentence text, no speaker names, no EM-DAT.
 - Climate / energy / sceptic = the step-2 flags `relevant`, `energy`, `sceptic`. Window and lags:
   `dashboard_*` in `config/settings.yaml`.
@@ -195,6 +195,7 @@ Columns below were read from the real files on 11 Nov 2026, unless marked otherw
   or `Opposition` (`party_in_government` on the speech date). Speeches without party or government status
   count only in `all` (up to 0.55 % of a month's sentences).
 - Attention: `sentences`, `climate` (relevant sentences), `share` = climate / sentences (measure a);
+  `energy`, `sceptic` (sentences with the step-2 flags);
   `speeches`, `main_topic` (main-topic speeches), `main_share` = main_topic / speeches (measure b);
   `climate_speeches` (≥ 1 relevant sentence), `speech_share` = climate_speeches / speeches.
 - Exogenous, the same on every row of a month: `temp_de`, `anomaly_de`, `anomaly_global`; the Trends
@@ -204,7 +205,7 @@ Columns below were read from the real files on 11 Nov 2026, unless marked otherw
   (2022-04, 2023-04); both in `config/settings.yaml`.
 - Months without sittings (28 in `all`) and party-months without a speech have empty counts and shares,
   not 0. Sparse groups: AfD 98 months, BSW 15, FDP 189, the others 245.
-- Group `all` equals `07_monthly.csv` (same counts and shares). No stance columns yet (#33).
+- Values are written unrounded. `07_monthly.csv` is built from group `all`. No stance columns yet (#33).
 
 ## Planned outputs (scripts are stubs)
 - `data/interim/windows_stance.parquet` (`src/03_stance.py`).

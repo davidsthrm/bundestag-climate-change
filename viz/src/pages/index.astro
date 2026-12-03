@@ -262,7 +262,7 @@ const pages: [string, string, boolean?][] = [
           <li>Correlations are descriptive Pearson coefficients on monthly data, not models. Time-series methods (detrending, lags, ARIMA/VAR) belong in the real analysis.</li>
           <li>Google Trends values are sampled by Google; a re-export on another day can differ slightly.</li>
           <li>Data ends {meta.last_month} (<code>end_date</code> in <code>config/settings.yaml</code>).</li>
-          <li>Rebuild the data: <code>python src/07_dashboard_tables.py</code> (writes <code>results/2_data_understanding/tables/07_*.csv</code>), then <code>npm run dev</code> in <code>viz/</code>.</li>
+          <li>Rebuild the data: <code>python src/06_merge.py</code>, then <code>python src/07_dashboard_tables.py</code> (writes <code>results/2_data_understanding/tables/07_*.csv</code>), then <code>npm run dev</code> in <code>viz/</code>.</li>
         </ul>
       </section>
       <footer class="foot">

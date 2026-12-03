@@ -10,7 +10,8 @@ Output: data/processed/panel_monthly.csv
         dashboard_parties, or Government parties / Opposition (party_in_government on the speech date)
 
 Rules
-- Attention (a) share = climate sentences / sentences (#3).
+- Attention (a) share = climate sentences / sentences (#3). energy / sceptic = sentences with the step-2
+  flags (dashboard, robustness variant core + energy in #14).
 - Attention (b) main_share = main-topic speeches / speeches (#3, PR #18); speech_share = speeches with
   at least one climate sentence / speeches, as on the dashboard (#8).
 - Every month from start_date to end_date is present for every group. Months without sittings, and
@@ -33,7 +34,7 @@ SENTENCES = ROOT / "data" / "interim" / "sentences_relevant.parquet"
 PROCESSED = ROOT / "data" / "processed"
 OUT = PROCESSED / "panel_monthly.csv"
 SETTINGS = yaml.safe_load((ROOT / "config" / "settings.yaml").read_text(encoding="utf-8"))
-COUNTS = ["sentences", "climate", "speeches", "climate_speeches", "main_topic"]
+COUNTS = ["sentences", "climate", "energy", "sceptic", "speeches", "climate_speeches", "main_topic"]
 
 
 def need(name: str) -> Path:
@@ -46,14 +47,15 @@ def need(name: str) -> Path:
 def attention(df: pd.DataFrame, speech: pd.DataFrame, key: str | None) -> pd.DataFrame:
     """Counts and shares per month (and key) from the sentence and the speech table."""
     by = ["month"] + ([key] if key else [])
-    s = df.groupby(by).agg(sentences=("relevant", "size"), climate=("relevant", "sum"))
+    s = df.groupby(by).agg(sentences=("relevant", "size"), climate=("relevant", "sum"),
+                           energy=("energy", "sum"), sceptic=("sceptic", "sum"))
     p = speech.groupby(by).agg(speeches=("climate", "size"), climate_speeches=("climate", "sum"),
                                main_topic=("main_topic", "sum"))
     return s.join(p)
 
 
 def main() -> None:
-    cols = ["speech_id", "month", "party", "party_in_government", "relevant", "main_topic"]
+    cols = ["speech_id", "month", "party", "party_in_government", "relevant", "energy", "sceptic", "main_topic"]
     df = pd.read_parquet(SENTENCES, columns=cols)
     df["side"] = df.party_in_government.map({True: "Government parties", False: "Opposition"})
     speech = df.groupby("speech_id").agg(month=("month", "first"), party=("party", "first"),
@@ -90,7 +92,7 @@ def main() -> None:
     exo["spike"] = exo.month.isin(SETTINGS["spike_months"]).astype(int)
 
     panel = panel.merge(exo, on="month", how="left").sort_values(["month", "group_type", "group"])
-    panel.round(6).to_csv(OUT, index=False)
+    panel.to_csv(OUT, index=False)
     a = panel[panel.group_type == "all"]
     print(f"wrote {OUT.relative_to(ROOT)}: {len(panel)} rows ({len(months)} months x "
           f"{panel.group.nunique()} groups), {a.sentences.isna().sum()} months without sittings")

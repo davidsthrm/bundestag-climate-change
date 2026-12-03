@@ -94,6 +94,7 @@ python src/04_temperature.py         # -> data/processed/temperature_monthly.csv
 python src/04b_disasters.py          # -> data/processed/disasters_monthly.csv
 python src/04c_heat_mortality.py     # -> data/processed/heat_mortality_monthly.csv + _yearly.csv
 python src/05_trends.py              # -> data/processed/trends_monthly.csv
+python src/06_merge.py               # -> data/processed/panel_monthly.csv (needs 02, 04, 04b, 04c, 05)
 ```
 
 ### Google Trends export (manual)
