@@ -14,11 +14,13 @@ Output: data/interim/sentences_relevant.parquet  (all sentences + flags + speech
         results/3_data_preparation/tables/02_klima_words.csv    (every word containing "klima", with counts)
         annotation/02_relevance_check_2.csv  (second check sample, only with --sample or if missing;
                                              the first one, 02_relevance_check.csv, comes from commit e94dcf3)
+        annotation/02_relevance_check_2_blind.csv  (blind view for the human annotator, only with --blind)
 
 python src/02_relevance.py                # flag and write the tables
 python src/02_relevance.py --sample       # also (re)write the second check sample
+python src/02_relevance.py --blind        # blind view of the second check sample (id, text, is_climate)
 python src/02_relevance.py --summarise    # precision/recall from a marked check sample (default round 1;
-python src/02_relevance.py --summarise 2  #   round 2 = 02_relevance_check_2.csv)
+python src/02_relevance.py --summarise 2  #   round 2: human labels from the blind file, plus kappa vs. is_climate_claude)
 """
 from __future__ import annotations
 
@@ -34,6 +36,7 @@ IN = ROOT / "data" / "interim" / "sentences.parquet"
 OUT = ROOT / "data" / "interim" / "sentences_relevant.parquet"
 TABLES = ROOT / "results" / "3_data_preparation" / "tables"
 CHECKS = {"1": ROOT / "annotation" / "02_relevance_check.csv", "2": ROOT / "annotation" / "02_relevance_check_2.csv"}
+BLIND = ROOT / "annotation" / "02_relevance_check_2_blind.csv"
 SETTINGS = yaml.safe_load((ROOT / "config" / "settings.yaml").read_text(encoding="utf-8"))
 KEYWORDS = yaml.safe_load((ROOT / "config" / "keywords_de.yaml").read_text(encoding="utf-8"))
 
@@ -154,9 +157,35 @@ def check_sample(df: pd.DataFrame, norm: pd.Series) -> None:
           f"({sample['kind'].value_counts().to_dict()})")
 
 
+def blind() -> None:
+    """Blind view of the second check sample: kind, matched and lp hidden, same (shuffled) order."""
+    s = pd.read_csv(CHECKS["2"])
+    s[["id", "text"]].assign(is_climate="").to_csv(BLIND, index=False)
+    print(f"wrote {BLIND.relative_to(ROOT)}: {len(s)} sentences, mark is_climate with 1 or 0")
+
+
+def agreement(s: pd.DataFrame) -> None:
+    """Cohen's kappa between the human labels (is_climate) and the Claude labels (is_climate_claude)."""
+    if s["is_climate_claude"].isna().any():
+        sys.exit(f"{s['is_climate_claude'].isna().sum()} rows have no Claude label yet")
+    h, c = s["is_climate"].astype(int), s["is_climate_claude"].astype(int)
+    p_o = (h == c).mean()
+    p_e = h.mean() * c.mean() + (1 - h.mean()) * (1 - c.mean())
+    out = pd.DataFrame({"n": [len(s)], "agreement": [p_o], "kappa": [(p_o - p_e) / (1 - p_e)],
+                        "both_1": [((h == 1) & (c == 1)).sum()], "both_0": [((h == 0) & (c == 0)).sum()],
+                        "human_1_claude_0": [(h > c).sum()], "human_0_claude_1": [(h < c).sum()]}).round(3)
+    out.to_csv(TABLES / "02_relevance_check_2_agreement.csv", index=False)
+    print("\n" + out.to_string(index=False))
+    print("\ndisagreements:\n" + s.loc[h != c, ["id", "kind", "is_climate", "is_climate_claude", "text"]]
+          .to_string(index=False))
+
+
 def summarise(round_: str) -> None:
     check = CHECKS[round_]
     s = pd.read_csv(check)
+    if round_ == "2":  # human labels from the blind file; sep sniffed, German Excel writes ";"
+        human = pd.read_csv(BLIND, sep=None, engine="python")[["id", "is_climate"]]
+        s = s.drop(columns="is_climate").merge(human, on="id", how="left", validate="1:1")
     if s["is_climate"].isna().any():
         sys.exit(f"{s['is_climate'].isna().sum()} rows in {check.relative_to(ROOT)} are not marked yet (1/0)")
     flagged = s[~s["kind"].str.startswith(RECALL_KINDS)]
@@ -171,9 +200,13 @@ def summarise(round_: str) -> None:
     print(out.to_string())
     print("\nprecision = climate_share of the flagged kinds / all flagged; for nonhit / recall: ..., "
           "climate_share = missed climate sentences among unflagged sentences")
+    if round_ == "2":
+        agreement(s)
 
 
 def main() -> None:
+    if "--blind" in sys.argv:
+        return blind()
     if "--summarise" in sys.argv:
         rest = sys.argv[sys.argv.index("--summarise") + 1:]
         return summarise(rest[0] if rest else "1")
