@@ -46,7 +46,9 @@ Agreed thresholds and criteria: [decisions.md](decisions.md). Values: `config/se
   schema in [data.md](data.md#stance-windows).
 - Labelling rules: [annotation/README.md](../../annotation/README.md) (whole window; speaker's own
   position decides).
-- Gold set: both annotators label the same sample (~200–300 windows) independently (#6, #7);
+- Gold set: both annotators label the same sample (200 windows, `src/03_stance.py --gold`: 32 per party
+  for the six parliamentary groups, equal per Bundestag term, plus 8 of fraktionslos / BSW; no oversampling
+  of contra, stratum and weight in `annotation/03_gold_sample.csv`) independently (#6, #7);
   agreement reported as Cohen's κ; disagreements resolved; train/test split (#7).
 - Three methods on the same task: lexicon + TF-IDF baseline (#9), sentence embeddings +
   classifier (#10), LLM zero-/few-shot (#11).
