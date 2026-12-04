@@ -130,25 +130,25 @@ def tables(df: pd.DataFrame, norm: pd.Series, words: pd.Series) -> None:
 
 
 def check_sample(df: pd.DataFrame, norm: pd.Series) -> None:
-    """Second check sample: precision per new term and of the prefix rule; recall in groups of
+    """Second check sample, the same number of sentences per Bundestag term: precision of all current
+    rules (random relevant sentences; kind = the rule that flagged them) and recall in groups of
     unflagged sentences where missed climate sentences are likely."""
-    seed, s = SETTINGS["relevance_sample_seed"], SETTINGS
-    only_rule = ~df["hit_klima_prefix"] & ~df["hit_klima_plain"]
-    parts = []
-    for term in s["relevance_sample2_terms"]:
-        only = df[only_rule & (df["matched"] == term)]  # flagged through this term alone
-        parts.append(only.sample(min(len(only), s["relevance_sample2_per_term"]), random_state=seed)
-                     .assign(kind=f"term: {term}"))
-    parts.append(df[df["hit_klima_prefix"]].sample(s["relevance_sample2_prefix"], random_state=seed)
-                 .assign(kind="klima_prefix"))
-    unflagged = ~df["relevant"]
+    seed, s = SETTINGS["relevance_sample2_seed"], SETTINGS
+    rule = pd.Series("flagged: core", index=df.index)
+    rule[df["hit_klima_prefix"]] = "flagged: klima_prefix"
+    rule[df["hit_klima_plain"]] = "flagged: klima_plain"
     groups = {"left_out": norm.str.contains(any_of(KEYWORDS["left_out"])),
               "energy": df["energy"], "main_topic": df["main_topic"]}
-    taken = pd.Series(False, index=df.index)  # groups are disjoint, first one in settings order wins
-    for name, n in s["relevance_sample2_recall"].items():
-        pool = df[unflagged & groups[name] & ~taken]
-        taken |= groups[name]
-        parts.append(pool.sample(min(n, len(pool)), random_state=seed).assign(kind=f"recall: {name}"))
+    parts = []
+    for _, d in df.groupby("lp"):
+        hits = d[d["relevant"]].sample(s["relevance_sample2_flagged_per_lp"], random_state=seed)
+        parts.append(hits.assign(kind=rule[hits.index]))
+        taken = pd.Series(False, index=d.index)  # groups are disjoint, first one in settings order wins
+        for name, n in s["relevance_sample2_recall_per_lp"].items():
+            group = groups[name][d.index]
+            pool = d[~d["relevant"] & group & ~taken]
+            taken |= group
+            parts.append(pool.sample(min(n, len(pool)), random_state=seed).assign(kind=f"recall: {name}"))
     sample = pd.concat(parts).sample(frac=1, random_state=seed)  # mixed, so kind is not obvious
     sample["id"] = sample["speech_id"].astype(str) + "_" + sample["seq_no"].astype(str)
     sample["is_climate"] = ""
