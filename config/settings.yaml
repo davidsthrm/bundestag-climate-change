@@ -5,7 +5,7 @@ attention_unit: "sentence"        # relevance / attention, measure (a): share of
 stance_unit: "window"             # hit sentence ± stance_context_window, same speech, overlaps merged
 stance_context_window: 2          # sentences before and after a hit
 stance_max_window: 7              # merged windows longer than this are split into windows of at most this length
-main_topic_threshold: 0.2         # share of relevant sentences per speech; provisional, recheck in #5
+main_topic_threshold: 0.2         # share of relevant sentences per speech; kept after #5
 main_topic_min_hits: 2            # and at least this many relevant sentences (short speeches)
 relevance_sample_seed: 5          # precision/recall check sample of src/02_relevance.py (#5)
 relevance_sample_hits: 80         # core hits, spread evenly over the Bundestag terms

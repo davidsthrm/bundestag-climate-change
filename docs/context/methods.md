@@ -37,6 +37,10 @@ Agreed thresholds and criteria: [decisions.md](decisions.md). Values: `config/se
   (a random draw from all ~5 M unflagged sentences would find almost none). Labelled by the rules in
   [annotation/README.md](../../annotation/README.md#relevance-check-is_climate), blind by one annotator
   (columns `kind`, `matched` and `lp` hidden), then κ against Claude labels; summary with `--summarise 2`.
+- Result round 2: κ = 0.72 (88 % agreement) on the independent labels; the 25 disagreements were then
+  decided by the policy (`is_climate_final`). Precision 98.6 % (95–100 % per term, no trend); misses are
+  mainly sentences with a `left_out` term (17 of 28 about climate), none among 21 energy and 21
+  main-topic sentences.
 - Main-topic threshold (20 %, ≥ 2 hits) is kept for now; 3,111 speeches pass, 419 of them have
   ≤ 5 sentences.
 

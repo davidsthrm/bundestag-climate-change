@@ -188,11 +188,13 @@ def summarise(round_: str) -> None:
         s = s.drop(columns="is_climate").merge(human, on="id", how="left", validate="1:1")
     if s["is_climate"].isna().any():
         sys.exit(f"{s['is_climate'].isna().sum()} rows in {check.relative_to(ROOT)} are not marked yet (1/0)")
+    # precision / recall from the adjudicated labels if there are any; kappa below uses the independent ones
+    label = "is_climate_final" if "is_climate_final" in s else "is_climate"
     flagged = s[~s["kind"].str.startswith(RECALL_KINDS)]
     out = pd.concat([
-        s.groupby("kind")["is_climate"].agg(n="size", climate_share="mean"),
-        flagged.groupby("lp")["is_climate"].agg(n="size", climate_share="mean").rename(lambda lp: f"lp {lp}"),
-        pd.DataFrame({"n": [len(flagged)], "climate_share": [flagged["is_climate"].mean()]}, index=["all flagged"]),
+        s.groupby("kind")[label].agg(n="size", climate_share="mean"),
+        flagged.groupby("lp")[label].agg(n="size", climate_share="mean").rename(lambda lp: f"lp {lp}"),
+        pd.DataFrame({"n": [len(flagged)], "climate_share": [flagged[label].mean()]}, index=["all flagged"]),
     ]).round(3)
     out.index.name = "subset"
     name = "02_relevance_check_summary.csv" if round_ == "1" else f"02_relevance_check_{round_}_summary.csv"

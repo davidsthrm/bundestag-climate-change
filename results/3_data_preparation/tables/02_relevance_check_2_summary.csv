@@ -1,0 +1,15 @@
+subset,n,climate_share
+flagged: core,114,1.0
+flagged: klima_plain,13,0.846
+flagged: klima_prefix,13,1.0
+recall: energy,21,0.0
+recall: left_out,28,0.607
+recall: main_topic,21,0.0
+lp 15,20,1.0
+lp 16,20,0.95
+lp 17,20,0.95
+lp 18,20,1.0
+lp 19,20,1.0
+lp 20,20,1.0
+lp 21,20,1.0
+all flagged,140,0.986
