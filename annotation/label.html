@@ -10,6 +10,9 @@ Labelling tool for the annotation CSVs (one file per annotator). Open this file 
 open your CSV, label with the keyboard, save. Works offline (falls back to the system font).
 Mode from the header: is_climate -> 1 climate / 0 not climate; label -> 1 pro / 2 neutral / 3 contra.
 Labels are kept in this browser until you save, so closing the tab loses nothing.
+Saving: Chrome and Edge write the opened file in place; other browsers download a copy.
+F marks a row as unsure (column `unsure` = 1, added on the first mark); ? shows the guidelines.
+The guidelines below are a short form of annotation/README.md: change both together.
 -->
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121619);--ink:light-dark(#121619,#e9ecef);--ink2:light-dark(#5d646b,#9aa3ab);--rule:light-dark(#d4d8dc,#2f363c);--panel:light-dark(#f4f5f6,#1a2024)}
@@ -38,6 +41,12 @@ button kbd{font:inherit;font-weight:400;opacity:.65;margin-right:8px}
 .drop strong{display:block;color:var(--ink);font-size:20px;margin-bottom:8px}
 .msg{font-size:14px;color:var(--ink2);min-height:22px;margin-top:16px}
 .done{background:var(--panel);padding:16px;margin-bottom:20px}
+.guide{background:var(--panel);padding:16px 20px;margin-top:24px;font-size:14px;line-height:1.5}
+.guide h2{font-size:15px;margin:0 0 8px}
+.guide dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 16px}
+.guide dt{font-weight:600;white-space:nowrap}
+.guide dd{margin:0}
+.guide p{margin:10px 0 0}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
@@ -48,6 +57,7 @@ button kbd{font:inherit;font-weight:400;opacity:.65;margin-right:8px}
   <span class="count" id="count"></span>
   <button id="open"><kbd>O</kbd>Open CSV</button>
   <button id="save" disabled><kbd>S</kbd>Save CSV</button>
+  <button id="help"><kbd>?</kbd>Guidelines</button>
   <input type="file" id="pick" accept=".csv,text/csv" hidden>
 </header>
 <div class="bar"><i id="bar"></i></div>
@@ -62,9 +72,11 @@ button kbd{font:inherit;font-weight:400;opacity:.65;margin-right:8px}
       <button id="prev"><kbd>←</kbd>Back</button>
       <button id="next"><kbd>→</kbd>Next</button>
       <button id="todo"><kbd>U</kbd>Next unlabelled</button>
+      <button id="flag"><kbd>F</kbd>Unsure</button>
       <span class="hint">Backspace clears the label</span>
     </div>
   </section>
+  <aside class="guide" id="guide" hidden>Open a CSV: the guidelines follow its mode (is_climate or label).</aside>
   <p class="msg" id="msg"></p>
 </main>
 <footer>Student project, DHBW Ravensburg · Heat Without Debate?</footer>
@@ -74,8 +86,24 @@ const MODES = {
   is_climate: [["1", "1", "Climate"], ["0", "0", "Not climate"]],
   label: [["1", "pro", "Pro"], ["2", "neutral", "Neutral"], ["3", "contra", "Contra"]],
 };
+const GUIDES = {
+  is_climate: `<h2>Is this sentence about climate change or climate policy? Judge the sentence alone; a mention is enough.</h2>
+<dl>
+<dt>1 climate</dt><dd>Climate change and its effects (also doubting or denying them); climate targets and agreements (1.5 / 2 degrees, Paris, climate neutrality); climate policy (ETS, CO2 price, CCS, decarbonisation, adaptation, climate finance, greenhouse-gas emissions); climate protest as such; derogatory climate words.</dd>
+<dt>0 not</dt><dd>Energy only (renewables, coal or nuclear exit) unless climate, greenhouse gases or decarbonisation are named; air pollution and local emissions; weather or local "Klima"; environment without climate; climate groups as actors in another topic; climate named only to say it is not the topic.</dd>
+</dl>
+<p>"Emissionen" alone: 1 if it points to greenhouse gases, 0 if to pollution or health. Fragments: only what is visible. Unsure: 1 only if a reader of just this sentence would say it is about climate.</p>`,
+  label: `<h2>The speaker's own stance toward climate action (mitigation or adaptation) in the whole window. Label the position, not whether it is true, legal or right.</h2>
+<dl>
+<dt>1 pro</dt><dd>Supports climate protection or more, faster, more ambitious action; criticises others for doing too little; prefers another instrument but affirms the goal.</dd>
+<dt>2 neutral</dt><dd>Factual, descriptive or procedural; rejects one measure without rejecting climate action; cost or social concerns without rejection; energy without a climate position; adaptation only described; no recognisable own position.</dd>
+<dt>3 contra</dt><dd>Rejects, ridicules or wants less climate action; denies or downplays climate change or its human cause; delay arguments against action (others first, our share is too small, too expensive, technology later, too late); other topics matter more; adaptation while rejecting mitigation or the human cause.</dd>
+</dl>
+<p>Quotes: the speaker's own view decides. Irony: the intended meaning. The same fact (e.g. China's emissions) is neutral alone, contra against German action, pro for more international effort. A neutral hit sentence in clearly contra context is contra.</p>`,
+};
+const FS = "showOpenFilePicker" in window;  // Chrome, Edge: save in place
 const $ = (id) => document.getElementById(id);
-let name = "", head = [], rows = [], col = "", opts = [], i = 0, sep = ",", dirty = false;
+let name = "", head = [], rows = [], col = "", opts = [], i = 0, sep = ",", dirty = false, handle = null;
 
 function parse(src) {
   sep = (src.split("\n")[0].match(/;/g) || []).length > (src.split("\n")[0].match(/,/g) || []).length ? ";" : ",";
@@ -95,10 +123,18 @@ const quote = (v) => /[",;\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v
 const key = () => "label:" + name + ":" + rows.length;
 const cell = (r, c) => r[head.indexOf(c)];
 const labelled = () => rows.filter((r) => cell(r, col) !== "").length;
+const unsure = (r) => cell(r, "unsure") === "1";
 
 function store() {
   dirty = true;
-  try { localStorage.setItem(key(), JSON.stringify(Object.fromEntries(rows.map((r) => [cell(r, "id"), cell(r, col)])))); } catch (e) {}
+  try {
+    localStorage.setItem(key(), JSON.stringify(Object.fromEntries(rows.map((r) => [cell(r, "id"), cell(r, col)]))));
+    localStorage.setItem(key() + ":unsure", JSON.stringify(rows.filter(unsure).map((r) => cell(r, "id"))));
+  } catch (e) {}
+}
+
+function addUnsure() {
+  if (!head.includes("unsure")) { head.push("unsure"); rows.forEach((r) => r.push("")); }
 }
 
 function load(file, src) {
@@ -111,24 +147,30 @@ function load(file, src) {
   try {
     const saved = JSON.parse(localStorage.getItem(key()) || "{}");
     for (const r of rows) { const v = saved[cell(r, "id")]; if (v && cell(r, col) === "") { r[head.indexOf(col)] = v; restored++; } }
+    const flags = new Set(JSON.parse(localStorage.getItem(key() + ":unsure") || "[]"));
+    if (flags.size) addUnsure();
+    for (const r of rows) if (flags.has(cell(r, "id")) && !unsure(r)) { r[head.indexOf("unsure")] = "1"; restored++; }
   } catch (e) {}
   dirty = restored > 0;
   $("file").textContent = name; $("col").textContent = col; $("save").disabled = false;
   $("drop").hidden = true; $("work").hidden = false;
   $("keys").innerHTML = opts.map(([k, , txt]) => `<button data-k="${k}"><kbd>${k}</kbd>${txt}</button>`).join("");
+  $("guide").innerHTML = GUIDES[col];
   i = Math.max(0, rows.findIndex((r) => cell(r, col) === ""));
-  $("msg").textContent = restored ? `Restored ${restored} labels from this browser. Save the CSV to keep them.` : "";
+  $("msg").textContent = (restored ? `Restored ${restored} labels or marks from this browser. Save the CSV to keep them. ` : "")
+    + (handle ? "Save writes this file in place." : "Save downloads a copy (in-place saving needs Chrome or Edge).");
   show();
 }
 
 function show() {
-  const n = labelled();
-  $("count").textContent = `${n} of ${rows.length} labelled`;
+  const n = labelled(), u = rows.filter(unsure).length;
+  $("count").textContent = `${n} of ${rows.length} labelled` + (u ? ` · ${u} unsure` : "");
   $("bar").style.width = (n / rows.length * 100) + "%";
   $("pos").textContent = `Row ${i + 1} of ${rows.length}`;
   $("text").textContent = cell(rows[i], "text");
   const v = cell(rows[i], col);
   for (const b of $("keys").children) b.classList.toggle("on", opts.find((o) => o[0] === b.dataset.k)[1] === v);
+  $("flag").classList.toggle("on", unsure(rows[i]));
   $("done").hidden = n < rows.length;
 }
 
@@ -138,12 +180,24 @@ function set(k) {
   if (i < rows.length - 1) i++;
   show();
 }
+function flag() { addUnsure(); rows[i][head.indexOf("unsure")] = unsure(rows[i]) ? "" : "1"; store(); show(); }
 const go = (d) => { i = Math.min(rows.length - 1, Math.max(0, i + d)); show(); };
 const todo = () => { const j = rows.findIndex((r, k) => k > i && cell(r, col) === ""); const f = j >= 0 ? j : rows.findIndex((r) => cell(r, col) === ""); if (f >= 0) { i = f; show(); } };
+const help = () => { $("guide").hidden = !$("guide").hidden; };
 
-function save() {
+async function save() {
   if (!rows.length) return;
   const csv = [head, ...rows].map((r) => r.map(quote).join(sep)).join("\n") + "\n";
+  if (handle) {
+    try {
+      if ((await handle.requestPermission({ mode: "readwrite" })) === "granted") {
+        const w = await handle.createWritable(); await w.write(csv); await w.close();
+        dirty = false;
+        $("msg").textContent = `Saved ${name} in place (${new Date().toLocaleTimeString()}).`;
+        return;
+      }
+    } catch (e) { $("msg").textContent = `Could not write ${name} in place (${e.message}); downloading a copy.`; }
+  }
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
   a.download = name; a.click(); URL.revokeObjectURL(a.href);
@@ -151,26 +205,41 @@ function save() {
   $("msg").textContent = `Saved ${name} to your downloads: replace the file in annotation/ with it.`;
 }
 
-function read(f) { if (f) f.text().then((src) => load(f.name, src)); }
-$("open").onclick = () => $("pick").click();
+function read(f, h = null) { if (f) f.text().then((src) => { handle = h; load(f.name, src); }); }
+async function open() {
+  if (!FS) return $("pick").click();
+  try { const [h] = await showOpenFilePicker({ types: [{ description: "CSV", accept: { "text/csv": [".csv"] } }] }); read(await h.getFile(), h); }
+  catch (e) { if (e.name !== "AbortError") $("msg").textContent = e.message; }
+}
+$("open").onclick = open;
 $("pick").onchange = (e) => read(e.target.files[0]);
 $("save").onclick = save;
+$("help").onclick = help;
 $("prev").onclick = () => go(-1);
 $("next").onclick = () => go(1);
 $("todo").onclick = todo;
+$("flag").onclick = flag;
 $("keys").onclick = (e) => { const b = e.target.closest("button"); if (b) set(b.dataset.k); };
 addEventListener("dragover", (e) => e.preventDefault());
-addEventListener("drop", (e) => { e.preventDefault(); read(e.dataTransfer.files[0]); });
+addEventListener("drop", (e) => {
+  e.preventDefault();
+  const it = e.dataTransfer.items[0], file = e.dataTransfer.files[0];  // dataTransfer is emptied after the event
+  if (FS && it && it.getAsFileSystemHandle) it.getAsFileSystemHandle().then((h) => h && h.kind === "file" ? h.getFile().then((f) => read(f, h)) : read(file));
+  else read(file);
+});
 addEventListener("beforeunload", (e) => { if (dirty) e.preventDefault(); });
 addEventListener("keydown", (e) => {
   if ((e.metaKey || e.ctrlKey) && e.key === "s") { e.preventDefault(); save(); return; }
   if (e.metaKey || e.ctrlKey || e.altKey) return;
-  if (e.key === "o") return $("pick").click();
+  if (e.key === "o") return open();
+  if (e.key === "?") return help();
+  if (e.key === "Escape") { $("guide").hidden = true; return; }
   if (!rows.length) return;
   if (e.key === "ArrowLeft") go(-1);
   else if (e.key === "ArrowRight") go(1);
   else if (e.key === "u") todo();
   else if (e.key === "s") save();
+  else if (e.key === "f") flag();
   else if (e.key === "Backspace") { rows[i][head.indexOf(col)] = ""; store(); show(); }
   else set(e.key);
 });
