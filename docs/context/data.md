@@ -140,6 +140,28 @@ Columns below were read from the real files on 11 Nov 2026, unless marked otherw
 - Tables: `results/3_data_preparation/tables/02_counts_month_party.csv`, `02_keyword_hits.csv`,
   `02_klima_words.csv` (`word, n_sentences, rule`).
 
+## Stance windows
+- File: `data/interim/windows_stance.parquet`, written by `src/03_stance.py` (#32) from
+  `sentences_relevant.parquet`.
+- One row per window: hit sentence ± 2 speech sentences of the same speech (positions by `seq_no`;
+  interjections are not in the data), merged only if they share a sentence, longer than 7 sentences
+  split into ceil(n / 7) nearly equal chunks, larger first. Every hit sentence is in exactly one window.
+- Columns: `window_id` (`<speech_id>_<seq_from>`), `speech_id`, `date`, `month`, `lp`, `party`,
+  `party_in_government`, `role` (of the speech), `seq_from`, `seq_to` (`seq_no` of the first and last
+  sentence), `n_sentences`, `n_hits`, `hit_seq` (`seq_no` of the hit sentences, `;`-separated), `text`
+  (sentences joined with a space), `matched` (terms of the hit sentences, `;`-separated), `energy`,
+  `sceptic` (flag in any sentence of the window), `main_topic` (of the speech).
+- `seq_no` keeps the numbering with interjections, so `seq_to - seq_from + 1` can be larger than
+  `n_sentences`.
+- 42,081 windows in 19,710 speeches, 215,990 sentences; 127 one-sentence windows (one-sentence speeches).
+- Table: `results/3_data_preparation/tables/03_windows_party_lp.csv`
+  (`party, lp, n_windows, n_hits, mean_sentences, n_sceptic`).
+
+## Stance predictions
+- One file per method: `data/processed/predictions/<method>.csv` with columns `window_id, method, label`,
+  one row per window. `method`: lexicon, tfidf, embeddings, llm; `label`: pro, neutral, contra.
+- Read by the evaluation and the speech analyzer; gold labels join on `window_id`.
+
 ## Heat-related deaths (RKI)
 - Origin: RKI weekly report on heat-related mortality ("Wochenbericht zur hitzebedingten Mortalität"),
   `src/00_download.py rki`; URLs in `config/sources.yaml` (`rki_heat`). RKI terms (rki.de/legal-notice):
