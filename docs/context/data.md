@@ -211,4 +211,5 @@ Columns below were read from the real files on 11 Nov 2026, unless marked otherw
   (`term, group, year, n`, every term × year, zeros included).
 
 ## Planned outputs (scripts are stubs)
+- `data/interim/windows_stance.parquet` (`src/03_stance.py`).
 - `data/processed/panel_monthly.csv` (`src/06_merge.py`, #8).
