@@ -13,6 +13,9 @@ Labels are kept in this browser until you save, so closing the tab loses nothing
 Saving: Chrome and Edge write the opened file in place; other browsers download a copy.
 F marks a row as unsure (column `unsure` = 1, added on the first mark); ? shows the guidelines.
 The guidelines below are a short form of annotation/README.md: change both together.
+Stance files start with a tutorial (again with T): the rules, then practice windows with the agreed
+label and a reason; nothing is saved. Practice = example sentences of the stance guidelines plus the
+windows 73_BT_16_188_0_65, xml_21059_2_50_12, 3_BT_19_135_32_5; none is in the gold sample.
 -->
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121619);--ink:light-dark(#121619,#e9ecef);--ink2:light-dark(#5d646b,#9aa3ab);--rule:light-dark(#d4d8dc,#2f363c);--panel:light-dark(#f4f5f6,#1a2024)}
@@ -47,6 +50,8 @@ button kbd{font:inherit;font-weight:400;opacity:.65;margin-right:8px}
 .guide dt{font-weight:600;white-space:nowrap}
 .guide dd{margin:0}
 .guide p{margin:10px 0 0}
+.tut h2{font-size:20px;margin:0 0 8px}
+.tut .fb{background:var(--panel);padding:12px 16px;margin-top:20px}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
@@ -58,6 +63,7 @@ button kbd{font:inherit;font-weight:400;opacity:.65;margin-right:8px}
   <button id="open"><kbd>O</kbd>Open CSV</button>
   <button id="save" disabled><kbd>S</kbd>Save CSV</button>
   <button id="help"><kbd>?</kbd>Guidelines</button>
+  <button id="tutbtn" hidden><kbd>T</kbd>Tutorial</button>
   <input type="file" id="pick" accept=".csv,text/csv" hidden>
 </header>
 <div class="bar"><i id="bar"></i></div>
@@ -76,6 +82,7 @@ button kbd{font:inherit;font-weight:400;opacity:.65;margin-right:8px}
       <span class="hint">Backspace clears the label</span>
     </div>
   </section>
+  <section class="tut" id="tut" hidden></section>
   <aside class="guide" id="guide" hidden>Open a CSV: the guidelines follow its mode (is_climate or label).</aside>
   <p class="msg" id="msg"></p>
 </main>
@@ -101,9 +108,29 @@ const GUIDES = {
 </dl>
 <p>Quotes: the speaker's own view decides. Irony: the intended meaning. The same fact (e.g. China's emissions) is neutral alone, contra against German action, pro for more international effort. A neutral hit sentence in clearly contra context is contra.</p>`,
 };
+const PRACTICE = [  // [text, agreed label, reason]
+  ["Wenn wir die Pariser Klimaschutzziele einhalten wollen, dann müssen wir mehr Tempo machen, dann müssen wir schnell mehr für den Klimaschutz tun.",
+   "pro", "Calls for more and faster climate action."],
+  ["Jetzt komme ich zum Kernthema Ihres Antrags, dem Klimaschutz.",
+   "neutral", "Procedural: names the topic, takes no position."],
+  ["Statt Klimapanik und unsinniger Energiewende wäre eine familienpolitische Wende in Deutschland notwendig.",
+   "contra", "Ridicules climate policy (\"Klimapanik\") and wants something else instead."],
+  ["Herr Seehofer sagte, der Klimaschutz müsse jetzt hintangestellt werden, da im Augenblick wichtigere Dinge zu erledigen seien. Natürlich darf man die Finanzkrise und ihre Folgen nicht unterschätzen. Wenn man ein bisschen genauer hinsieht, stellt man aber fest: Der Klimawandel ist eine größere Gefahr. All denjenigen, die es immer noch nicht verstanden haben, sage ich: Investitionen in Klimaschutz und Umwelttechnologien führen zu Wachstum und schaffen Arbeitsplätze. Durch solche Investitionen werden weder Arbeitsplätze vernichtet noch wird dadurch das Wachstum negativ beeinflusst. Wir dürfen nicht kurzfristig, sondern wir müssen mittel- und langfristig denken; darauf sollten wir immer wieder hinweisen.",
+   "pro", "Quote: the speaker cites a contra position and rejects it (climate change is the greater danger). The speaker's own position decides, in the whole window."],
+  ["Ein Tempolimit wird weder das Weltklima retten noch die Verkehrssicherheit signifikant verbessern.",
+   "neutral", "Rejects one measure, not climate action as such, and names no better way."],
+  ["Welch Irrtum! Ihr Antrag ist die in Schrift gegossene Arroganz und Ignoranz gegenüber den weltweiten Entwicklungen. Mit einem Anteil von gerade einmal 2 Prozent an den weltweiten CO2-Emissionen hat Deutschland kaum einen Einfluss auf das Klima. Der größte CO2-Emittent, die Volksrepublik China, ist erst gar nicht in den verbindlichen Klimaschutz eingestiegen. Und der zweitgrößte Emittent, die Vereinigten Staaten von Amerika, sind erst kürzlich aus dem verbindlichen Klimaschutz ausgestiegen.",
+   "contra", "Delay argument: Germany's share is too small and the big emitters do nothing, used against the motion for more action."],
+  ["Die absurde Idee, wir könnten mit planwirtschaftlichen Maßnahmen das Klima retten, ist genauso vermessen wie realitätsfern.",
+   "contra", "Irony: label the intended meaning. \"Das Klima retten\" is mocked as absurd."],
+  ["Auch wenn wir heute nur 2 Prozent der weltweiten CO2-Emissionen emittieren, haben wir bei der Reduktion der Treibhausgase nicht nur weltweit eine Vorbildfunktion, sondern auch eine Verantwortung, die sich aus dem ergibt, was in den letzten Jahren passiert ist. Hinzu kommt: Wir haben auch die Mittel, die Wege und die technischen Innovationen, damit weltweit der CO2-Ausstoß gestoppt und umgekehrt werden kann. Es geht darum, dass wir mit Techniken, Innovationen und weltweiten Programmen dafür Sorge tragen, dass wir nicht nur weniger CO2 ausstoßen, sondern auch ganz gezielt reduzieren: durch Humus, durch Aufarbeitung, durch Aufforstung, durch Wasserstoff, durch neue Mobilität, aber auch durch die Umgestaltung unserer Weltwirtschaft zu einer CO2-neutralen Weltwirtschaft als politisches Fernziel. Dem fühlen wir uns verpflichtet. Dem fühlt sich die europäische Ebene verpflichtet.",
+   "pro", "Same fact as two windows before (2 percent), used for action: a role model and a responsibility. The use decides, not the fact."],
+];
 const FS = "showOpenFilePicker" in window;  // Chrome, Edge: save in place
 const $ = (id) => document.getElementById(id);
 let name = "", head = [], rows = [], col = "", opts = [], i = 0, sep = ",", dirty = false, handle = null;
+let tut = null;  // tutorial state {k: -1 intro, 0.. practice, PRACTICE.length summary; answer; right}
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
 function parse(src) {
   sep = (src.split("\n")[0].match(/;/g) || []).length > (src.split("\n")[0].match(/,/g) || []).length ? ";" : ",";
@@ -156,10 +183,45 @@ function load(file, src) {
   $("drop").hidden = true; $("work").hidden = false;
   $("keys").innerHTML = opts.map(([k, , txt]) => `<button data-k="${k}"><kbd>${k}</kbd>${txt}</button>`).join("");
   $("guide").innerHTML = GUIDES[col];
+  $("tutbtn").hidden = col !== "label";
   i = Math.max(0, rows.findIndex((r) => cell(r, col) === ""));
   $("msg").textContent = (restored ? `Restored ${restored} labels or marks from this browser. Save the CSV to keep them. ` : "")
     + (handle ? "Save writes this file in place." : "Save downloads a copy (in-place saving needs Chrome or Edge).");
   show();
+  if (col === "label" && labelled() === 0) tutorial();
+}
+
+function tutorial() { tut = { k: -1, answer: null, right: 0 }; $("work").hidden = true; $("guide").hidden = true; $("tut").hidden = false; tshow(); }
+function tend() { tut = null; $("tut").hidden = true; $("work").hidden = false; show(); }
+function tshow() {
+  const n = PRACTICE.length, k = tut.k, btn = (act, kbd, txt) => `<button data-act="${act}"><kbd>${kbd}</kbd>${txt}</button>`;
+  if (k < 0) {
+    $("tut").innerHTML = `<h2>Tutorial: ${n} practice windows</h2>
+<p>Read the rules, then label each practice window. After each one you see the agreed label and why. Nothing here is saved; the practice windows are not in the sample.</p>
+<div class="guide">${GUIDES.label}</div>
+<p>Keys while labelling: 1 pro · 2 neutral · 3 contra · ← → move · U next unlabelled · F unsure · ? guidelines · T tutorial · S save.</p>
+<div class="nav">${btn("next", "Enter", "Start practice")}${btn("end", "Esc", "Skip")}</div>`;
+  } else if (k < n) {
+    const [text, ans, why] = PRACTICE[k], a = tut.answer;
+    $("tut").innerHTML = `<div class="pos"><span>Practice ${k + 1} of ${n}</span><span>tutorial</span></div>
+<div class="text">${esc(text)}</div>
+<div class="keys">${opts.map(([key, v, txt]) => `<button data-k="${key}" class="${a === v ? "on" : ""}"><kbd>${key}</kbd>${txt}</button>`).join("")}</div>
+${a ? `<div class="fb"><strong>${a === ans ? "Matches" : "Agreed label: " + ans}.</strong> ${esc(why)}</div><div class="nav">${btn("next", "Enter", k + 1 < n ? "Next practice" : "Finish")}</div>` : ""}`;
+  } else {
+    $("tut").innerHTML = `<h2>${tut.right} of ${n} matched</h2>
+<p>Unsure while labelling: press ? for the rules, F to mark the row. Label alone, without talking about the windows.</p>
+<div class="nav">${btn("end", "Enter", "Start labelling")}${btn("again", "R", "Practice again")}</div>`;
+  }
+}
+function tanswer(key) {
+  const o = opts.find((o) => o[0] === key);
+  if (!o || tut.answer || tut.k < 0 || tut.k >= PRACTICE.length) return;
+  tut.answer = o[1]; if (o[1] === PRACTICE[tut.k][1]) tut.right++; tshow();
+}
+function tnext() {
+  if (tut.k >= PRACTICE.length) return tend();
+  if (tut.k >= 0 && !tut.answer) return;
+  tut.k++; tut.answer = null; tshow();
 }
 
 function show() {
@@ -219,6 +281,12 @@ $("prev").onclick = () => go(-1);
 $("next").onclick = () => go(1);
 $("todo").onclick = todo;
 $("flag").onclick = flag;
+$("tutbtn").onclick = tutorial;
+$("tut").onclick = (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.k) tanswer(b.dataset.k);
+  else ({ next: tnext, end: tend, again: tutorial })[b.dataset.act]();
+};
 $("keys").onclick = (e) => { const b = e.target.closest("button"); if (b) set(b.dataset.k); };
 addEventListener("dragover", (e) => e.preventDefault());
 addEventListener("drop", (e) => {
@@ -231,6 +299,13 @@ addEventListener("beforeunload", (e) => { if (dirty) e.preventDefault(); });
 addEventListener("keydown", (e) => {
   if ((e.metaKey || e.ctrlKey) && e.key === "s") { e.preventDefault(); save(); return; }
   if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (tut) {
+    if (e.key === "Enter") { e.preventDefault(); tnext(); }
+    else if (e.key === "Escape") tend();
+    else if (e.key === "r" && tut.k >= PRACTICE.length) tutorial();
+    else tanswer(e.key);
+    return;
+  }
   if (e.key === "o") return open();
   if (e.key === "?") return help();
   if (e.key === "Escape") { $("guide").hidden = true; return; }
@@ -240,6 +315,7 @@ addEventListener("keydown", (e) => {
   else if (e.key === "u") todo();
   else if (e.key === "s") save();
   else if (e.key === "f") flag();
+  else if (e.key === "t" && col === "label") tutorial();
   else if (e.key === "Backspace") { rows[i][head.indexOf(col)] = ""; store(); show(); }
   else set(e.key);
 });
