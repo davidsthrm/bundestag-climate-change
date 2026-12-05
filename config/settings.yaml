@@ -5,24 +5,20 @@ attention_unit: "sentence"        # relevance / attention, measure (a): share of
 stance_unit: "window"             # hit sentence ± stance_context_window, same speech, overlaps merged
 stance_context_window: 2          # sentences before and after a hit
 stance_max_window: 7              # merged windows longer than this are split into windows of at most this length
-main_topic_threshold: 0.2         # share of relevant sentences per speech; provisional, recheck in #5
+main_topic_threshold: 0.2         # share of relevant sentences per speech; kept after #5
 main_topic_min_hits: 2            # and at least this many relevant sentences (short speeches)
 relevance_sample_seed: 5          # precision/recall check sample of src/02_relevance.py (#5)
 relevance_sample_hits: 80         # core hits, spread evenly over the Bundestag terms
 relevance_sample_klima_plain: 20  # hits only through the standalone word "Klima"
 relevance_sample_nonhits: 50      # sentences containing "klima" that are not flagged (recall check)
 speaker_roles: [mp, government, federal_council]   # PoliCorp roles kept (not: presidency, misc, parliamentary_commissioner)
-# second check sample of src/02_relevance.py (#5, PR #28 review): precision per new rule, recall outside "klima"
-relevance_sample2_per_term: 10    # sentences flagged only through this term
-relevance_sample2_prefix: 20      # sentences flagged only through the klima prefix rule (incl. klima_prefix.also)
-relevance_sample2_recall:         # unflagged sentences per recall group (disjoint, first group wins)
-  left_out: 20                    # with a left_out term from keywords_de.yaml
-  energy: 15                      # with the energy flag
-  main_topic: 15                  # in a main-topic speech
-relevance_sample2_terms: [dekarbonisier, "1,5-grad", "1,5 grad", 2-grad-, zwei-grad-, emissionshandel, ccs,
-  erwärmung, meeresspiegelanstieg, anstieg des meeresspiegels, steigende meeresspiegel, extremwetter,
-  fridays for future, letzte generation, treibhausneutral, klimatische veränderung, klimatischen veränderung,
-  klimatisch bedingt, klimatischen auswirkung]
+# second check sample of src/02_relevance.py (#5): all current rules, the same number per Bundestag term
+relevance_sample2_seed: 52
+relevance_sample2_flagged_per_lp: 20   # random relevant sentences per term (core, klima prefix, standalone Klima)
+relevance_sample2_recall_per_lp:       # unflagged sentences per term and group (disjoint, first group wins)
+  left_out: 4                          # with a left_out term from keywords_de.yaml
+  energy: 3                            # with the energy flag
+  main_topic: 3                        # in a main-topic speech
 # dashboard tables (src/07_dashboard_tables.py, #31)
 dashboard_rolling_months: 12      # window of the smoothed series (_12m columns)
 dashboard_rolling_min: 6          # months with data needed inside one window

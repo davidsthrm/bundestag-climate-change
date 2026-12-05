@@ -30,12 +30,17 @@ Agreed thresholds and criteria: [decisions.md](decisions.md). Values: `config/se
   summary `results/3_data_preparation/tables/02_relevance_check_summary.csv`; labels by Claude.
   44 of 50 unflagged "klima" sentences were about climate, which led to the prefix rule.
 - Quality, round 2 (current rules): `annotation/02_relevance_check_2.csv`, written by
-  `src/02_relevance.py --sample`: up to 10 sentences flagged only through each new core term, 20
-  only through the prefix rule, and for recall 50 unflagged sentences from groups where missed climate
-  sentences are likely: 20 with a `left_out` term, 15 with the energy flag, 15 from main-topic speeches
-  (a random draw from all ~5 M unflagged sentences would find almost none). Labelled blind by one
-  annotator (columns `kind` and `matched` hidden), then κ against Claude labels; summary with
-  `--summarise 2`.
+  `src/02_relevance.py --sample`: 30 sentences per Bundestag term (210). For precision 20 random
+  relevant sentences per term, so all current rules (core, klima prefix, standalone Klima) appear as
+  often as in the data; for recall 10 unflagged sentences per term from groups where missed climate
+  sentences are likely: 4 with a `left_out` term, 3 with the energy flag, 3 from main-topic speeches
+  (a random draw from all ~5 M unflagged sentences would find almost none). Labelled by the rules in
+  [annotation/README.md](../../annotation/README.md#relevance-check-is_climate), blind by one annotator
+  (columns `kind`, `matched` and `lp` hidden), then κ against Claude labels; summary with `--summarise 2`.
+- Result round 2: κ = 0.72 (88 % agreement) on the independent labels; the 25 disagreements were then
+  decided by the policy (`is_climate_final`). Precision 98.6 % (95–100 % per term, no trend); misses are
+  mainly sentences with a `left_out` term (17 of 28 about climate), none among 21 energy and 21
+  main-topic sentences.
 - Main-topic threshold (20 %, ≥ 2 hits) is kept for now; 3,111 speeches pass, 419 of them have
   ≤ 5 sentences.
 
