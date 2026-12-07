@@ -58,6 +58,9 @@ Edge cases
 - Adaptation: supports adaptation and rejects or downplays mitigation or the human cause = contra;
   supports adaptation without rejecting mitigation = pro; describes it only = neutral.
 - No recognisable own position in the window = neutral.
+- "Too small to matter": against one measure = neutral ("Ein Tempolimit wird weder das Weltklima
+  retten …"); against German or EU climate action as such, or with "so we should do less" = contra
+  ("Mit einem Anteil von gerade einmal 2 Prozent … kaum einen Einfluss auf das Klima") (PR #38).
 - The label is the stance of the **whole window** toward climate action: a neutral hit sentence with
   clearly contra context is `contra`.
 - If a window contains both positions (e.g. the speaker quotes the other side and rejects it),
