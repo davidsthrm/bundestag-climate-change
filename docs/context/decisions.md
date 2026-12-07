@@ -29,9 +29,9 @@ The README is the single source; the bullets below are a short form.
 - The speech explorer and the protocol analyser (#23) become one speech analyzer on Pages: every
   climate passage with party, date, matched keywords and the stance from all three methods
   (lexicon and TF-IDF as variants of method 1) next to the gold label, filterable by party, period
-  and method disagreement. All methods write one
-  shared prediction file (window, method, label) that the analyzer reads; analysing a new
-  protocol runs locally with one command (#33).
+  and method disagreement. All methods write predictions with the same columns
+  (`window_id, method, label`), one file per method in `data/processed/predictions/`, which the
+  analyzer reads (PR #36); analysing a new protocol runs locally with one command (#33).
 - The conditions below still hold: it comes last and is dropped first if time gets tight (#33).
 - Next to answering the research question, we build a protocol analyser: input one plenary
   protocol (XML or session number); the pipeline runs on it (convert, relevance filter, stance);
