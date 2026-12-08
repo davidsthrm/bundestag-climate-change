@@ -48,12 +48,18 @@ Agreed thresholds and criteria: [decisions.md](decisions.md). Values: `config/se
   position decides).
 - Gold set: both annotators label the same sample (200 windows, `src/03_stance.py --gold`: 32 per party
   for the six parliamentary groups, equal per Bundestag term, plus 8 of fraktionslos / BSW; no oversampling
-  of contra, stratum and weight in `annotation/03_gold_sample.csv`) independently (#6, #7);
+  of contra, a top-up only if fewer than ~25 contra after labelling, as a separate stratum with its own
+  weight, drawn by a rule fixed before any method runs; stratum and weight in
+  `annotation/03_gold_sample.csv`) independently (#6, #7);
   agreement reported as Cohen's κ; disagreements resolved; train/test split (#7).
 - Three methods on the same task: lexicon + TF-IDF baseline (#9), sentence embeddings +
   classifier (#10), LLM zero-/few-shot (#11).
 - Evaluation: macro-F1 on the test split with bootstrap confidence intervals, compared with the
-  lexicon baseline; error analysis for all three methods (#13).
+  lexicon baseline; error analysis for all three methods (#13). The gold sample is balanced by
+  party, so macro-F1 is reported twice: unweighted on the sample, and weighted with the window
+  weights (windows in the stratum / windows drawn, recomputed from the stratum counts because the
+  CSV rounds to 2 decimals) as the estimate for all windows; the weighted one counts for the success
+  criteria (PR #38).
 - Interjections are not part of any window.
 
 ## Time series (#8, #12, #14)
