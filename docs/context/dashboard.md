@@ -18,9 +18,10 @@ with the repo and commit, which turns on static mode.
 
 ## Data
 The explorer and the hub tiles read only the committed tables `results/2_data_understanding/tables/07_*.csv`
-(columns in [data.md](data.md#dashboard-tables)). After a change in steps 2, 4 or 5:
+(columns in [data.md](data.md#dashboard-tables)). After a change in steps 2, 4, 4b, 4c or 5:
 
 ```bash
+python src/06_merge.py              # monthly panel, read by step 7 (#8)
 python src/07_dashboard_tables.py   # about 1-2 min, needs data/interim and data/processed
 ```
 
