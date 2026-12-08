@@ -20,7 +20,8 @@ python src/02_relevance.py                # flag and write the tables
 python src/02_relevance.py --sample       # also (re)write the second check sample
 python src/02_relevance.py --blind        # blind view of the second check sample (id, text, is_climate)
 python src/02_relevance.py --summarise    # precision/recall from a marked check sample (default round 1;
-python src/02_relevance.py --summarise 2  #   round 2: human labels from the blind file, plus kappa vs. is_climate_claude)
+python src/02_relevance.py --summarise 2  #   round 2: human labels from the blind file, plus kappa vs. is_climate_claude
+                                          #   and the recall estimate, 02_relevance_check_2_recall.csv)
 """
 from __future__ import annotations
 
@@ -30,6 +31,7 @@ from pathlib import Path
 
 import pandas as pd
 import yaml
+from statsmodels.stats.proportion import proportion_confint
 
 ROOT = Path(__file__).resolve().parents[1]
 IN = ROOT / "data" / "interim" / "sentences.parquet"
@@ -129,6 +131,18 @@ def tables(df: pd.DataFrame, norm: pd.Series, words: pd.Series) -> None:
     klima_words.to_csv(TABLES / "02_klima_words.csv", index=False)
 
 
+def recall_pools(df: pd.DataFrame, norm: pd.Series) -> dict[str, pd.Series]:
+    """Unflagged sentences in the recall groups of the second check sample, where missed climate
+    sentences are likely. The groups are disjoint: the first one in settings order wins."""
+    groups = {"left_out": norm.str.contains(any_of(KEYWORDS["left_out"])),
+              "energy": df["energy"], "main_topic": df["main_topic"]}
+    taken, pools = pd.Series(False, index=df.index), {}
+    for name in SETTINGS["relevance_sample2_recall_per_lp"]:
+        pools[name] = ~df["relevant"] & groups[name] & ~taken
+        taken |= groups[name]
+    return pools
+
+
 def check_sample(df: pd.DataFrame, norm: pd.Series) -> None:
     """Second check sample, the same number of sentences per Bundestag term: precision of all current
     rules (random relevant sentences; kind = the rule that flagged them) and recall in groups of
@@ -137,17 +151,13 @@ def check_sample(df: pd.DataFrame, norm: pd.Series) -> None:
     rule = pd.Series("flagged: core", index=df.index)
     rule[df["hit_klima_prefix"]] = "flagged: klima_prefix"
     rule[df["hit_klima_plain"]] = "flagged: klima_plain"
-    groups = {"left_out": norm.str.contains(any_of(KEYWORDS["left_out"])),
-              "energy": df["energy"], "main_topic": df["main_topic"]}
+    pools = recall_pools(df, norm)
     parts = []
     for _, d in df.groupby("lp"):
         hits = d[d["relevant"]].sample(s["relevance_sample2_flagged_per_lp"], random_state=seed)
         parts.append(hits.assign(kind=rule[hits.index]))
-        taken = pd.Series(False, index=d.index)  # groups are disjoint, first one in settings order wins
         for name, n in s["relevance_sample2_recall_per_lp"].items():
-            group = groups[name][d.index]
-            pool = d[~d["relevant"] & group & ~taken]
-            taken |= group
+            pool = d[pools[name][d.index]]
             parts.append(pool.sample(min(n, len(pool)), random_state=seed).assign(kind=f"recall: {name}"))
     sample = pd.concat(parts).sample(frac=1, random_state=seed)  # mixed, so kind is not obvious
     sample["id"] = sample["speech_id"].astype(str) + "_" + sample["seq_no"].astype(str)
@@ -204,6 +214,35 @@ def summarise(round_: str) -> None:
           "climate_share = missed climate sentences among unflagged sentences")
     if round_ == "2":
         agreement(s)
+        recall(s, label)
+
+
+def recall(s: pd.DataFrame, label: str) -> None:
+    """Recall of the filter from the round-2 recall groups, shares pooled over the terms.
+    Missed climate sentences = unflagged sentences in a group x climate share in its sample; climate
+    sentences among the flagged = flagged sentences x precision. Worst case: one-sided 95 % upper bound
+    (Clopper-Pearson) of the share in every group. Unflagged sentences outside the groups are assumed
+    to hold no climate sentences."""
+    df = pd.read_parquet(OUT, columns=["text", "relevant", "energy", "main_topic"])
+    pools = recall_pools(df, normalise(df["text"]))
+    flagged = s[~s["kind"].str.startswith(RECALL_KINDS)][label]
+    hits = df["relevant"].sum() * flagged.mean()
+    rows = [("flagged sentences", df["relevant"].sum()), ("precision", flagged.mean()),
+            ("climate sentences among flagged", round(hits))]
+    missed = missed_worst = 0.0
+    for name, pool in pools.items():
+        g = s.loc[s["kind"] == f"recall: {name}", label]
+        share, upper = g.mean(), proportion_confint(g.sum(), len(g), alpha=0.10, method="beta")[1]
+        missed, missed_worst = missed + pool.sum() * share, missed_worst + pool.sum() * upper
+        rows += [(f"unflagged {name}: sentences", pool.sum()),
+                 (f"unflagged {name}: climate share ({g.sum()} of {len(g)})", share),
+                 (f"unflagged {name}: share, one-sided 95 % upper bound", upper)]
+    rows += [("missed climate sentences", round(missed)),
+             ("missed climate sentences, worst case", round(missed_worst)),
+             ("recall", hits / (hits + missed)), ("recall, worst case", hits / (hits + missed_worst))]
+    out = pd.DataFrame(rows, columns=["quantity", "value"]).round(3)
+    out.to_csv(TABLES / "02_relevance_check_2_recall.csv", index=False, float_format="%g")
+    print("\n" + out.to_string(index=False))
 
 
 def main() -> None:
