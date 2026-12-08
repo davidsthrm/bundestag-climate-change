@@ -58,6 +58,7 @@ The README is the single source; the bullets below are a short form.
 - One monthly aggregation: `06_merge.py` builds the panel, `07_dashboard_tables.py` reads it (#33).
 - Timeline: results frozen 12 Dec, paper final 14 Dec, dry run 15 Dec, submission 16 Dec, talk
   18 Dec; dates in [paper.md](paper.md#dates-2026) (#33).
+- Merging: after approval either team member may merge a PR, usually the reviewer (PR #38).
 
 ## Success criteria
 Full text: [README.md, "Success criteria"](../../README.md#success-criteria).
