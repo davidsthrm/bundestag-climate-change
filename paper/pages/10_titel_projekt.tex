@@ -1,0 +1,34 @@
+\begin{titlepage}
+	\begin{center}
+        \vspace*{2cm}
+        \bfseries \myProjNumber.~\langProjektarbeit\\
+        \vspace*{0.5cm}\singlespacing
+		\LARGE\mdseries\myTopic\\
+        \vspace*{0.25cm}\singlespacing
+        \Large\mdseries\mySubTopic\\
+        \vspace*{2cm}
+        \normalsize\mdseries
+		\ifcase\myNeedForFieldOfStudy
+            \langFaculty\\
+            \langStudyProgram 
+            \myStudyProgram \\
+        \or 
+            \langFaculty\\
+            \langStudyProgram \myStudyProgram \\
+            \langFieldOfStudy \myFieldOfStudy\\
+        \else
+        \fi
+		\langAt 
+		   DHBW Ravensburg
+		\vfill
+	\end{center}
+	\begin{tabular}{|>{\hspace{0.8em}}l}
+		\langAutor: \myAutor\\
+        \langKurs: \myCourse\\
+        \langBetreuer: \myProf\\
+		\langFirma: \myCompany\\
+		\langBegleiter: \myCompanion \\
+		\langAbgabefrist: \myEndDate
+	\end{tabular}
+\end{titlepage}
+\newpage

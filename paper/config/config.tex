@@ -1,0 +1,60 @@
+% Central configuration of the paper. Layout adapted from the DHBW Ravensburg template
+% (MIT licence, see LICENSE).
+% No personal names in the repository (CLAUDE.md): authors, lecturer and place are set in
+% config/private.tex, which is not committed (see .gitignore and README.md).
+
+\def\myType{2}
+%% 0=Projektarbeit   %%
+%% 1=Bachelorarbeit  %%
+%% 2=sonstige Arbeiten   %%
+
+\def\myTopic{Heat Without Debate?}
+\def\mySubTopic{Parliamentary Attention to Climate Change in the German Bundestag}
+
+\def\myStudyProgram{Data Science and Artificial Intelligence}   % study programme
+\def\myNeedForFieldOfStudy{0} % 0=no field of study | 1=field of study
+\def\myFieldOfStudy{}
+
+\def\myAutor{Author~1, Author~2}  % overridden in config/private.tex
+\def\myCourse{}                   % not used by the title page of type 2
+\def\myProf{Lecturer}             % overridden in config/private.tex
+\def\myCompany{}                  % no dual partner
+\def\myCompanion{}
+\def\myEndDate{16.12.2026}        % submission (docs/context/paper.md)
+
+%% Projektarbeit %%
+\def\myProjNumber{}
+
+%% Bachelorarbeit %%
+\def\myTypeOfBachelor{}
+
+%% sonstige Arbeiten %%
+\def\myTypeOfWork{Project Report} % TODO: confirm the name of the work with the lecturer
+\def\myModule{Natural Language Processing} % TODO: exact module name
+\def\myNames{1}               % 0=one author | 1=several authors
+
+%% Lists (0=no list | 1=list) %%
+% 8-10 page paper: only abbreviations, figures and tables.
+\def\myAbrevationDirectory{1}   % abbreviations
+\def\myIllustrationDirectory{1} % figures
+\def\myTableDirectory{1}        % tables
+\def\myListingDirectory{0}      % listings
+\def\myFormularDirectory{0}     % formulas
+\def\mySymbolDirectory{0}       % symbols
+
+%% Declaration on the use of generative AI (0=no | 1=yes) %%
+\def\myKIDeclaration{1}
+
+%% Declaration of independence and blocking note %%
+\def\myDecOfIndependence{1}     % TODO: check with the lecturer whether needed (text is German, first person)
+\def\myBlockingNote{0}          % public data only, no blocking note
+
+% Place and date of the signatures
+\def\myDate{16.12.2026}
+\def\myPlace{Place}             % overridden in config/private.tex
+
+% Language: 'ngerman' or 'english'
+\newcommand{\myLanguage}{english}
+
+% Local, uncommitted overrides (names, lecturer, place)
+\InputIfFileExists{config/private}{}{}
