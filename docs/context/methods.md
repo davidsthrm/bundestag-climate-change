@@ -55,8 +55,9 @@ Agreed thresholds and criteria: [decisions.md](decisions.md). Values: `config/se
 - Interjections are not part of any window.
 
 ## Time series (#8, #12, #14)
-- Monthly panel from `src/06_merge.py` (stub, #8): attention (a) and (b), stance shares,
-  temperature, Trends, disasters (#17).
+- Monthly panel from `src/06_merge.py` (#8, PR #35): attention (a) and (b) per month × group,
+  temperature, Trends, disasters (#17), RKI heat deaths; stance shares follow. Columns and
+  groups: [data.md, "Monthly panel"](data.md#monthly-panel).
 - Detrend and deseasonalize all series before testing (shared upward trend 2004–2026 would
   otherwise produce a spurious correlation).
 - Regression attention ~ Trends + temperature + disasters, with lags, standardized coefficients,

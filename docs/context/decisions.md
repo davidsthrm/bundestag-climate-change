@@ -125,3 +125,18 @@ Details and numbers: [methods.md](methods.md#relevance-5); terms in `config/keyw
   is a robustness variant (PR #28).
 - Quality check: precision per new term and of the prefix rule, recall on unflagged sentences;
   labelled blind by one team member, then κ against the Claude labels (PR #28).
+
+## Monthly panel (#8)
+Details: [data.md, "Monthly panel"](data.md#monthly-panel).
+
+- Long format, month × group: all, `dashboard_parties`, government / opposition; no minimum
+  group size in the panel, sparse groups are handled in the analysis (PR #35).
+- Attention (b) in the panel = `main_share` = main-topic speeches / speeches; `speech_share`
+  (speeches with any climate sentence) is an extra column (PR #35).
+- EM-DAT: the export of 3 Dec 2026 (EM-DAT version 2026-11-27) replaces the earlier one; both use
+  the same file (SHA-256 in [data.md](data.md#disasters-em-dat)), no further re-export (PR #35).
+- Panel columns: all EM-DAT `events_*` / `deaths_*` / `affected_*`, RKI `heat_deaths_de`,
+  `temp_de`; flags `trends_break` (from 2016-11) and `spike` (2022-04, 2023-04) from
+  `config/settings.yaml` (PR #35).
+- The panel is the single monthly source for the dashboard (`energy` / `sceptic` included),
+  written unrounded; stance columns follow once the shared prediction file exists (PR #35).
