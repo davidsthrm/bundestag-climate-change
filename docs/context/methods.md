@@ -42,7 +42,8 @@ Agreed thresholds and criteria: [decisions.md](decisions.md). Values: `config/se
 ## Stance (#6, #7, #9, #10, #11, #13)
 - Labels: pro climate action / neutral / contra.
 - Unit: window (hit sentence ± 2 sentences, same speech, overlaps merged, at most 7 sentences,
-  longer ones split into nearly equal chunks); built by `src/03_stance.py` (stub).
+  longer ones split into nearly equal chunks); built by `src/03_stance.py`: 42,081 windows,
+  schema in [data.md](data.md#stance-windows).
 - Labelling rules: [annotation/README.md](../../annotation/README.md) (whole window; speaker's own
   position decides).
 - Gold set: both annotators label the same sample (~200–300 windows) independently (#6, #7);
