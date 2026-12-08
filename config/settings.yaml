@@ -32,3 +32,11 @@ dashboard_min_party_year_sentences: 2000   # party-years with fewer sentences ar
 # monthly panel (src/06_merge.py, #8); groups = dashboard_parties + government / opposition
 trends_break_month: "2016-11"     # B_topic_klima jumps x3 when the climate-change topics drop to 0 (data.md)
 spike_months: ["2022-04", "2023-04"]   # one-week Trends spikes: Klimawandel, Klimaschutz (data.md)
+# time series (src/08_timeseries.py, #12)
+ts_trend_df: 6                    # degrees of freedom of the spline trend removed from every series (plus calendar-month dummies)
+ts_lags: [0, 1, 2, 3]             # lags in months of every predictor; effect = sum of the lag coefficients
+ts_hac_lags: 6                    # Newey-West maximum lag
+ts_granger_lags: [1, 2, 3]        # lags of the Granger tests
+ts_trends_term: "Klimawandel"     # main public-attention series (#2)
+ts_disaster_measure: "events"     # events | deaths | affected, entered as log(1 + x) (open in methods.md, #17)
+ts_alpha: 0.05                    # significance level of the H1 rule
