@@ -17,13 +17,20 @@ script prefix (e.g. `02_precision_by_period.csv`).
 | 61 % / 0 % / 0 % | round 2: climate share among unflagged sentences with a `left_out` term (28) / the energy flag (21) / in main-topic speeches (21), i.e. where the filter misses climate sentences | `src/02_relevance.py --summarise 2` | this PR (#5) |
 | 98 % | round 1, rules before the review: precision of flagged sentences (100 check sentences; labels by Claude) | `src/02_relevance.py --summarise` | e94dcf3 |
 | 88 % | round 1, rules before the review: climate share among unflagged "klima" sentences (50), i.e. a recall gap, fixed by the prefix rule | `src/02_relevance.py --summarise` | e94dcf3 |
+| 42,081 | stance windows (hit sentence ± 2, merged, ≤ 7 sentences) in 19,710 speeches, 215,990 sentences | `src/03_stance.py` | this PR (#32) |
+| 26,288 | windows with one hit sentence | `src/03_stance.py` | this PR (#32) |
+| 22,459 / 19,622 | windows of government / opposition parties | `src/03_stance.py` | this PR (#32) |
+| 11,049 / 10,293 / 9,213 / 4,160 / 3,729 / 3,415 | windows of CDU/CSU / SPD / GRÜNE / DIE LINKE / AfD / FDP (fraktionslos 204, BSW 18); per term in `03_windows_party_lp.csv` | `src/03_stance.py` | this PR (#32) |
+| 1,159 / 5,460 / 5,163 / 4,708 / 9,300 / 10,847 / 5,444 | windows per Bundestag term 15–21 | `src/03_stance.py` | this PR (#32) |
+| 387 | windows with a sceptic marker | `src/03_stance.py` | this PR (#32) |
 | 273 | months in `disasters_monthly.csv` (2004-01..2026-09), no gaps | `src/04b_disasters.py` | 0dde8fd |
 | 227–334 | climate-related events per year worldwide, 2004–2025 (unique events) | `src/04b_disasters.py` (`04b_disasters_per_year.csv`) | 0dde8fd |
-| +8.1 % | mean events per year 2015–2025 (281.6) vs. 2004–2014 (260.5): mild reporting rise | `src/04b_disasters.py` (`04b_disasters_per_year.csv`) | 0dde8fd |
-| 55 / 47 | German events 2004–2026, of which also in other countries (counted as German) | `src/04b_disasters.py` | 0dde8fd |
-| 182,105 | deaths in other countries from German events: only in `deaths_global`, not in `deaths_row` | `src/04b_disasters.py` | 0dde8fd |
-| 50 of 273 | months with at least one German climate-related event | `src/04b_disasters.py` | 0dde8fd |
+| +8.1 % | mean events per year 2015–2025 (281.7) vs. 2004–2014 (260.5): mild reporting rise | `src/04b_disasters.py` (`04b_disasters_per_year.csv`) | this PR (#8) |
+| 56 / 48 | German events 2004–2026, of which also in other countries (counted as German) | `src/04b_disasters.py` | this PR (#8) |
+| 202,095 | deaths in other countries from German events: only in `deaths_global`, not in `deaths_row` | `src/04b_disasters.py` | this PR (#8) |
+| 51 of 273 | months with at least one German climate-related event | `src/04b_disasters.py` | this PR (#8) |
 | 45 rows / 10 deaths | events with start year 2004–2026 dropped for missing start month | `src/04b_disasters.py` | 0dde8fd |
+| 28 of 273 | months without sittings: empty attention values in `panel_monthly.csv`, left out of the regression | `src/06_merge.py` | this PR (#8) |
 | 16,000 [14,400; 17,600] | RKI heat-related deaths in Germany 2026 (weeks 15–37, report of 24.09.2026); highest year in 2004–2026 | `src/04c_heat_mortality.py` (`heat_mortality_yearly.csv`) | 6df74c3 |
 | 5,716 + 3,908 | heat deaths in week 26 (heat week, end of June 2026) and the following week 27 | `src/04c_heat_mortality.py` | 6df74c3 |
 | 127 / 6.1 % | max. gap between the summed weekly RKI estimates and the RKI yearly value, 2016–2026 (absolute 2018, relative 2016) | `src/04c_heat_mortality.py` (`04c_heat_yearly_check.csv`) | 6df74c3 |

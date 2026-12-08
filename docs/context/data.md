@@ -92,7 +92,9 @@ Columns below were read from the real files on 11 Nov 2026, unless marked otherw
 - Origin: EM-DAT (CRED, UCLouvain), public.emdat.be, free for academic use after registration;
   licence does not allow redistribution. Manual export (login), steps in the README.
 - Raw: `data/raw/disasters/public_emdat_custom_request.xlsx` (one file), sheets `EM-DAT Data`
-  (10,949 rows, 47 columns) and `EM-DAT Info`. Export settings: classification Natural, all countries,
+  (10,994 rows, 47 columns) and `EM-DAT Info`; EM-DAT version 2026-11-27, exported 3 Dec 2026 (#8).
+  Both team members use the same file: SHA-256 `2f639cfbd71b67069efdc3c5d50ac3f9f5e9f7c4ec879d66b17fa6ea349e496a`,
+  5,004,487 bytes (PR #35). Export settings: classification Natural, all countries,
   start years 2000–2026. One row per event and country; `DisNo.` = `YYYY-NNNN-ISO`.
   Columns used: `DisNo.`, `Disaster Subgroup`, `ISO`, `Start Year`, `Start Month`, `Total Deaths`,
   `Total Affected`.
@@ -105,23 +107,23 @@ Columns below were read from the real files on 11 Nov 2026, unless marked otherw
   over rows; everything in the start month; blank deaths / affected = 0; events without start month
   dropped (45 rows with start year 2004–2026, 10 deaths).
 - Caveats:
-  - Germany: 55 events in 50 of 273 months; 47 of them also hit other countries (mostly European storms,
+  - Germany: 56 events in 51 of 273 months; 48 of them also hit other countries (mostly European storms,
     floods, heatwaves). They are German events: in `de` with the German deaths / affected; their rows
-    for the other countries (182,105 deaths, 2.3 M affected) count only in `global`, not in `row` (#17,
+    for the other countries (202,095 deaths, 2.3 M affected) count only in `global`, not in `row` (#17,
     PR #24). So deaths / affected of `de` + `row` are lower than `global`; events add up except in
-    18 months where a German event starts in another month elsewhere.
+    20 months where a German event starts in another month elsewhere.
   - Because the large European heatwaves 2022–2024 also hit Germany, `deaths_row` 2022–2024 is
     13–25 k per year, while `deaths_global` is 72–79 k.
-  - 107 events start in different months in different countries and count in each of those months.
+  - 108 events start in different months in different countries and count in each of those months.
   - Heatwave deaths are not a usable German heat signal. EM-DAT enters European heatwaves a median
     of 13–16 months after they start (2022–2025), with deaths from later excess-mortality studies.
-    The 2026 heatwave is not in the export (12 Nov 2026). Before 2022, German heatwave deaths are
-    almost missing (2018: none, 2019: 4; RKI estimates 9,000 and 7,400), and from 2022 they are
-    2–3 times the RKI estimates (DE: 8,173 in 2022-05, 6,376 in 2023-07, 6,282 in 2024-06, 2,445 in
+    The 2026 heatwave is in the export of 3 Dec 2026 (start 2026-05, 6,340 deaths; RKI: ~16,000). Before 2022, German heatwave deaths are
+    almost missing (2018: none, 2019: 4; RKI estimates 9,000 and 7,400), and 2022–2024 they are
+    2–3 times the RKI estimates (DE: 8,173 in 2022-05, 6,377 in 2023-07, 6,282 in 2024-06; 2,249 in
     2025-07). German heat deaths come from the RKI instead (#26).
   - Event counts: 227–334 events per year worldwide (2004–2025), about +8 % from 2004–2014
-    (mean 260.5) to 2015–2025 (mean 281.6): a mild rise, no strong reporting trend.
-  - Late reporting: 2026 has ~15 events per month worldwide vs. ~24–25 in 2023–2025, so the
+    (mean 260.5) to 2015–2025 (mean 281.7): a mild rise, no strong reporting trend.
+  - Late reporting: 2026 has ~16 events per month worldwide vs. ~24–25 in 2023–2025, so the
     last months are incomplete.
   - Some events have a start month after the export date (2026-11, 2026-12); outside the window.
   - Per-year counts (unique events per year): `results/3_data_preparation/tables/04b_disasters_per_year.csv`.
@@ -139,6 +141,28 @@ Columns below were read from the real files on 11 Nov 2026, unless marked otherw
   2012-07, 2013-10, 2015-08, 2017-10, 2021-10.
 - Tables: `results/3_data_preparation/tables/02_counts_month_party.csv`, `02_keyword_hits.csv`,
   `02_klima_words.csv` (`word, n_sentences, rule`).
+
+## Stance windows
+- File: `data/interim/windows_stance.parquet`, written by `src/03_stance.py` (#32) from
+  `sentences_relevant.parquet`.
+- One row per window: hit sentence ± 2 speech sentences of the same speech (positions by `seq_no`;
+  interjections are not in the data), merged only if they share a sentence, longer than 7 sentences
+  split into ceil(n / 7) nearly equal chunks, larger first. Every hit sentence is in exactly one window.
+- Columns: `window_id` (`<speech_id>_<seq_from>`), `speech_id`, `date`, `month`, `lp`, `party`,
+  `party_in_government`, `role` (of the speech), `seq_from`, `seq_to` (`seq_no` of the first and last
+  sentence), `n_sentences`, `n_hits`, `hit_seq` (`seq_no` of the hit sentences, `;`-separated), `text`
+  (sentences joined with a space), `matched` (terms of the hit sentences, `;`-separated), `energy`,
+  `sceptic` (flag in any sentence of the window), `main_topic` (of the speech).
+- `seq_no` keeps the numbering with interjections, so `seq_to - seq_from + 1` can be larger than
+  `n_sentences`.
+- 42,081 windows in 19,710 speeches, 215,990 sentences; 127 one-sentence windows (one-sentence speeches).
+- Table: `results/3_data_preparation/tables/03_windows_party_lp.csv`
+  (`party, lp, n_windows, n_hits, mean_sentences, n_sceptic`).
+
+## Stance predictions
+- One file per method: `data/processed/predictions/<method>.csv` with columns `window_id, method, label`,
+  one row per window. `method`: lexicon, tfidf, embeddings, llm; `label`: pro, neutral, contra.
+- Read by the evaluation and the speech analyzer; gold labels join on `window_id`.
 
 ## Heat-related deaths (RKI)
 - Origin: RKI weekly report on heat-related mortality ("Wochenbericht zur hitzebedingten Mortalität"),
@@ -175,8 +199,8 @@ Columns below were read from the real files on 11 Nov 2026, unless marked otherw
   - 2026-09 has only 2 modelled weeks (report ended with week 37).
 
 ## Dashboard tables
-- Written by `src/07_dashboard_tables.py` (#31) from `sentences_relevant.parquet`, `temperature_monthly.csv`
-  and `trends_monthly.csv` into `results/2_data_understanding/tables/`; committed, read by `viz/` and the
+- Written by `src/07_dashboard_tables.py` (#31): `07_monthly.csv` from `panel_monthly.csv` (group `all`, #8),
+  the other tables from `sentences_relevant.parquet`; into `results/2_data_understanding/tables/`; committed, read by `viz/` and the
   project page. Aggregates only: no sentence text, no speaker names, no EM-DAT.
 - Climate / energy / sceptic = the step-2 flags `relevant`, `energy`, `sceptic`. Window and lags:
   `dashboard_*` in `config/settings.yaml`.
@@ -188,6 +212,21 @@ Columns below were read from the real files on 11 Nov 2026, unless marked otherw
   `07_party_total.csv`, `07_gov_year.csv`, `07_lp.csv`, `07_role.csv`, `07_keywords_year.csv`
   (`term, group, year, n`, every term × year, zeros included).
 
-## Planned outputs (scripts are stubs)
-- `data/interim/windows_stance.parquet` (`src/03_stance.py`).
-- `data/processed/panel_monthly.csv` (`src/06_merge.py`, #8).
+## Monthly panel
+- File: `data/processed/panel_monthly.csv`, written by `src/06_merge.py` (#8). Long format: one row
+  per month × group, 273 months × 10 groups = 2,730 rows.
+- `group_type` / `group`: `all` / `all`; `party` / one of `dashboard_parties`; `side` / `Government parties`
+  or `Opposition` (`party_in_government` on the speech date). Speeches without party or government status
+  count only in `all` (up to 0.55 % of a month's sentences).
+- Attention: `sentences`, `climate` (relevant sentences), `share` = climate / sentences (measure a);
+  `energy`, `sceptic` (sentences with the step-2 flags);
+  `speeches`, `main_topic` (main-topic speeches), `main_share` = main_topic / speeches (measure b);
+  `climate_speeches` (≥ 1 relevant sentence), `speech_share` = climate_speeches / speeches.
+- Exogenous, the same on every row of a month: `temp_de`, `anomaly_de`, `anomaly_global`; the Trends
+  terms `Klimawandel`, `Klima`, `Klimaschutz`, `Hitzewelle`; `events_*`, `deaths_*`, `affected_*` for `de`,
+  `row`, `global` (EM-DAT); `heat_deaths_de` (RKI, from 2016-01, empty before).
+- Flags: `trends_break` = 1 from `trends_break_month` (2016-11), `spike` = 1 in `spike_months`
+  (2022-04, 2023-04); both in `config/settings.yaml`.
+- Months without sittings (28 in `all`) and party-months without a speech have empty counts and shares,
+  not 0. Sparse groups: AfD 98 months, BSW 15, FDP 189, the others 245.
+- Values are written unrounded. `07_monthly.csv` is built from group `all`. No stance columns yet (#33).

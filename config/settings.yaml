@@ -25,3 +25,6 @@ dashboard_rolling_min: 6          # months with data needed inside one window
 dashboard_corr_lags: [0, 1, 3, 12]  # lags in months for the correlation table
 dashboard_parties: ["CDU/CSU", "SPD", "GRÜNE", "FDP", "DIE LINKE", "AfD", "BSW"]
 dashboard_min_party_year_sentences: 2000   # party-years with fewer sentences are dropped (e.g. BSW 2024)
+# monthly panel (src/06_merge.py, #8); groups = dashboard_parties + government / opposition
+trends_break_month: "2016-11"     # B_topic_klima jumps x3 when the climate-change topics drop to 0 (data.md)
+spike_months: ["2022-04", "2023-04"]   # one-week Trends spikes: Klimawandel, Klimaschutz (data.md)

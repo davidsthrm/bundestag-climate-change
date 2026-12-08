@@ -4,8 +4,8 @@ Climate relevance, energy and sceptic flags are the ones of src/02_relevance.py 
 results/3_data_preparation/README.md). Aggregates only: no sentence text, no speaker names, no EM-DAT.
 
 Input : data/interim/sentences_relevant.parquet   (src/02_relevance.py)
-        data/processed/temperature_monthly.csv    (src/04_temperature.py)
-        data/processed/trends_monthly.csv         (src/05_trends.py)
+        data/processed/panel_monthly.csv          (src/06_merge.py; monthly table, D6 in #33)
+        data/processed/trends_monthly.csv         (src/05_trends.py; term names only)
 Output: results/2_data_understanding/tables/07_monthly.csv, 07_correlations.csv, 07_party_year.csv,
         07_party_total.csv, 07_gov_year.csv, 07_lp.csv, 07_role.csv, 07_keywords_year.csv
 
@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT / "src"))
 rel = importlib.import_module("02_relevance")  # normalise(), any_of(), SETTINGS, KEYWORDS
 
 SENTENCES = ROOT / "data" / "interim" / "sentences_relevant.parquet"
-TEMP = ROOT / "data" / "processed" / "temperature_monthly.csv"
+PANEL = ROOT / "data" / "processed" / "panel_monthly.csv"
 TRENDS = ROOT / "data" / "processed" / "trends_monthly.csv"
 TABLES = ROOT / "results" / "2_data_understanding" / "tables"
 S, KEYWORDS = rel.SETTINGS, rel.KEYWORDS
@@ -52,27 +52,22 @@ def main() -> None:
     print(f"{len(df):,} sentences, {df.climate.sum():,} climate, {df.energy.sum():,} energy, "
           f"{df.sceptic.sum():,} sceptic")
 
-    # ---- monthly Bundestag series (months without sittings stay empty)
-    start, end = S["start_date"][:7], (S["end_date"] or "9999-12")[:7]
-    months = pd.period_range(start, end, freq="M").strftime("%Y-%m")
-    m = df.groupby("month").agg(sentences=("climate", "size"), climate=("climate", "sum"),
-                                energy=("energy", "sum"), sceptic=("sceptic", "sum"),
-                                speeches=("speech_id", "nunique"))
-    speech = df.groupby(["month", "speech_id"]).agg(climate=("climate", "any"), main=("main_topic", "first"))
-    m = m.join(speech.groupby("month").agg(climate_speeches=("climate", "sum"), main_topic=("main", "sum")))
-    m = m.reindex(months)
-    m["share"] = m.climate / m.sentences
-    m["speech_share"] = m.climate_speeches / m.speeches
+    # ---- monthly Bundestag series from the panel of src/06_merge.py (months without sittings stay empty)
+    counts = ["sentences", "climate", "energy", "sceptic", "speeches", "climate_speeches", "main_topic"]
+    panel = pd.read_csv(PANEL)
+    panel = panel[panel.group_type == "all"].set_index("month")
+    m = panel[counts + ["share", "speech_share"]].copy()
     roll = m[["climate", "sentences"]].fillna(0).rolling(WIN, min_periods=WIN_MIN).sum()
     m["share_12m"] = roll.climate / roll.sentences.replace(0, np.nan)
 
-    temp = pd.read_csv(TEMP).set_index("month").reindex(months)
-    trends = pd.read_csv(TRENDS).pivot_table(index="month", columns="term", values="index").reindex(months)
-    for frame, columns in ((temp, ["anomaly_de", "anomaly_global"]), (trends, list(trends.columns))):
+    trend_terms = sorted(pd.read_csv(TRENDS).term.unique())
+    temp = panel[["temp_de", "anomaly_de", "anomaly_global"]].copy()
+    trends = panel[trend_terms].copy()
+    for frame, columns in ((temp, ["anomaly_de", "anomaly_global"]), (trends, trend_terms)):
         for c in columns:
             frame[c + "_12m"] = frame[c].rolling(WIN, min_periods=WIN_MIN).mean()
     monthly = pd.concat([m, temp, trends], axis=1).rename_axis("month").reset_index()
-    for c in ["sentences", "climate", "energy", "sceptic", "speeches", "climate_speeches", "main_topic"]:
+    for c in counts:
         monthly[c] = monthly[c].astype("Int64")
     save(monthly, "monthly")
 

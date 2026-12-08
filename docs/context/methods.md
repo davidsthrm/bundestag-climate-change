@@ -47,7 +47,8 @@ Agreed thresholds and criteria: [decisions.md](decisions.md). Values: `config/se
 ## Stance (#6, #7, #9, #10, #11, #13)
 - Labels: pro climate action / neutral / contra.
 - Unit: window (hit sentence ± 2 sentences, same speech, overlaps merged, at most 7 sentences,
-  longer ones split into nearly equal chunks); built by `src/03_stance.py` (stub).
+  longer ones split into nearly equal chunks); built by `src/03_stance.py`: 42,081 windows,
+  schema in [data.md](data.md#stance-windows).
 - Labelling rules: [annotation/README.md](../../annotation/README.md) (whole window; speaker's own
   position decides).
 - Gold set: both annotators label the same sample (~200–300 windows) independently (#6, #7);
@@ -59,8 +60,9 @@ Agreed thresholds and criteria: [decisions.md](decisions.md). Values: `config/se
 - Interjections are not part of any window.
 
 ## Time series (#8, #12, #14)
-- Monthly panel from `src/06_merge.py` (stub, #8): attention (a) and (b), stance shares,
-  temperature, Trends, disasters (#17).
+- Monthly panel from `src/06_merge.py` (#8, PR #35): attention (a) and (b) per month × group,
+  temperature, Trends, disasters (#17), RKI heat deaths; stance shares follow. Columns and
+  groups: [data.md, "Monthly panel"](data.md#monthly-panel).
 - Detrend and deseasonalize all series before testing (shared upward trend 2004–2026 would
   otherwise produce a spurious correlation).
 - Regression attention ~ Trends + temperature + disasters, with lags, standardized coefficients,
