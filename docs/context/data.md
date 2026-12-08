@@ -230,6 +230,3 @@ Columns below were read from the real files on 11 Nov 2026, unless marked otherw
 - Months without sittings (28 in `all`) and party-months without a speech have empty counts and shares,
   not 0. Sparse groups: AfD 98 months, BSW 15, FDP 189, the others 245.
 - Values are written unrounded. `07_monthly.csv` is built from group `all`. No stance columns yet (#33).
-
-## Planned outputs (scripts are stubs)
-- `data/interim/windows_stance.parquet` (`src/03_stance.py`).
