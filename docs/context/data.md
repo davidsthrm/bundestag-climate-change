@@ -92,7 +92,9 @@ Columns below were read from the real files on 11 Nov 2026, unless marked otherw
 - Origin: EM-DAT (CRED, UCLouvain), public.emdat.be, free for academic use after registration;
   licence does not allow redistribution. Manual export (login), steps in the README.
 - Raw: `data/raw/disasters/public_emdat_custom_request.xlsx` (one file), sheets `EM-DAT Data`
-  (10,994 rows, 47 columns) and `EM-DAT Info`; EM-DAT version 2026-11-27, exported 3 Dec 2026 (#8). Export settings: classification Natural, all countries,
+  (10,994 rows, 47 columns) and `EM-DAT Info`; EM-DAT version 2026-11-27, exported 3 Dec 2026 (#8).
+  Both team members use the same file: SHA-256 `2f639cfbd71b67069efdc3c5d50ac3f9f5e9f7c4ec879d66b17fa6ea349e496a`,
+  5,004,487 bytes (PR #35). Export settings: classification Natural, all countries,
   start years 2000–2026. One row per event and country; `DisNo.` = `YYYY-NNNN-ISO`.
   Columns used: `DisNo.`, `Disaster Subgroup`, `ISO`, `Start Year`, `Start Month`, `Total Deaths`,
   `Total Affected`.
