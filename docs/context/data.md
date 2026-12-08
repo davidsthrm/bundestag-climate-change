@@ -163,6 +163,9 @@ Columns below were read from the real files on 11 Nov 2026, unless marked otherw
 - One file per method: `data/processed/predictions/<method>.csv` with columns `window_id, method, label`,
   one row per window. `method`: lexicon, tfidf, embeddings, llm; `label`: pro, neutral, contra.
 - Read by the evaluation and the speech analyzer; gold labels join on `window_id`.
+- `llm.csv` (`src/03c_stance_llm.py`, #11) has one extra column, `prompt_version` (hash of model and prompt);
+  an empty `label` means the answer had no valid label. Runs are logged in
+  `results/4_modeling/tables/03c_llm_runs.csv`.
 
 ## Heat-related deaths (RKI)
 - Origin: RKI weekly report on heat-related mortality ("Wochenbericht zur hitzebedingten Mortalität"),
