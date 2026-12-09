@@ -14,11 +14,14 @@ Output: data/interim/sentences_relevant.parquet  (all sentences + flags + speech
         results/3_data_preparation/tables/02_klima_words.csv    (every word containing "klima", with counts)
         annotation/02_relevance_check_2.csv  (second check sample, only with --sample or if missing;
                                              the first one, 02_relevance_check.csv, comes from commit e94dcf3)
+        annotation/02_relevance_check_2_blind.csv  (blind view for the human annotator, only with --blind)
 
 python src/02_relevance.py                # flag and write the tables
 python src/02_relevance.py --sample       # also (re)write the second check sample
+python src/02_relevance.py --blind        # blind view of the second check sample (id, text, is_climate)
 python src/02_relevance.py --summarise    # precision/recall from a marked check sample (default round 1;
-python src/02_relevance.py --summarise 2  #   round 2 = 02_relevance_check_2.csv)
+python src/02_relevance.py --summarise 2  #   round 2: human labels from the blind file, plus kappa vs. is_climate_claude
+                                          #   and the recall estimate, 02_relevance_check_2_recall.csv)
 """
 from __future__ import annotations
 
@@ -28,12 +31,14 @@ from pathlib import Path
 
 import pandas as pd
 import yaml
+from statsmodels.stats.proportion import proportion_confint
 
 ROOT = Path(__file__).resolve().parents[1]
 IN = ROOT / "data" / "interim" / "sentences.parquet"
 OUT = ROOT / "data" / "interim" / "sentences_relevant.parquet"
 TABLES = ROOT / "results" / "3_data_preparation" / "tables"
 CHECKS = {"1": ROOT / "annotation" / "02_relevance_check.csv", "2": ROOT / "annotation" / "02_relevance_check_2.csv"}
+BLIND = ROOT / "annotation" / "02_relevance_check_2_blind.csv"
 SETTINGS = yaml.safe_load((ROOT / "config" / "settings.yaml").read_text(encoding="utf-8"))
 KEYWORDS = yaml.safe_load((ROOT / "config" / "keywords_de.yaml").read_text(encoding="utf-8"))
 
@@ -126,26 +131,34 @@ def tables(df: pd.DataFrame, norm: pd.Series, words: pd.Series) -> None:
     klima_words.to_csv(TABLES / "02_klima_words.csv", index=False)
 
 
-def check_sample(df: pd.DataFrame, norm: pd.Series) -> None:
-    """Second check sample: precision per new term and of the prefix rule; recall in groups of
-    unflagged sentences where missed climate sentences are likely."""
-    seed, s = SETTINGS["relevance_sample_seed"], SETTINGS
-    only_rule = ~df["hit_klima_prefix"] & ~df["hit_klima_plain"]
-    parts = []
-    for term in s["relevance_sample2_terms"]:
-        only = df[only_rule & (df["matched"] == term)]  # flagged through this term alone
-        parts.append(only.sample(min(len(only), s["relevance_sample2_per_term"]), random_state=seed)
-                     .assign(kind=f"term: {term}"))
-    parts.append(df[df["hit_klima_prefix"]].sample(s["relevance_sample2_prefix"], random_state=seed)
-                 .assign(kind="klima_prefix"))
-    unflagged = ~df["relevant"]
+def recall_pools(df: pd.DataFrame, norm: pd.Series) -> dict[str, pd.Series]:
+    """Unflagged sentences in the recall groups of the second check sample, where missed climate
+    sentences are likely. The groups are disjoint: the first one in settings order wins."""
     groups = {"left_out": norm.str.contains(any_of(KEYWORDS["left_out"])),
               "energy": df["energy"], "main_topic": df["main_topic"]}
-    taken = pd.Series(False, index=df.index)  # groups are disjoint, first one in settings order wins
-    for name, n in s["relevance_sample2_recall"].items():
-        pool = df[unflagged & groups[name] & ~taken]
+    taken, pools = pd.Series(False, index=df.index), {}
+    for name in SETTINGS["relevance_sample2_recall_per_lp"]:
+        pools[name] = ~df["relevant"] & groups[name] & ~taken
         taken |= groups[name]
-        parts.append(pool.sample(min(n, len(pool)), random_state=seed).assign(kind=f"recall: {name}"))
+    return pools
+
+
+def check_sample(df: pd.DataFrame, norm: pd.Series) -> None:
+    """Second check sample, the same number of sentences per Bundestag term: precision of all current
+    rules (random relevant sentences; kind = the rule that flagged them) and recall in groups of
+    unflagged sentences where missed climate sentences are likely."""
+    seed, s = SETTINGS["relevance_sample2_seed"], SETTINGS
+    rule = pd.Series("flagged: core", index=df.index)
+    rule[df["hit_klima_prefix"]] = "flagged: klima_prefix"
+    rule[df["hit_klima_plain"]] = "flagged: klima_plain"
+    pools = recall_pools(df, norm)
+    parts = []
+    for _, d in df.groupby("lp"):
+        hits = d[d["relevant"]].sample(s["relevance_sample2_flagged_per_lp"], random_state=seed)
+        parts.append(hits.assign(kind=rule[hits.index]))
+        for name, n in s["relevance_sample2_recall_per_lp"].items():
+            pool = d[pools[name][d.index]]
+            parts.append(pool.sample(min(n, len(pool)), random_state=seed).assign(kind=f"recall: {name}"))
     sample = pd.concat(parts).sample(frac=1, random_state=seed)  # mixed, so kind is not obvious
     sample["id"] = sample["speech_id"].astype(str) + "_" + sample["seq_no"].astype(str)
     sample["is_climate"] = ""
@@ -154,16 +167,44 @@ def check_sample(df: pd.DataFrame, norm: pd.Series) -> None:
           f"({sample['kind'].value_counts().to_dict()})")
 
 
+def blind() -> None:
+    """Blind view of the second check sample: kind, matched and lp hidden, same (shuffled) order."""
+    s = pd.read_csv(CHECKS["2"])
+    s[["id", "text"]].assign(is_climate="").to_csv(BLIND, index=False)
+    print(f"wrote {BLIND.relative_to(ROOT)}: {len(s)} sentences, mark is_climate with 1 or 0")
+
+
+def agreement(s: pd.DataFrame) -> None:
+    """Cohen's kappa between the human labels (is_climate) and the Claude labels (is_climate_claude)."""
+    if s["is_climate_claude"].isna().any():
+        sys.exit(f"{s['is_climate_claude'].isna().sum()} rows have no Claude label yet")
+    h, c = s["is_climate"].astype(int), s["is_climate_claude"].astype(int)
+    p_o = (h == c).mean()
+    p_e = h.mean() * c.mean() + (1 - h.mean()) * (1 - c.mean())
+    out = pd.DataFrame({"n": [len(s)], "agreement": [p_o], "kappa": [(p_o - p_e) / (1 - p_e)],
+                        "both_1": [((h == 1) & (c == 1)).sum()], "both_0": [((h == 0) & (c == 0)).sum()],
+                        "human_1_claude_0": [(h > c).sum()], "human_0_claude_1": [(h < c).sum()]}).round(3)
+    out.to_csv(TABLES / "02_relevance_check_2_agreement.csv", index=False)
+    print("\n" + out.to_string(index=False))
+    print("\ndisagreements:\n" + s.loc[h != c, ["id", "kind", "is_climate", "is_climate_claude", "text"]]
+          .to_string(index=False))
+
+
 def summarise(round_: str) -> None:
     check = CHECKS[round_]
     s = pd.read_csv(check)
+    if round_ == "2":  # human labels from the blind file; sep sniffed, German Excel writes ";"
+        human = pd.read_csv(BLIND, sep=None, engine="python")[["id", "is_climate"]]
+        s = s.drop(columns="is_climate").merge(human, on="id", how="left", validate="1:1")
     if s["is_climate"].isna().any():
         sys.exit(f"{s['is_climate'].isna().sum()} rows in {check.relative_to(ROOT)} are not marked yet (1/0)")
+    # precision / recall from the adjudicated labels if there are any; kappa below uses the independent ones
+    label = "is_climate_final" if "is_climate_final" in s else "is_climate"
     flagged = s[~s["kind"].str.startswith(RECALL_KINDS)]
     out = pd.concat([
-        s.groupby("kind")["is_climate"].agg(n="size", climate_share="mean"),
-        flagged.groupby("lp")["is_climate"].agg(n="size", climate_share="mean").rename(lambda lp: f"lp {lp}"),
-        pd.DataFrame({"n": [len(flagged)], "climate_share": [flagged["is_climate"].mean()]}, index=["all flagged"]),
+        s.groupby("kind")[label].agg(n="size", climate_share="mean"),
+        flagged.groupby("lp")[label].agg(n="size", climate_share="mean").rename(lambda lp: f"lp {lp}"),
+        pd.DataFrame({"n": [len(flagged)], "climate_share": [flagged[label].mean()]}, index=["all flagged"]),
     ]).round(3)
     out.index.name = "subset"
     name = "02_relevance_check_summary.csv" if round_ == "1" else f"02_relevance_check_{round_}_summary.csv"
@@ -171,9 +212,42 @@ def summarise(round_: str) -> None:
     print(out.to_string())
     print("\nprecision = climate_share of the flagged kinds / all flagged; for nonhit / recall: ..., "
           "climate_share = missed climate sentences among unflagged sentences")
+    if round_ == "2":
+        agreement(s)
+        recall(s, label)
+
+
+def recall(s: pd.DataFrame, label: str) -> None:
+    """Recall of the filter from the round-2 recall groups, shares pooled over the terms.
+    Missed climate sentences = unflagged sentences in a group x climate share in its sample; climate
+    sentences among the flagged = flagged sentences x precision. Worst case: one-sided 95 % upper bound
+    (Clopper-Pearson) of the share in every group. Unflagged sentences outside the groups are assumed
+    to hold no climate sentences."""
+    df = pd.read_parquet(OUT, columns=["text", "relevant", "energy", "main_topic"])
+    pools = recall_pools(df, normalise(df["text"]))
+    flagged = s[~s["kind"].str.startswith(RECALL_KINDS)][label]
+    hits = df["relevant"].sum() * flagged.mean()
+    rows = [("flagged sentences", df["relevant"].sum()), ("precision", flagged.mean()),
+            ("climate sentences among flagged", round(hits))]
+    missed = missed_worst = 0.0
+    for name, pool in pools.items():
+        g = s.loc[s["kind"] == f"recall: {name}", label]
+        share, upper = g.mean(), proportion_confint(g.sum(), len(g), alpha=0.10, method="beta")[1]
+        missed, missed_worst = missed + pool.sum() * share, missed_worst + pool.sum() * upper
+        rows += [(f"unflagged {name}: sentences", pool.sum()),
+                 (f"unflagged {name}: climate share ({g.sum()} of {len(g)})", share),
+                 (f"unflagged {name}: share, one-sided 95 % upper bound", upper)]
+    rows += [("missed climate sentences", round(missed)),
+             ("missed climate sentences, worst case", round(missed_worst)),
+             ("recall", hits / (hits + missed)), ("recall, worst case", hits / (hits + missed_worst))]
+    out = pd.DataFrame(rows, columns=["quantity", "value"]).round(3)
+    out.to_csv(TABLES / "02_relevance_check_2_recall.csv", index=False, float_format="%g")
+    print("\n" + out.to_string(index=False))
 
 
 def main() -> None:
+    if "--blind" in sys.argv:
+        return blind()
     if "--summarise" in sys.argv:
         rest = sys.argv[sys.argv.index("--summarise") + 1:]
         return summarise(rest[0] if rest else "1")

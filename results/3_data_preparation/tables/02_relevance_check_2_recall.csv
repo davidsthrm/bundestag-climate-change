@@ -1,0 +1,17 @@
+quantity,value
+flagged sentences,64891
+precision,0.986
+climate sentences among flagged,63964
+unflagged left_out: sentences,3721
+unflagged left_out: climate share (17 of 28),0.607
+"unflagged left_out: share, one-sided 95 % upper bound",0.762
+unflagged energy: sentences,15452
+unflagged energy: climate share (0 of 21),0
+"unflagged energy: share, one-sided 95 % upper bound",0.133
+unflagged main_topic: sentences,56202
+unflagged main_topic: climate share (0 of 21),0
+"unflagged main_topic: share, one-sided 95 % upper bound",0.133
+missed climate sentences,2259
+"missed climate sentences, worst case",12360
+recall,0.966
+"recall, worst case",0.838

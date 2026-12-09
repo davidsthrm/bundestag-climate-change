@@ -101,7 +101,7 @@ Table: [README.md, "Units of analysis"](../../README.md#units-of-analysis). Valu
 - Attention (a) = sentence: share of climate-relevant sentences among all sentences per month
   (`attention_unit`) (#3).
 - Main topic (b) = speech with ≥ 20 % relevant sentences (`main_topic_threshold`, #3) and ≥ 2
-  relevant sentences (`main_topic_min_hits`, PR #18); provisional, recheck in #5.
+  relevant sentences (`main_topic_min_hits`, PR #18); kept after the relevance check (PR #37).
 - Stance = window: hit sentence ± 2 sentences, same speech, overlaps merged (`stance_unit`,
   `stance_context_window`) (#3).
 - Windows longer than 7 sentences (`stance_max_window`) are split into chunks of (nearly) equal
@@ -123,8 +123,14 @@ Details and numbers: [methods.md](methods.md#relevance-5); terms in `config/keyw
 - Climate, not environment: biodiversity, Artenschutz, Umweltschutz stay out; ambiguous terms
   (`left_out`) are left out on purpose. Energy terms and sceptic markers are flags only; core + energy
   is a robustness variant (PR #28).
-- Quality check: precision per new term and of the prefix rule, recall on unflagged sentences;
-  labelled blind by one team member, then κ against the Claude labels (PR #28).
+- Annotation policy for the relevance check (what counts as climate, edge cases):
+  [annotation/README.md](../../annotation/README.md#relevance-check-is_climate) (PR #37).
+- Quality check over all current rules, the same number per Bundestag term: 20 random flagged
+  sentences (precision) and 10 unflagged ones (recall: 4 `left_out`, 3 energy, 3 main-topic);
+  replaces the per-new-term design of PR #28 (PR #37).
+- Labelled blind and independently by one team member and by Claude; disagreements decided by the
+  policy (`is_climate_final`); precision and recall from `is_climate_final`, κ from the independent
+  labels (PR #37).
 
 ## Monthly panel (#8)
 Details: [data.md, "Monthly panel"](data.md#monthly-panel).
