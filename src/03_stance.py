@@ -14,12 +14,15 @@ Window rules (docs/context/decisions.md, "Units of analysis"; values in config/s
 Input : data/interim/sentences_relevant.parquet
 Output: data/interim/windows_stance.parquet
         results/3_data_preparation/tables/03_windows_party_lp.csv
+        annotation/03_gold_sample.csv, 03_gold_annotator_1.csv, 03_gold_annotator_2.csv (only with --gold)
 
-python src/03_stance.py
+python src/03_stance.py         # build the windows
+python src/03_stance.py --gold  # gold-set sample from the windows (gold_* in settings.yaml), one file per annotator
 """
 from __future__ import annotations
 
 import math
+import sys
 from pathlib import Path
 
 import pandas as pd
@@ -29,6 +32,8 @@ ROOT = Path(__file__).resolve().parents[1]
 IN = ROOT / "data" / "interim" / "sentences_relevant.parquet"
 OUT = ROOT / "data" / "interim" / "windows_stance.parquet"
 TABLES = ROOT / "results" / "3_data_preparation" / "tables"
+GOLD = ROOT / "annotation" / "03_gold_sample.csv"
+GOLD_ANNOTATORS = [ROOT / "annotation" / f"03_gold_annotator_{i}.csv" for i in (1, 2)]
 SETTINGS = yaml.safe_load((ROOT / "config" / "settings.yaml").read_text(encoding="utf-8"))
 CONTEXT, MAX = SETTINGS["stance_context_window"], SETTINGS["stance_max_window"]
 SPEECH = ["speech_id", "date", "month", "lp", "party", "party_in_government", "role", "main_topic"]
@@ -92,7 +97,39 @@ def table(win: pd.DataFrame) -> None:
     t.to_csv(TABLES / "03_windows_party_lp.csv", index=False)
 
 
+def gold() -> None:
+    """Gold-set sample: gold_per_party windows for each party in gold_parties, spread evenly over the
+    terms the party has windows in (left-over windows go to the terms with the most windows), plus
+    gold_other windows of all other parties. weight = windows in the stratum / windows drawn from it.
+    The annotator files hold only id, text and an empty label, in the same shuffled order."""
+    if any(f.exists() and pd.read_csv(f)["label"].notna().any() for f in GOLD_ANNOTATORS):
+        sys.exit("the annotator files already contain labels; delete them by hand to draw a new sample")
+    s, seed = SETTINGS, SETTINGS["gold_seed"]
+    win = pd.read_parquet(OUT)
+    main_party = win["party"].isin(s["gold_parties"])
+    parts = []
+    for party, w in win[main_party].groupby("party"):
+        per_lp = w.groupby("lp").size().sort_values(ascending=False, kind="stable")
+        base, extra = divmod(s["gold_per_party"], len(per_lp))
+        for i, (lp, n) in enumerate(per_lp.items()):
+            k = base + (i < extra)
+            parts.append(w[w["lp"] == lp].sample(k, random_state=seed).assign(stratum=f"{party} {lp}", weight=n / k))
+    other = win[~main_party]
+    parts.append(other.sample(s["gold_other"], random_state=seed)
+                 .assign(stratum="other", weight=len(other) / s["gold_other"]))
+    g = pd.concat(parts).sample(frac=1, random_state=seed)  # mixed, so party and term are not in blocks
+    g["weight"] = g["weight"].round(2)
+    g[["window_id", "stratum", "weight", "speech_id", "date", "lp", "party", "party_in_government", "role",
+       "n_sentences", "sceptic", "text"]].to_csv(GOLD, index=False)
+    for f in GOLD_ANNOTATORS:
+        g[["window_id", "text"]].rename(columns={"window_id": "id"}).assign(label="").to_csv(f, index=False)
+    print(f"wrote {GOLD.relative_to(ROOT)} and {len(GOLD_ANNOTATORS)} annotator files: {len(g)} windows")
+    print("per party:", g["party"].value_counts().to_dict())
+
+
 def main() -> None:
+    if "--gold" in sys.argv:
+        return gold()
     df = pd.read_parquet(IN, columns=COLS + ["speech_hits"])
     print(f"read {IN.relative_to(ROOT)}: {len(df):,} sentences, {df['relevant'].sum():,} relevant")
     win = build(df)
