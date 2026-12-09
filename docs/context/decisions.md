@@ -140,3 +140,11 @@ Details: [data.md, "Monthly panel"](data.md#monthly-panel).
   `config/settings.yaml` (PR #35).
 - The panel is the single monthly source for the dashboard (`energy` / `sceptic` included),
   written unrounded; stance columns follow once the shared prediction file exists (PR #35).
+
+## Paper (#15)
+- Layout: DHBW Ravensburg template, English, type "Final Paper", APA 7 with biber (`maxcitenames=3`),
+  serif font; lists of abbreviations, figures and tables only; chapters by CRISP-DM in the order and page
+  budget of [paper.md](paper.md); statement of authorship and AI declaration in English ("we", two
+  signatures); names of authors, lecturer and place only in the uncommitted `config/private.tex` (PR #39).
+- The paper lives in its own private repository, linked as the submodule `paper/`, and is edited in
+  Overleaf with its GitHub sync, i.e. directly on its `main`, without pull requests (PR #NEW).

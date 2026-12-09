@@ -193,6 +193,10 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
+## Paper
+The paper is in a separate private repo: `bundestag-climate-change-paper` (URL in `.gitmodules`), linked here as the
+submodule `paper/` and edited in Overleaf (`git submodule update --init` to fetch it).
+
 ## Workflow
 - `main` stays runnable. Work on a branch per task (`feat/trends-download`), merge via pull request.
 - Tasks live in GitHub Issues; assign yourself before starting.
