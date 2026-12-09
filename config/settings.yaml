@@ -40,3 +40,5 @@ ts_granger_lags: [1, 2, 3]        # lags of the Granger tests
 ts_trends_term: "Klimawandel"     # main public-attention series (#2)
 ts_disaster_measure: "events"     # events | deaths | affected, entered as log(1 + x) (open in methods.md, #17)
 ts_alpha: 0.05                    # significance level of the H1 rule
+heat_event_sitting_weeks: 2       # H2 heat event study (src/08b_heat_events.py): sitting weeks before / after a heat episode
+heat_event_lag_weeks: 1           # weeks after an episode whose heat deaths still count (heat kills with a delay)

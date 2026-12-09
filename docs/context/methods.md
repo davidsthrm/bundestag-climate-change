@@ -69,7 +69,12 @@ Agreed thresholds and criteria: [decisions.md](decisions.md). Values: `config/se
   dropped too.
 - H2: same model with German vs. global predictors.
 - H2, heat deaths (proposed in PR #27): RKI heat-related deaths 2016–2026, descriptive weekly event study
-  (heat weeks vs. attention), not a predictor; winter weeks = 0 (#26).
+  (heat weeks vs. attention), not a predictor; winter weeks = 0 (#26). `src/08b_heat_events.py`: RKI heat
+  weeks ("heiß") grouped into episodes; attention in the last 2 sitting weeks before vs. the first 2 after
+  each episode, and the weeks until parliament sits again (#12).
+- Implementation: `src/08_timeseries.py` (#12): spline trend + calendar-month dummies removed, z-scores,
+  lags 0–3, effect = sum of the lag coefficients, H1 / H2 / Granger; settings `ts_*`. Government vs.
+  opposition: the H1 model per side, compared descriptively (exploratory).
 - Open: which disaster measure enters the main model (count, deaths or affected) (#17, #12).
 - Robustness (#14): German anomaly instead of the global one; with and without the Trends spike
   months (Apr 2022, Apr 2023); break marker for the Klima topic from 2016-11.

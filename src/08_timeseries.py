@@ -1,6 +1,6 @@
 """Time-series tests of H1 and H2 on the monthly panel (#12).
 
-Input : data/processed/panel_monthly.csv (src/06_merge.py), group "all"
+Input : data/processed/panel_monthly.csv (src/06_merge.py), group "all" and the two sides
 Output: results/4_modeling/tables/08_coefficients.csv  (every coefficient of every model)
         results/4_modeling/tables/08_tests.csv         (cumulative effects, Wald tests, verdicts)
         results/4_modeling/tables/08_granger.csv       (Granger tests in both directions)
@@ -22,6 +22,9 @@ Rules (README.md, "Success criteria"; docs/context/methods.md, "Time series"; va
   German vs. global effect. German disasters are rare, so that part may stay descriptive.
 - Granger (temporal order, not causation): attention and Trends, both directions, lags in
   ts_granger_lags. Rows with a missing lagged value (the first months after each recess) are dropped.
+- Government vs. opposition (exploratory): the H1 model separately for the groups "Government parties"
+  and "Opposition" of the panel; compared descriptively (both use the same months, so the two fits are
+  not independent and no difference test is made).
 
 python src/08_timeseries.py
 """
@@ -47,11 +50,17 @@ S = yaml.safe_load((ROOT / "config" / "settings.yaml").read_text(encoding="utf-8
 MEASURES = {"a": "share", "b": "main_share"}
 
 
-def load() -> pd.DataFrame:
+SIDES = ["Government parties", "Opposition"]
+H1_PREDS = ["trends", "anomaly_global", "disasters_global"]
+H1_TESTS = {"trends - temperature": (["trends"], ["anomaly_global"]),
+            "trends - disasters": (["trends"], ["disasters_global"])}
+
+
+def load(group: str = "all") -> pd.DataFrame:
     if not PANEL.exists():
         raise SystemExit(f"{PANEL.relative_to(ROOT)} missing. Run src/06_merge.py first.")
     p = pd.read_csv(PANEL)
-    p = p[p["group"] == "all"].sort_values("month").reset_index(drop=True)
+    p = p[p["group"] == group].sort_values("month").reset_index(drop=True)
     m = S["ts_disaster_measure"]
     for region in ("de", "row", "global"):
         p[f"disasters_{region}"] = np.log1p(p[f"{m}_{region}"])
@@ -155,9 +164,7 @@ def main() -> None:
     z = adjust(p, cols)
     coefs, tests, grang = [], [], []
     for y in MEASURES.values():
-        c, t = model(z, "H1", y, ["trends", "anomaly_global", "disasters_global"],
-                     {"trends - temperature": (["trends"], ["anomaly_global"]),
-                      "trends - disasters": (["trends"], ["disasters_global"])})
+        c, t = model(z, "H1", y, H1_PREDS, H1_TESTS)
         coefs += c
         tests += t + [verdict(t, y)]
         c, t = model(z, "H2", y, ["trends", "anomaly_de", "anomaly_global", "disasters_de", "disasters_row"],
@@ -167,12 +174,20 @@ def main() -> None:
         tests += t
         for lags in S["ts_granger_lags"]:
             grang += [granger(z, "trends", y, lags), granger(z, y, "trends", lags)]
+    for side in SIDES:
+        zs = adjust(load(side), list(MEASURES.values()) + H1_PREDS)
+        for y in MEASURES.values():
+            c, t = model(zs, f"H1 {side}", y, H1_PREDS, H1_TESTS)
+            coefs += c
+            tests += t
     TABLES.mkdir(parents=True, exist_ok=True)
     for name, rows in (("coefficients", coefs), ("tests", tests), ("granger", grang)):
         pd.DataFrame(rows).to_csv(TABLES / f"08_{name}.csv", index=False)
     figure(p)
     out = pd.DataFrame(tests)
     print(out[out["test"].str.startswith(("effect", "trends -", "H1"))].round(3).to_string(index=False))
+    side = out[out["model"].str.startswith("H1 ") & (out["test"] == "effect trends")]
+    print("\nTrends effect by side:\n" + side[["model", "y", "estimate", "se", "p", "n"]].round(3).to_string(index=False))
     print(f"wrote {TABLES.relative_to(ROOT)}/08_*.csv and {FIGURES.relative_to(ROOT)}/08_series.png")
 
 
