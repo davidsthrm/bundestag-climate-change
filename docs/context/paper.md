@@ -6,7 +6,7 @@ Work items: #15 (paper), #16 (slides). `#N` = issue N of this repository.
 ## Format
 - Paper: 8–10 pages, LaTeX in `paper/`, structured by CRISP-DM.
 - Layout: DHBW Ravensburg template (APA 7 with biber), adapted in `paper/`; build and private
-  settings in [paper/README.md](../../paper/README.md) (proposed in the `paper/latex-template` PR).
+  settings in [paper/README.md](../../paper/README.md) (PR #39).
 - Talk: 20 min, both present; slides in `slides/`.
 
 ## Required
@@ -50,5 +50,6 @@ Work items: #15 (paper), #16 (slides). `#N` = issue N of this repository.
 ## Still open with the lecturer
 - Template: whether the DHBW layout in `paper/` is accepted.
 - Citation style (the layout uses APA 7).
+- AI documentation: whether the declaration and the table of AI use are required, and in which form.
 - Talk language.
 - Whether Q&A is inside the 20 min.

@@ -70,8 +70,6 @@
 \pdfminorversion=6
 
 % Schrift 
-\usepackage{nimbussans}
-\renewcommand*\familydefault{\sfdefault}
 \usepackage[T1]{fontenc}
 
 %%%%%%%%%%%%%%%%%%%%%%%% Eigene Farbwerte definieren %%%%%%%%%%%%%%%%%%%%%%%%
@@ -136,19 +134,8 @@
 \makeindex
 \makenomenclature
 
-% Zitation (APA 7 mit DHBW Sonderregel maxcitenames=2)
-% maxbibnames=99: Das Literaturverzeichnis nennt alle Autoren ungekuerzt.
-% APA 7 wuerde ab 21 Autoren mit Auslassung kuerzen; Richtlinie 5.4.1 und die
-% woertliche PA1-Ruege verlangen die vollstaendige Auflistung.
-\usepackage[style=apa, backend=biber, language=auto, maxcitenames=2, mincitenames=1]{biblatex}
-% Autorenkuerzung im Literaturverzeichnis abschalten (PA1-Ruege 24 und
-% Richtlinie 4.3.4, die vor dem letzten Namen ein "&" verlangt).
-% biblatex-apa kuerzt ab 21 Namen NICHT ueber maxbibnames, sondern ueber
-% \maxprtauth (apa.bbx, Zeile 111) im Namensformat -- eine Paketoption bleibt
-% daher wirkungslos. Beides wird gesetzt, weil maxbibnames die Aufzaehlung
-% begrenzt und \maxprtauth die Auslassung mit "..." erzeugt.
-\ExecuteBibliographyOptions{maxbibnames=99,minbibnames=99}
-\renewcommand{\maxprtauth}{99}
+% Citation: APA 7 with biber, maxcitenames=3 as in the official DHBW template
+\usepackage[style=apa, backend=biber, language=auto, maxcitenames=3, mincitenames=1]{biblatex}
 \addbibresource{literatur.bib}
 \setcounter{biburlnumpenalty}{9000}
 \setcounter{biburlucpenalty}{9000}
