@@ -147,4 +147,4 @@ Details: [data.md, "Monthly panel"](data.md#monthly-panel).
   budget of [paper.md](paper.md); statement of authorship and AI declaration in English ("we", two
   signatures); names of authors, lecturer and place only in the uncommitted `config/private.tex` (PR #39).
 - The paper lives in its own private repository, linked as the submodule `paper/`, and is edited in
-  Overleaf with its GitHub sync, i.e. directly on its `main`, without pull requests (PR #NEW).
+  Overleaf with its GitHub sync, i.e. directly on its `main`, without pull requests (PR #40).
