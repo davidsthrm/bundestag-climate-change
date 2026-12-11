@@ -78,3 +78,7 @@ Agreed thresholds and criteria: [decisions.md](decisions.md). Values: `config/se
 - Open: which disaster measure enters the main model (count, deaths or affected) (#17, #12).
 - Robustness (#14): German anomaly instead of the global one; with and without the Trends spike
   months (Apr 2022, Apr 2023); break marker for the Klima topic from 2016-11.
+  `src/09_robustness.py` re-fits the H1 model once per variant: without the spike months, second
+  Trends export, Klima topic with break dummy, Klimaschutz topic, German temperature, disaster deaths
+  or affected instead of events; table `results/5_evaluation/tables/09_robustness.csv`. Stance with the
+  second-best method follows with H3.

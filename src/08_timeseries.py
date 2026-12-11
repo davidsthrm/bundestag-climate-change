@@ -68,11 +68,14 @@ def load(group: str = "all") -> pd.DataFrame:
     return p
 
 
-def adjust(p: pd.DataFrame, cols: list[str]) -> pd.DataFrame:
-    """Residuals of trend (spline) + calendar-month dummies, standardized; missing values stay missing."""
+def adjust(p: pd.DataFrame, cols: list[str], extra: list[str] = ()) -> pd.DataFrame:
+    """Residuals of trend (spline) + calendar-month dummies (+ columns `extra` of p, e.g. a break
+    dummy), standardized; missing values stay missing."""
     t = np.arange(len(p), dtype=float)
     cal = pd.to_datetime(p["month"]).dt.month
     X = np.asarray(patsy.dmatrix(f"cr(t, df={S['ts_trend_df']}) + C(cal)", {"t": t, "cal": cal}))
+    if len(extra):
+        X = np.column_stack([X, p[list(extra)].to_numpy(dtype=float)])
     out = pd.DataFrame(index=p.index)
     for c in cols:
         y = p[c].astype(float)
