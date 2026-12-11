@@ -32,10 +32,10 @@ dashboard_min_party_year_sentences: 2000   # party-years with fewer sentences ar
 # monthly panel (src/06_merge.py, #8); groups = dashboard_parties + government / opposition
 trends_break_month: "2016-11"     # B_topic_klima jumps x3 when the climate-change topics drop to 0 (data.md)
 spike_months: ["2022-04", "2023-04"]   # one-week Trends spikes: Klimawandel, Klimaschutz (data.md)
-# stance method 3, LLM (src/03c_stance_llm.py, #11); any OpenAI-compatible server (Ollama, vLLM, llama.cpp)
-llm_base_url: "http://localhost:11434/v1"   # TODO: address of the server on the NVIDIA Spark
-llm_model: "TODO"                 # open model, chosen by chain A (#33)
+# stance method 3, LLM (src/03c_stance_llm.py, #11); any OpenAI-compatible server (vLLM, Ollama, llama.cpp)
+llm_base_url: "http://localhost:8000/v1"    # TODO: address of the vLLM server on the NVIDIA Spark (vLLM default port 8000)
+llm_model: "openai/gpt-oss-120b"  # open-weight model, chosen by chain A (#33); name as served by vLLM
 llm_temperature: 0
 llm_seed: 11
-llm_max_tokens: 512               # room for reasoning models; the label is the last pro/neutral/contra in the answer
+llm_max_tokens: 2048              # reasoning + answer; if exhausted, repeated once with twice the budget
 llm_timeout: 300                  # seconds per request
