@@ -78,7 +78,8 @@ physical climate signal and public attention. Research question and hypotheses: 
 - Read-only actions (reading files, inspecting data in `data/`, checks that write nothing) are fine.
 - No personal names (lecturer, students) anywhere in the repo.
 - One branch per task, merged into `main` via pull request. Raw data is never committed.
-- Never merge a PR. Every PR is reviewed by the other team member; the author merges after approval.
+- Never merge a PR. Every PR is reviewed by the other team member; after approval either of us may
+  merge, usually the reviewer.
 - A decision is recorded only after both agreed in an issue or PR, with that link.
 - Settings (time window, keywords, URLs) live in `config/`, not hard-coded in scripts.
 - Every download is logged in `data/raw/MANIFEST.csv` (URL, access time, SHA-256).

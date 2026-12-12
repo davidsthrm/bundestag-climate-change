@@ -45,7 +45,7 @@ Work items: #15 (paper), #16 (slides). `#N` = issue N of this repository.
 - 15 Dec: dry run of the talk (internal).
 - 16 Dec: submission.
 - 17–18 Dec: talks; ours on 18 Dec, 9:00.
-- The paper is written alongside: whoever merges a step writes its paragraphs; results and
+- The paper is written alongside: whoever builds a step writes its paragraphs; results and
   discussion after 12 Dec (#33).
 
 ## Still open with the lecturer
