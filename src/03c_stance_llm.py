@@ -2,8 +2,11 @@
 
 The model gets the stance guidelines of annotation/README.md (section "Stance guidelines", the single
 source) as system prompt and one window as user message, and answers pro, neutral or contra.
-It is called through an OpenAI-compatible chat API (Ollama, vLLM, llama.cpp server), so the model runs
-locally (e.g. on the NVIDIA Spark); address and model name in config/settings.yaml (llm_*).
+It is called through an OpenAI-compatible chat API (vLLM, Ollama, llama.cpp server), so the model runs
+locally on the NVIDIA DGX Spark (gpt-oss-120b on vLLM); address and model name in config/settings.yaml
+(llm_*). Greedy decoding (temperature 0, fixed seed). The model may reason first; only the final answer
+is parsed. If the token budget runs out, the request is repeated once with twice the budget; a window
+still without a valid label gets an empty label (an error in the evaluation).
 Few-shot (examples only from the training split) follows once #7 has the split.
 
 Input : data/interim/windows_stance.parquet (src/03_stance.py)
@@ -63,23 +66,33 @@ def parse(answer: str) -> str:
     return found[-1] if found else ""
 
 
-def ask(system: str, text: str, max_tokens: int | None = None, retry: bool = True) -> str:
-    max_tokens = max_tokens or S["llm_max_tokens"]
-    try:
-        r = requests.post(f"{S['llm_base_url'].rstrip('/')}/chat/completions", timeout=S["llm_timeout"], json={
-            "model": S["llm_model"], "temperature": S["llm_temperature"], "seed": S["llm_seed"],
-            "max_tokens": max_tokens,
-            "messages": [{"role": "system", "content": system}, {"role": "user", "content": text}]})
-    except requests.Timeout:
-        if not retry:
-            raise
-        print("request timed out, retrying once")
-        return ask(system, text, max_tokens, retry=False)
+def request(system: str, text: str, max_tokens: int) -> tuple[str, str]:
+    """Final answer and finish reason. Servers that separate the reasoning (vLLM with a reasoning
+    parser) return it outside `content`, so only the final answer is parsed. A timeout is retried once."""
+    for attempt in (1, 2):
+        try:
+            r = requests.post(f"{S['llm_base_url'].rstrip('/')}/chat/completions", timeout=S["llm_timeout"], json={
+                "model": S["llm_model"], "temperature": S["llm_temperature"], "seed": S["llm_seed"],
+                "max_tokens": max_tokens,
+                "messages": [{"role": "system", "content": system}, {"role": "user", "content": text}]})
+            break
+        except requests.Timeout:
+            if attempt == 2:
+                raise
+            print("request timed out, retrying once", flush=True)
     r.raise_for_status()
-    content = r.json()["choices"][0]["message"]["content"]
-    if content is None and max_tokens == S["llm_max_tokens"]:
-        return ask(system, text, 2 * max_tokens)  # reasoning used up the budget: retry once
-    return content or ""
+    choice = r.json()["choices"][0]
+    return choice["message"].get("content") or "", choice.get("finish_reason") or ""
+
+
+def ask(system: str, text: str) -> tuple[str, bool]:
+    """Label and whether the request was repeated: if the token budget runs out (finish reason
+    "length"), the request is repeated once with twice the budget."""
+    answer, reason = request(system, text, S["llm_max_tokens"])
+    if reason != "length":
+        return parse(answer), False
+    answer, _ = request(system, text, 2 * S["llm_max_tokens"])
+    return parse(answer), True
 
 
 def spark_celsius() -> float | None:
@@ -127,7 +140,7 @@ def main() -> None:
     if "--limit" in sys.argv:
         todo = todo.head(int(sys.argv[sys.argv.index("--limit") + 1]))
     print(f"model {S['llm_model']}, prompt version {version}: {len(todo)} of {len(win)} windows to label")
-    start, invalid = time.time(), 0
+    start, invalid, retried = time.time(), 0, 0
     new = not OUT.exists()
     with OUT.open("a", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
@@ -139,13 +152,14 @@ def main() -> None:
             while True:
                 while len(pending) < S["llm_workers"] and (row := next(rows, None)) is not None:
                     wait_until_cool(heat)
-                    pending.add(pool.submit(lambda wid, text: (wid, parse(ask(system, text))), *row))
+                    pending.add(pool.submit(lambda wid, text: (wid, *ask(system, text)), *row))
                 if not pending:
                     break
                 finished, pending = wait(pending, return_when=FIRST_COMPLETED)
                 for job in finished:
-                    wid, label = job.result()
+                    wid, label, again = job.result()
                     invalid += label == ""
+                    retried += again
                     w.writerow([wid, "llm", label, version])
                     i += 1
                     if i % 50 == 0:
@@ -156,9 +170,12 @@ def main() -> None:
     run = pd.DataFrame([{"time_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                          "model": S["llm_model"], "prompt_version": version, "shots": 0,
                          "temperature": S["llm_temperature"], "subset": "gold" if "--gold" in sys.argv else "all",
-                         "n": len(todo), "invalid": invalid, "seconds": round(seconds)}])
-    run.to_csv(RUNS, mode="a", header=not RUNS.exists(), index=False)
-    print(f"wrote {len(todo)} labels ({invalid} without a valid label) to {OUT.relative_to(ROOT)} in {seconds:.0f} s")
+                         "max_tokens": S["llm_max_tokens"], "n": len(todo), "retried": retried,
+                         "invalid": invalid, "seconds": round(seconds)}])
+    if RUNS.exists():  # older runs lack max_tokens / retried: keep them, columns aligned
+        run = pd.concat([pd.read_csv(RUNS), run], ignore_index=True)[run.columns]
+    run.to_csv(RUNS, index=False)
+    print(f"wrote {len(todo)} labels ({retried} repeated with twice the budget, {invalid} without a valid label) to {OUT.relative_to(ROOT)} in {seconds:.0f} s")
     print(pd.read_csv(OUT)["label"].value_counts(dropna=False).to_dict())
 
 
