@@ -22,6 +22,10 @@ Thumbs.db
 .vscode/
 .idea/
 
+# working sheet of the gold adjudication (only 03_gold_final.csv goes into git) and Office lock files
+annotation/03_gold_disagreements.xlsx
+~$*
+
 # model caches
 models/
 *.bin
