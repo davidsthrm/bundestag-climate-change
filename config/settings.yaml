@@ -50,3 +50,7 @@ llm_thermal_host: ""              # SSH target of the server (user@host, key log
 llm_thermal_pause_at: 85          # °C: no new requests from here ...
 llm_thermal_resume_at: 70         # ... until the server is below this
 llm_thermal_interval: 30          # seconds between temperature checks
+# H3, stance by party and government / opposition (src/10_stance_groups.py)
+h3_bootstrap: 1000                # cluster-bootstrap resamples over speeches for the CI of each share
+h3_permutations: 2000             # permutations of whole speeches for the tests
+h3_seed: 3
