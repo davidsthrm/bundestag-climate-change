@@ -9,3 +9,6 @@ script prefix (e.g. `02_precision_by_period.csv`).
 ## Key numbers for the paper
 | Value | Meaning | Produced by script | Commit |
 |---|---|---|---|
+| 6 of 7 | robustness variants of H1 that ran; `trends_reexport` skipped because the second Trends export (`data/raw/trends/check/A_term_klimawandel_2.csv`) is missing | `src/09_robustness.py` (`09_robustness.csv`) | this PR (#14) |
+| 3 of 14 | variant × measure fits where the H1 rule holds: without spike months (share and main_share, Trends p < 0.001) and disaster deaths (share); main model and all other variants: not supported | `src/09_robustness.py` (`09_robustness.csv`) | this PR (#14) |
+| not supported | H1 overall: it must hold in every robustness variant (decisions.md, #14); it fails already in the main model | `src/09_robustness.py` (`09_robustness.csv`) | this PR (#14) |
