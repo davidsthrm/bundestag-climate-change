@@ -24,6 +24,13 @@ script prefix (e.g. `02_precision_by_period.csv`).
 | 11,049 / 10,293 / 9,213 / 4,160 / 3,729 / 3,415 | windows of CDU/CSU / SPD / GRÜNE / DIE LINKE / AfD / FDP (fraktionslos 204, BSW 18); per term in `03_windows_party_lp.csv` | `src/03_stance.py` | this PR (#32) |
 | 1,159 / 5,460 / 5,163 / 4,708 / 9,300 / 10,847 / 5,444 | windows per Bundestag term 15–21 | `src/03_stance.py` | this PR (#32) |
 | 387 | windows with a sceptic marker | `src/03_stance.py` | this PR (#32) |
+| 0.683 | Cohen's κ of both annotators on the 200 gold windows (agreement 82.5 %); meets κ ≥ 0.6 | `src/03_stance.py --kappa` (`03_gold_kappa.csv`) | this PR (#7) |
+| 0.729 / 0.542 / 0.783 | κ per class (class vs. rest) pro / neutral / contra (agreement 87.0 / 84.0 / 94.0 %) | `src/03_stance.py --kappa` (`03_gold_kappa.csv`) | this PR (#7) |
+| 35 of 200 | disagreements: 19 pro (annotator 1) vs. neutral (annotator 2), 9 neutral vs. contra, 4 neutral vs. pro, 2 pro vs. contra, 1 contra vs. pro | `src/03_stance.py --kappa` (`03_gold_confusion.csv`) | this PR (#7) |
+| 130 / 42 / 28 vs. 114 / 48 / 38 | pro / neutral / contra labels of annotator 1 vs. annotator 2 | `src/03_stance.py --kappa` (`03_gold_kappa.csv`) | this PR (#7) |
+| 123 / 45 / 32 | final gold labels pro / neutral / contra (165 agreed, 35 decided jointly); no contra top-up needed (≥ 25) | `src/03_stance.py --final` (`annotation/03_gold_final.csv`) | this PR (#7) |
+| 27 of 32 | contra windows from AfD (others: CDU/CSU 2, FDP 2, fraktionslos 1); AfD has no pro window (27 contra, 5 neutral) | `src/03_stance.py --final` (`03_gold_split.csv`) | this PR (#7) |
+| 100 / 100 | train / test windows, stratified by label × party, seed 7; test: 61 pro, 23 neutral, 16 contra; 15–17 per party and half | `src/03_stance.py --final` (`03_gold_split.csv`) | this PR (#7) |
 | 273 | months in `disasters_monthly.csv` (2004-01..2026-09), no gaps | `src/04b_disasters.py` | 0dde8fd |
 | 227–334 | climate-related events per year worldwide, 2004–2025 (unique events) | `src/04b_disasters.py` (`04b_disasters_per_year.csv`) | 0dde8fd |
 | +8.1 % | mean events per year 2015–2025 (281.7) vs. 2004–2014 (260.5): mild reporting rise | `src/04b_disasters.py` (`04b_disasters_per_year.csv`) | this PR (#8) |
