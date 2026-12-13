@@ -1,0 +1,28 @@
+by,value,train,test
+label,contra,16,16
+label,neutral,22,23
+label,pro,62,61
+party,AfD,17,15
+party,CDU/CSU,16,16
+party,DIE LINKE,16,16
+party,FDP,15,17
+party,GRÜNE,16,16
+party,SPD,16,16
+party,fraktionslos,4,4
+label x party,contra|AfD,14,13
+label x party,contra|CDU/CSU,1,1
+label x party,contra|FDP,1,1
+label x party,contra|fraktionslos,0,1
+label x party,neutral|AfD,3,2
+label x party,neutral|CDU/CSU,4,5
+label x party,neutral|DIE LINKE,3,3
+label x party,neutral|FDP,4,5
+label x party,neutral|GRÜNE,4,4
+label x party,neutral|SPD,3,3
+label x party,neutral|fraktionslos,1,1
+label x party,pro|CDU/CSU,11,10
+label x party,pro|DIE LINKE,13,13
+label x party,pro|FDP,10,11
+label x party,pro|GRÜNE,12,12
+label x party,pro|SPD,13,13
+label x party,pro|fraktionslos,3,2

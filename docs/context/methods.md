@@ -58,7 +58,11 @@ Agreed thresholds and criteria: [decisions.md](decisions.md). Values: `config/se
   of contra, a top-up only if fewer than ~25 contra after labelling, as a separate stratum with its own
   weight, drawn by a rule fixed before any method runs; stratum and weight in
   `annotation/03_gold_sample.csv`) independently (#6, #7);
-  agreement reported as Cohen's κ; disagreements resolved; train/test split (#7).
+  agreement reported as Cohen's κ overall and per class (class vs. rest); disagreements decided
+  jointly (local sheet, not in git); final labels and split in `annotation/03_gold_final.csv`
+  (`window_id, label, split`); half train / half test (100 / 100 of 200), stratified by label × party
+  (contra is mostly AfD, so both halves keep each party's label mix), fixed seed (#7); procedure in
+  [annotation/README.md](../../annotation/README.md#agreement-and-adjudication-7).
 - Three methods on the same task: lexicon + TF-IDF baseline (#9), sentence embeddings +
   classifier (#10), LLM zero-/few-shot (#11).
 - Evaluation: macro-F1 on the test split with bootstrap confidence intervals, compared with the

@@ -1,0 +1,5 @@
+subset,n,agreement,kappa,n_annotator_1,n_annotator_2
+all,200,0.825,0.683,,
+pro,200,0.87,0.729,130,114
+neutral,200,0.84,0.542,42,48
+contra,200,0.94,0.783,28,38

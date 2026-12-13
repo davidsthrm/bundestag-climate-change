@@ -13,6 +13,10 @@ gold_seed: 6
 gold_parties: ["CDU/CSU", "SPD", "GRÜNE", "DIE LINKE", "FDP", "AfD"]
 gold_per_party: 32
 gold_other: 8
+# final gold labels and train/test split (src/03_stance.py --final, #7)
+gold_contra_min: 25               # fewer contra windows after the joint decision -> top-up first (methods.md)
+gold_test_share: 0.5              # half train / half test (100 / 100 of 200), stratified by final label x party
+gold_split_seed: 7
 relevance_sample_seed: 5          # precision/recall check sample of src/02_relevance.py (#5)
 relevance_sample_hits: 80         # core hits, spread evenly over the Bundestag terms
 relevance_sample_klima_plain: 20  # hits only through the standalone word "Klima"
