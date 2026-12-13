@@ -1,4 +1,6 @@
-time_utc,model,prompt_version,shots,temperature,subset,n,invalid,seconds
-2026-12-09T18:15:30+00:00,gpt-oss-120b,aeb16cecb993,0,0,gold,5,0,20
-2026-12-10T15:55:32+00:00,gpt-oss-120b,aeb16cecb993,0,0,gold,45,0,217
-2026-12-10T16:19:29+00:00,gpt-oss-120b,aeb16cecb993,0,0,all,40,0,189
+time_utc,model,prompt_version,shots,temperature,subset,max_tokens,n,retried,invalid,seconds
+2026-12-09T18:15:30+00:00,gpt-oss-120b,aeb16cecb993,0,0,gold,,5,,0,20
+2026-12-10T15:55:32+00:00,gpt-oss-120b,aeb16cecb993,0,0,gold,,45,,0,217
+2026-12-10T16:19:29+00:00,gpt-oss-120b,aeb16cecb993,0,0,all,,40,,0,189
+2026-12-13T14:44:17+00:00,gpt-oss-120b,11ae9fd2c45c,0,0,gold,2048.0,5,0.0,0,19
+2026-12-13T15:36:46+00:00,gpt-oss-120b,11ae9fd2c45c,0,0,gold,2048.0,51,0.0,0,443
