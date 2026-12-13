@@ -39,6 +39,21 @@ Work items: #15 (paper), #16 (slides). `#N` = issue N of this repository.
   the data, not the deployment.
 - Key numbers per chapter: README of the matching `results/` phase.
 
+## Limitations to report
+Facts to cover in the evaluation or conclusion; numbers from the scripts named.
+- Contra is mostly AfD: 27 of 32 gold contra windows, 13 of 16 in the test split
+  (`results/3_data_preparation/tables/03_gold_split.csv`). A classifier can learn AfD speaking style
+  instead of contra stance, and contra F1 rests on 16 test windows: report it with its bootstrap CI
+  (PR #41 review).
+- TF-IDF (#9) predicts contra almost only for AfD: 17.8 % of AfD windows, at most 2.2 % for each of the
+  other five parliamentary groups (`data/processed/predictions/tfidf.csv`); in the test split both
+  correct contra predictions are AfD windows. Its top contra features are forms of address ("Sie",
+  "Ihre", "Ihrem"), not party names; removing party words from the text leaves F1 unchanged
+  (`results/4_modeling/tables/03b_f1_test.csv`, `03b_tfidf_top_features.csv`).
+- The sceptic markers of the lexicon occur in 1 of 32 gold contra windows, so the lexicon finds
+  almost no contra (contra F1 0.118).
+- One speech has a window in the train and one in the test split (1 of 100 test windows).
+
 ## Dates (2026)
 - 12 Dec: results frozen (internal).
 - 14 Dec: paper final (internal).
