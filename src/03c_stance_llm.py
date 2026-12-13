@@ -24,8 +24,10 @@ from __future__ import annotations
 import csv
 import hashlib
 import re
+import subprocess
 import sys
 import time
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -61,13 +63,54 @@ def parse(answer: str) -> str:
     return found[-1] if found else ""
 
 
-def ask(system: str, text: str) -> str:
-    r = requests.post(f"{S['llm_base_url'].rstrip('/')}/chat/completions", timeout=S["llm_timeout"], json={
-        "model": S["llm_model"], "temperature": S["llm_temperature"], "seed": S["llm_seed"],
-        "max_tokens": S["llm_max_tokens"],
-        "messages": [{"role": "system", "content": system}, {"role": "user", "content": text}]})
+def ask(system: str, text: str, max_tokens: int | None = None, retry: bool = True) -> str:
+    max_tokens = max_tokens or S["llm_max_tokens"]
+    try:
+        r = requests.post(f"{S['llm_base_url'].rstrip('/')}/chat/completions", timeout=S["llm_timeout"], json={
+            "model": S["llm_model"], "temperature": S["llm_temperature"], "seed": S["llm_seed"],
+            "max_tokens": max_tokens,
+            "messages": [{"role": "system", "content": system}, {"role": "user", "content": text}]})
+    except requests.Timeout:
+        if not retry:
+            raise
+        print("request timed out, retrying once")
+        return ask(system, text, max_tokens, retry=False)
     r.raise_for_status()
-    return r.json()["choices"][0]["message"]["content"]
+    content = r.json()["choices"][0]["message"]["content"]
+    if content is None and max_tokens == S["llm_max_tokens"]:
+        return ask(system, text, 2 * max_tokens)  # reasoning used up the budget: retry once
+    return content or ""
+
+
+def spark_celsius() -> float | None:
+    """Hottest thermal zone of the model server over SSH; None if unreadable.
+    Same reading as evaluation/app/thermal.py of the citation-evaluation project."""
+    try:
+        r = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10", S["llm_thermal_host"],
+                            "cat /sys/class/thermal/thermal_zone*/temp"], capture_output=True, text=True, timeout=30)
+    except subprocess.SubprocessError:
+        return None
+    values = [float(x) / 1000 for x in r.stdout.split() if x.lstrip("-").isdigit()]
+    return max(values) if r.returncode == 0 and values else None
+
+
+def wait_until_cool(state: dict) -> None:
+    """Heat guard: no new requests from llm_thermal_pause_at until the server is below llm_thermal_resume_at.
+    Three unreadable measurements in a row count as hot. Off if llm_thermal_host is empty."""
+    if not S["llm_thermal_host"] or time.time() - state["checked"] < S["llm_thermal_interval"]:
+        return
+    while True:
+        state["checked"] = time.time()
+        t = spark_celsius()
+        state["failures"] = 0 if t is not None else state["failures"] + 1
+        hot = state["failures"] >= 3 or (t is not None and t >= (S["llm_thermal_resume_at"] if state["paused"]
+                                                                  else S["llm_thermal_pause_at"]))
+        if hot != state["paused"]:
+            print(f"[thermal] {'PAUSE' if hot else 'RESUME'} at {t if t is None else round(t, 1)} °C", flush=True)
+            state["paused"] = hot
+        if not hot:
+            return
+        time.sleep(S["llm_thermal_interval"])
 
 
 def main() -> None:
@@ -90,13 +133,24 @@ def main() -> None:
         w = csv.writer(f)
         if new:
             w.writerow(["window_id", "method", "label", "prompt_version"])
-        for i, (wid, text) in enumerate(todo.itertuples(index=False), 1):
-            label = parse(ask(system, text))
-            invalid += label == ""
-            w.writerow([wid, "llm", label, version])
-            if i % 50 == 0:
-                f.flush()
-                print(f"{i} / {len(todo)}, {(time.time() - start) / i:.1f} s per window")
+        rows, pending, i = todo.itertuples(index=False), set(), 0
+        heat = {"checked": 0.0, "failures": 0, "paused": False}
+        with ThreadPoolExecutor(S["llm_workers"]) as pool:  # several requests at once; vLLM batches them
+            while True:
+                while len(pending) < S["llm_workers"] and (row := next(rows, None)) is not None:
+                    wait_until_cool(heat)
+                    pending.add(pool.submit(lambda wid, text: (wid, parse(ask(system, text))), *row))
+                if not pending:
+                    break
+                finished, pending = wait(pending, return_when=FIRST_COMPLETED)
+                for job in finished:
+                    wid, label = job.result()
+                    invalid += label == ""
+                    w.writerow([wid, "llm", label, version])
+                    i += 1
+                    if i % 50 == 0:
+                        f.flush()
+                        print(f"{i} / {len(todo)}, {(time.time() - start) / i:.1f} s per window", flush=True)
     seconds = time.time() - start
     RUNS.parent.mkdir(parents=True, exist_ok=True)
     run = pd.DataFrame([{"time_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
