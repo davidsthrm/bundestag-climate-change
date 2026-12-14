@@ -5,6 +5,7 @@ Output: results/4_modeling/tables/08_coefficients.csv  (every coefficient of eve
         results/4_modeling/tables/08_tests.csv         (cumulative effects, Wald tests, verdicts)
         results/4_modeling/tables/08_granger.csv       (Granger tests in both directions)
         results/4_modeling/figures/08_series.png       (raw monthly series)
+        results/4_modeling/figures/08_effects.png      (H1 / H2 effects with confidence intervals)
 
 Rules (README.md, "Success criteria"; docs/context/methods.md, "Time series"; values in config/settings.yaml)
 - Every series is detrended and deseasonalized first: residuals of an OLS fit on a natural cubic spline
@@ -181,6 +182,42 @@ def figure(p: pd.DataFrame) -> None:
     plt.close(fig)
 
 
+COLORS = ["#257de0", "#f47230"]  # categorical slots 1-2 (validated palette), one per attention measure
+LABELS = {"trends": "Google Trends", "anomaly_global": "Temperature, global", "disasters_global": "Disasters, global",
+          "anomaly_de": "Temperature, Germany", "disasters_de": "Disasters, Germany",
+          "disasters_row": "Disasters, rest of world", "share": "(a) climate sentences",
+          "main_share": "(b) main-topic speeches"}
+
+
+def effects_figure(tests: pd.DataFrame) -> None:
+    """Cumulative effects with confidence intervals: H1 (left) and H2 (right), one colour per measure."""
+    fig, axes = plt.subplots(1, 2, figsize=(9, 3.2), sharex=True)
+    for ax, (name, preds) in zip(axes, (("H1", H1_PREDS), ("H2", H2_PREDS))):
+        for j, y in enumerate(MEASURES.values()):
+            for i, c in enumerate(preds):
+                r = tests[(tests["model"] == name) & (tests["y"] == y) & (tests["test"] == f"effect {c}")].iloc[0]
+                pos = i + (j - 0.5) * 0.3
+                ax.plot([r["ci_low"], r["ci_high"]], [pos, pos], color=COLORS[j], lw=2, solid_capstyle="round")
+                ax.plot(r["estimate"], pos, "o", ms=6, color=COLORS[j], mec="white", mew=1.5,
+                        label=LABELS[y] if i == 0 else None)
+        ax.set_yticks(range(len(preds)), [LABELS[c] for c in preds], fontsize=8)
+        ax.invert_yaxis()
+        ax.axvline(0, color="#999999", lw=1)
+        ax.set_title(name, fontsize=9, loc="left")
+        ax.tick_params(labelsize=8)
+        ax.grid(axis="x", color="#e5e5e5", lw=0.8)
+        ax.set_axisbelow(True)
+        for side in ("top", "right"):
+            ax.spines[side].set_visible(False)
+    axes[0].set_xlabel("standardized effect (sum of lags 0-3), 95 % CI", fontsize=8)
+    axes[1].set_xlabel("standardized effect (sum of lags 0-3), 95 % CI", fontsize=8)
+    handles = [plt.Line2D([], [], color=c, marker="o", lw=2, ms=6, mec="white", mew=1.5) for c in COLORS]
+    fig.legend(handles, [LABELS[y] for y in MEASURES.values()], loc="upper center", ncol=2, fontsize=8, frameon=False)
+    fig.tight_layout(rect=(0, 0, 1, 0.92))
+    fig.savefig(FIGURES / "08_effects.png", dpi=200)
+    plt.close(fig)
+
+
 def main() -> None:
     p = load()
     cols = ["share", "main_share", "trends", "anomaly_global", "anomaly_de",
@@ -207,10 +244,11 @@ def main() -> None:
         pd.DataFrame(rows).to_csv(TABLES / f"08_{name}.csv", index=False)
     figure(p)
     out = pd.DataFrame(tests)
+    effects_figure(out)
     print(out[out["model"].isin(["H1", "H2"])].round(3).to_string(index=False))
     side = out[out["model"].str.startswith("H1 ") & (out["test"] == "effect trends")]
     print("\nTrends effect by side:\n" + side[["model", "y", "estimate", "se", "p", "n"]].round(3).to_string(index=False))
-    print(f"wrote {TABLES.relative_to(ROOT)}/08_*.csv and {FIGURES.relative_to(ROOT)}/08_series.png")
+    print(f"wrote {TABLES.relative_to(ROOT)}/08_*.csv and {FIGURES.relative_to(ROOT)}/08_series.png, 08_effects.png")
 
 
 if __name__ == "__main__":

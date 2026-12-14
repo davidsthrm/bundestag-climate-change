@@ -7,6 +7,7 @@ Input : data/processed/panel_monthly.csv               (src/06_merge.py), group 
         data/raw/trends/check/A_term_klimawandel_2.csv   (second Trends export, #4; variants skipped if missing)
 Output: results/5_evaluation/tables/09_robustness.csv   (one row per variant x hypothesis x measure x test,
                                                          effect with confidence interval, rule verdict)
+        results/5_evaluation/figures/09_robustness.png  (key effect per variant with CI; filled = rule holds)
 
 Variants (H1 and H2 unless noted)
 - main:                 the models as in 08_timeseries.py (Trends spike kept, data.md)
@@ -35,6 +36,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 TABLES = ROOT / "results" / "5_evaluation" / "tables"
+FIGURES = ROOT / "results" / "5_evaluation" / "figures"
 REEXPORT = ROOT / "data" / "raw" / "trends" / "check" / "A_term_klimawandel_2.csv"
 
 
@@ -94,6 +96,47 @@ def variants(p: pd.DataFrame) -> dict[str, tuple[pd.DataFrame, list[str], list[s
     return out
 
 
+def figure(out: pd.DataFrame) -> None:
+    """Key effect per variant with its confidence interval: Trends for H1, German temperature for H2.
+    One colour per attention measure; filled marker = the rule holds, hollow = it does not."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    key = {"H1": ("effect trends", "H1: Google Trends effect"),
+           "H2": ("effect anomaly_de", "H2: German temperature effect")}
+    variants = list(dict.fromkeys(out["variant"]))
+    fig, axes = plt.subplots(1, 2, figsize=(9, 0.32 * len(variants) + 1.2), sharey=True)
+    for ax, (h, (test, title)) in zip(axes, key.items()):
+        for j, y in enumerate(TS.MEASURES.values()):
+            d = out[(out["hypothesis"] == h) & (out["y"] == y) & (out["test"] == test)].set_index("variant")
+            for i, v in enumerate(variants):
+                if v not in d.index:
+                    continue
+                r, pos = d.loc[v], i + (j - 0.5) * 0.3
+                ax.plot([r["ci_low"], r["ci_high"]], [pos, pos], color=TS.COLORS[j], lw=2, solid_capstyle="round")
+                ax.plot(r["estimate"], pos, "o", ms=6, mec=TS.COLORS[j], mew=1.5,
+                        mfc=TS.COLORS[j] if r["supported"] else "white",
+                        label=TS.LABELS[y] if i == 0 else None)
+        ax.axvline(0, color="#999999", lw=1)
+        ax.set_title(title, fontsize=9, loc="left")
+        ax.set_xlabel("standardized effect, 95 % CI", fontsize=8)
+        ax.tick_params(labelsize=8)
+        ax.grid(axis="x", color="#e5e5e5", lw=0.8)
+        ax.set_axisbelow(True)
+        for side in ("top", "right"):
+            ax.spines[side].set_visible(False)
+    axes[0].set_yticks(range(len(variants)), [v.replace("_", " ") for v in variants])
+    axes[0].invert_yaxis()
+    handles = [plt.Line2D([], [], color=c, marker="o", lw=2, ms=6, mec=c, mfc=c) for c in TS.COLORS]
+    handles.append(plt.Line2D([], [], color="#666666", marker="o", lw=0, ms=6, mfc="white", mew=1.5))
+    fig.legend(handles, [TS.LABELS[y] for y in TS.MEASURES.values()] + ["hollow = rule does not hold"],
+               loc="upper center", ncol=3, fontsize=8, frameon=False)
+    fig.tight_layout(rect=(0, 0, 1, 1 - 0.35 / fig.get_figheight()))
+    FIGURES.mkdir(parents=True, exist_ok=True)
+    fig.savefig(FIGURES / "09_robustness.png", dpi=200)
+    plt.close(fig)
+
+
 def main() -> None:
     p = TS.load()
     if not REEXPORT.exists():
@@ -114,6 +157,7 @@ def main() -> None:
     TABLES.mkdir(parents=True, exist_ok=True)
     out = pd.DataFrame(rows)
     out.to_csv(TABLES / "09_robustness.csv", index=False)
+    figure(out)
     keep = out["test"].isin(["effect trends", "effect anomaly_de", "temperature: DE - global"])
     print(out[keep].drop(columns="p").round(3).to_string(index=False))
     verdicts = out.drop_duplicates(["variant", "hypothesis", "y"]).pivot(
