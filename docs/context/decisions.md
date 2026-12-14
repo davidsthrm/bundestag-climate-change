@@ -135,6 +135,15 @@ Details and numbers: [methods.md](methods.md#relevance-5); terms in `config/keyw
   policy (`is_climate_final`); precision and recall from `is_climate_final`, κ from the independent
   labels (PR #37).
 
+## Gold set (#7)
+Procedure: [annotation/README.md](../../annotation/README.md#agreement-and-adjudication-7).
+
+- Disagreements are decided jointly by both annotators; the final labels are in
+  `annotation/03_gold_final.csv` (`window_id, label, split`). The adjudication sheet stays local and is
+  not in git (PR #41).
+- Train / test split half and half, stratified by final label × party; cells with a single window are
+  pooled; seed and share in `config/settings.yaml` (PR #41).
+
 ## Monthly panel (#8)
 Details: [data.md, "Monthly panel"](data.md#monthly-panel).
 
@@ -173,3 +182,10 @@ Details: [methods.md, "Time series"](methods.md#time-series-8-12-14).
   budget of [paper.md](paper.md); statement of authorship and AI declaration in English ("we", two
   signatures); names of authors, lecturer and place only in the uncommitted `config/private.tex` (PR #39).
 - The paper is written outside this repository and is neither linked nor named here (PR #40, #47, #53).
+
+## Design (PR #54)
+- One design system, "Streifen", for every visual: result figures, viz app, web page and the talk.
+  Tokens in `config/design.yaml`, applied to figures by `src/plot_style.py`; one colour per data
+  concept on every surface; IBM Plex Sans, also in the paper figures (PR #54).
+- Warming stripes 2004–2026 from GISTEMP (`src/07c_warming_stripes.py`) as the README and app header,
+  credited to Ed Hawkins (CC BY 4.0) (PR #54).

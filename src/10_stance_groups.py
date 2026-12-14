@@ -133,7 +133,7 @@ def figure(sh: pd.DataFrame) -> None:
         ax.set_xlabel("share of windows")
     fig.legend(*axes[0][0].get_legend_handles_labels(), loc="lower center", ncol=3, fontsize=8, frameon=False)
     fig.tight_layout(rect=(0, 0.06, 1, 1))
-    fig.savefig(FIGURES / "10_stance_party.png", dpi=150)
+    fig.savefig(FIGURES / "10_stance_party.png", dpi=200)
 
 
 def main() -> None:
