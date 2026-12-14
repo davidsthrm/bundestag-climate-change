@@ -54,7 +54,7 @@ FIGURES = ROOT / "results" / "5_evaluation" / "figures"
 NAMES = {"lexicon": "lexicon", "tfidf": "TF-IDF", "embeddings": "embeddings", "llm": "LLM"}  # fixed plot order
 INK, MUTED, GRID = ps.L["ink"], ps.L["ink_2"], ps.L["grid"]  # config/design.yaml
 SHADE = LinearSegmentedColormap.from_list(  # one hue, light to dark: the Bundestag purple
-    "shade", [ps.L["surface"], ps.C["bundestag"], ps.C["bundestag_2"]])
+    "shade", [ps.L["surface"], ps.C["bundestag"]])
 CLASS_COLOUR = {"macro": INK, "pro": ps.STANCE["pro"], "neutral": MUTED, "contra": ps.STANCE["contra"]}
 WINDOWS = ROOT / "data" / "interim" / "windows_stance.parquet"
 GOLD = ROOT / "annotation" / "03_gold_final.csv"
