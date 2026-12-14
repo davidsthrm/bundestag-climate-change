@@ -86,6 +86,28 @@ Label with `annotation/label.html`: open it in a browser, open your CSV, keys 1/
    (`gold_test_share`, `gold_split_seed` in `config/settings.yaml`). Counts per label, party and
    label × party in `results/3_data_preparation/tables/03_gold_split.csv`.
 
+## Error analysis (#13)
+`python src/03d_stance_evaluation.py` writes `annotation/03d_errors.csv`: every test-split error per
+method (at most `eval_max_errors`, seeded sample), with gold and predicted label. One category per
+error = the main difficulty of the window, independent of the method; `category_draft` is a first
+pass by Claude, `category` the final one after an author's check, `note` a short reason.
+`--summarise` counts the final categories per method. Current sheet: all 83 error windows drafted by
+Claude; one author spot-checked one example per category (9) and kept every draft, so `category` =
+`category_draft`. In the paper: "drafted with an LLM assistant, spot-checked by an author".
+
+| Category | The window … |
+|---|---|
+| implicit | shows its stance only through demands, targets, figures or praise of an instrument, without evaluative climate wording |
+| criticism_direction | criticises others (government, parties); the direction is misread, e.g. "too little climate action" read as contra, an attack on climate policy read as pro |
+| mention_only | names climate only in passing or descriptively (gold neutral, read as pro) |
+| irony_polemic | carries its stance through irony, sarcasm, scare quotes or insults |
+| quoted_opponent | reports another speaker's position the speaker does not share |
+| negation | turns on a negated climate statement ("ist kein Beitrag zum Klimaschutz") |
+| mixed | holds a "yes, but": affirms one part (environment, the goal) and rejects another |
+| procedural | is mainly agenda, budget lines or procedure |
+| energy_only | argues energy policy (prices, supply, technology) from which the climate stance follows |
+| other | none of the above |
+
 ## Relevance check (is_climate)
 Question: is this sentence about climate change or climate policy? Judge the sentence alone;
 do not guess the rest of the speech. A mention is enough: a sentence on another topic that uses

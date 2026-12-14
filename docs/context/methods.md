@@ -90,6 +90,13 @@ Agreed thresholds and criteria: [decisions.md](decisions.md). Values: `config/se
   weights (windows in the stratum / windows drawn, recomputed from the stratum counts because the
   CSV rounds to 2 decimals) as the estimate for all windows; the weighted one counts for the success
   criteria (PR #38).
+- Evaluation script (#13, `src/03d_stance_evaluation.py`): every prediction file is scored on the 100
+  test windows; a missing label counts as wrong. 95 % CIs by a percentile bootstrap over the test
+  windows (`eval_bootstrap`, `eval_seed`); each test window comes from a different speech, so no
+  cluster bootstrap is needed. The same draws serve every method, so the difference to the lexicon is
+  a paired bootstrap ("above the lexicon" = point difference > 0; also reported: CI above 0). Error
+  analysis: up to 50 errors per method, one category per error window
+  ([annotation/README.md](../../annotation/README.md#error-analysis-13)).
 - Interjections are not part of any window.
 - H3 (`src/10_stance_groups.py`): label shares per party (the six parliamentary groups, all others as
   "other") and per government / opposition, for every method with a prediction file. Windows of one

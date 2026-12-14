@@ -91,3 +91,9 @@ llm_thermal_interval: 30          # seconds between temperature checks
 h3_bootstrap: 1000                # cluster-bootstrap resamples over speeches for the CI of each share
 h3_permutations: 2000             # permutations of whole speeches for the tests
 h3_seed: 3
+# stance evaluation on the gold test split (src/03d_stance_evaluation.py, #13)
+eval_bootstrap: 2000              # bootstrap resamples of the 100 test windows (one window per speech), same draws for every method
+eval_seed: 13
+eval_max_errors: 50               # errors per method in the error-analysis sheet; more are sampled down
+# one category per error window = its main difficulty; definitions in annotation/README.md
+eval_error_categories: [implicit, criticism_direction, mention_only, irony_polemic, quoted_opponent, negation, mixed, procedural, energy_only, other]
