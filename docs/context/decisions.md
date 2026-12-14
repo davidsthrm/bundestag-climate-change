@@ -157,4 +157,4 @@ Details: [data.md, "Monthly panel"](data.md#monthly-panel).
 - The paper lives in its own private repository and is edited in Overleaf with its GitHub sync, i.e.
   directly on its `main`, without pull requests (PR #40).
 - The paper repository is not a submodule of this one: a submodule pins one commit and was always
-  behind Overleaf; README and paper.md only name the repository (PR #NN).
+  behind Overleaf; README and paper.md only name the repository (PR #47).
