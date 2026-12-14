@@ -51,3 +51,27 @@ ts_disaster_measure: "events"     # events | deaths | affected, entered as log(1
 ts_alpha: 0.05                    # significance level of the H1 rule
 heat_event_sitting_weeks: 2       # H2 heat event study (src/08b_heat_events.py): sitting weeks before / after a heat episode
 heat_event_lag_weeks: 1           # weeks after an episode whose heat deaths still count (heat kills with a delay)
+# stance method 1 (src/03b_stance_baseline.py, #9): fixed in advance, nothing tuned
+stance_tfidf:
+  word_ngrams: [1, 2]
+  char_ngrams: [3, 5]        # char_wb: n-grams inside word boundaries
+  min_df: 2
+  C: 1.0
+  class_weight: balanced     # contra is 16 of 100 training windows
+  top_features: 20           # coefficients per class in the party-word check
+# stance method 2 (src/03c_stance_embeddings.py, #10): fixed before any result, nothing tuned.
+# models run in this order; the first one that has embeddings is the main method, the others a sensitivity check
+stance_embeddings:
+  models:
+    - name: Qwen/Qwen3-Embedding-4B                       # main: best German MTEB classification score within our compute (Apple M4 Pro, 24 GB unified memory)
+      prompt: "Instruct: Classify the stance of a German parliamentary speech passage toward climate action as pro, neutral or contra\nQuery: "
+      batch_size: 8
+    - name: Qwen/Qwen3-Embedding-0.6B                     # same family, smaller: size effect; main if the 4B run fails
+      prompt: "Instruct: Classify the stance of a German parliamentary speech passage toward climate action as pro, neutral or contra\nQuery: "
+      batch_size: 16
+    - name: intfloat/multilingual-e5-large-instruct       # established multilingual baseline from another family
+      prompt: "Instruct: Classify the stance of a German parliamentary speech passage toward climate action as pro, neutral or contra\nQuery: "
+      batch_size: 32
+  max_seq_length: 512        # windows: about 600 characters on average, at most about 2,000
+  C: 1.0
+  class_weight: balanced

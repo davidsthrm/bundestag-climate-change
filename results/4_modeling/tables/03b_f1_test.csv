@@ -1,0 +1,13 @@
+method,class,f1,n_test
+lexicon,pro,0.278,61
+lexicon,neutral,0.414,23
+lexicon,contra,0.118,16
+lexicon,macro,0.27,100
+tfidf,pro,0.733,61
+tfidf,neutral,0.125,23
+tfidf,contra,0.222,16
+tfidf,macro,0.36,100
+tfidf_masked,pro,0.733,61
+tfidf_masked,neutral,0.125,23
+tfidf_masked,contra,0.222,16
+tfidf_masked,macro,0.36,100
