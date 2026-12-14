@@ -149,6 +149,23 @@ Details: [data.md, "Monthly panel"](data.md#monthly-panel).
 - The panel is the single monthly source for the dashboard (`energy` / `sceptic` included),
   written unrounded; stance columns follow once the shared prediction file exists (PR #35).
 
+## Time series (#12, #14)
+Details: [methods.md, "Time series"](methods.md#time-series-8-12-14).
+
+- Detrending: natural cubic spline of time (6 df) plus calendar-month dummies, then z-scores;
+  lags 0–3 per predictor, effect = sum of the lag coefficients; Newey-West, max. lag 6; Granger lags
+  1–3; α = 0.05 (PR #42).
+- Main model: Trends search term Klimawandel; disasters = number of events, as log(1 + x); deaths and
+  affected are robustness variants (PR #42).
+- H1 rule: Trends effect significant, larger than both physical effects, both Wald differences
+  significant. H2 rule: German temperature effect positive and significant, larger than the global one,
+  Wald difference significant; disasters DE vs. rest of world descriptive (PR #42).
+- The Apr 2022 Trends spike stays in the main model; results are reported with the spike, with the
+  spike month interpolated (mean of the neighbouring months) and without the spike months; H1 and
+  H2 are both re-fitted in every robustness variant (PR #42).
+- Effects are reported with 95 % confidence intervals, not p-values. Government vs. opposition and the
+  heat-event study are descriptive only (PR #42).
+
 ## Paper (#15)
 - Layout: DHBW Ravensburg template, English, type "Final Paper", APA 7 with biber (`maxcitenames=3`),
   serif font; lists of abbreviations, figures and tables only; chapters by CRISP-DM in the order and page
