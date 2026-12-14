@@ -5,7 +5,7 @@ Purpose: every agreed decision, one bullet each, with the issue or PR where it w
 New entries only after both team members agreed in an issue or PR (see `CLAUDE.md`).
 
 ## Research question and hypotheses
-Full text: [README.md, "Research question" and "Hypotheses"](../../README.md#research-question).
+Full text: [dev.md, "Research question" and "Hypotheses"](../dev.md#research-question).
 The README is the single source; the bullets below are a short form.
 
 - Hypotheses H1, H1b, H2, H3 and the success criteria are fixed before looking at results (#2, PR #19).
@@ -26,6 +26,7 @@ The README is the single source; the bullets below are a short form.
   methods (#2).
 
 ## Second goal: protocol analyser
+- Moved to after the exam, with the other items in [extensions.md](extensions.md) (#53).
 - The speech explorer and the protocol analyser (#23) become one speech analyzer on Pages: every
   climate passage with party, date, matched keywords and the stance from all three methods
   (lexicon and TF-IDF as variants of method 1) next to the gold label, filterable by party, period
@@ -62,7 +63,7 @@ The README is the single source; the bullets below are a short form.
 - Merging: after approval either team member may merge a PR, usually the reviewer (PR #38).
 
 ## Success criteria
-Full text: [README.md, "Success criteria"](../../README.md#success-criteria).
+Full text: [dev.md, "Success criteria"](../dev.md#success-criteria).
 
 - Gold set: Cohen's κ ≥ 0.6 between both annotators; if lower, revise the guideline once,
   re-annotate, report both values (#2).
@@ -97,7 +98,7 @@ Full text: [README.md, "Success criteria"](../../README.md#success-criteria).
   temperature, social-media or news statistics) (PR #20).
 
 ## Units of analysis
-Table: [README.md, "Units of analysis"](../../README.md#units-of-analysis). Values in
+Table: [dev.md, "Units of analysis"](../dev.md#units-of-analysis). Values in
 `config/settings.yaml`.
 
 - Attention (a) = sentence: share of climate-relevant sentences among all sentences per month
@@ -171,7 +172,4 @@ Details: [methods.md, "Time series"](methods.md#time-series-8-12-14).
   serif font; lists of abbreviations, figures and tables only; chapters by CRISP-DM in the order and page
   budget of [paper.md](paper.md); statement of authorship and AI declaration in English ("we", two
   signatures); names of authors, lecturer and place only in the uncommitted `config/private.tex` (PR #39).
-- The paper lives in its own private repository and is edited in Overleaf with its GitHub sync, i.e.
-  directly on its `main`, without pull requests (PR #40).
-- The paper repository is not a submodule of this one: a submodule pins one commit and was always
-  behind Overleaf; README and paper.md only name the repository (PR #47).
+- The paper is written outside this repository and is neither linked nor named here (PR #40, #47, #53).

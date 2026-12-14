@@ -7,7 +7,7 @@ Output: results/4_modeling/tables/08_coefficients.csv  (every coefficient of eve
         results/4_modeling/figures/08_series.png       (raw monthly series)
         results/4_modeling/figures/08_effects.png      (H1 / H2 effects with confidence intervals)
 
-Rules (README.md, "Success criteria"; docs/context/methods.md, "Time series"; values in config/settings.yaml)
+Rules (docs/dev.md, "Success criteria"; docs/context/methods.md, "Time series"; values in config/settings.yaml)
 - Every series is detrended and deseasonalized first: residuals of an OLS fit on a natural cubic spline
   of time (ts_trend_df degrees of freedom) plus calendar-month dummies, then standardized (z-scores), so
   the coefficients are standardized coefficients.
@@ -141,7 +141,7 @@ def granger(z: pd.DataFrame, cause: str, effect: str, lags: int) -> dict:
 
 
 def h1_rule(get: dict[str, dict]) -> bool:
-    """H1 (README.md, "Success criteria"): Trends effect significant, larger than both physical effects,
+    """H1 (docs/dev.md, "Success criteria"): Trends effect significant, larger than both physical effects,
     both Wald differences significant. `get`: test name -> row of one H1 fit."""
     a = S["ts_alpha"]
     tr, temp, dis = get["effect trends"], get["effect anomaly_global"], get["effect disasters_global"]

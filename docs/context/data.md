@@ -1,7 +1,7 @@
 # Data
 
 Purpose: per source, where it comes from, where it lies, what the columns are and what to watch out for.
-Sources table, download commands and Trends export steps: [README.md, "Data sources"](../../README.md#data-sources).
+Sources table, download commands and Trends export steps: [dev.md, "Data sources"](../dev.md#data-sources).
 URLs: `config/sources.yaml`. `data/` is not in git; each person builds it locally.
 Columns below were read from the real files on 11 Nov 2026, unless marked otherwise.
 `#N` = issue or pull request N of this repository.
@@ -42,14 +42,14 @@ Columns below were read from the real files on 11 Nov 2026, unless marked otherw
 
 ## All speeches, sentence level
 - File: `data/interim/sentences.parquet`, written by `src/01_speeches.py`.
-- **From code, not verified on data:** one sentence per row; columns `speech_id`, `date`, `month`,
+- One sentence per row; columns `speech_id`, `date`, `month`,
   `lp`, `sessionno`, `agenda_id`, `agenda_type`, `topic`, `role`, `position`, `speaker_id`, `name`,
   `party`, `party_source`, `party_in_government`, `seq_no`, `text`.
-- Size according to #3: 5.14 M sentences in 206,915 speeches.
+- 5,142,813 sentences in 206,915 speeches.
 - Only sentences of type speech: interjections and calls to order are excluded.
 - Only roles in `speaker_roles` (`config/settings.yaml`): mp, government, federal_council.
 - Party = parliamentary group on the speech date; rules and exceptions (CDU/CSU merged, Linke
-  group gap, overrides, ~50 speeches without party): [README.md, "Known caveats"](../../README.md#known-caveats).
+  group gap, overrides, ~50 speeches without party): [dev.md, "Known caveats"](../dev.md#known-caveats).
 - `party_in_government`: party is a coalition party on the speech date (`config/governments.yaml`);
   dates checked against the Bundestag Datenhandbuch, chapter 6, on 12 Nov 2026 (#4); the minority
   phase from 7 Nov 2024 is not a separate cabinet there but follows from the FDP dismissals (ch. 6.12).
@@ -78,7 +78,7 @@ Columns below were read from the real files on 11 Nov 2026, unless marked otherw
 - Terms: Klimawandel (main series, file `A_term_klimawandel.csv`), Klima, Klimaschutz, Hitzewelle
   (files `B_topic_*.csv`).
 - Unit: index 0–100 within one export; values from different files are not on the same scale.
-- Caveats (details in [README.md, "Known caveats"](../../README.md#known-caveats)):
+- Caveats (details in [dev.md, "Known caveats"](../dev.md#known-caveats)):
   - Topic break 2016-11: `B_topic_klima` jumps ×3 when the climate-change topics drop to 0; use
     a break marker from 2016-11.
   - One-week spikes: Klimawandel Apr 2022 (= 100), Klimaschutz Apr 2023 (= 100); kept in the

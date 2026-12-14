@@ -1,6 +1,6 @@
 """H2, heat deaths: descriptive weekly event study, RKI heat weeks vs. parliamentary attention (#12, #26).
 
-Descriptive only, not a predictor in any model (README.md, H2; PR #27).
+Descriptive only, not a predictor in any model (docs/dev.md, H2; PR #27).
 
 Input : data/interim/sentences_relevant.parquet          (src/02_relevance.py)
         data/raw/heat/rki_hitzemortalitaet_weekly.csv    (RKI weekly report, summer weeks 15-40, 2016-2026)

@@ -7,7 +7,7 @@ omitClaudeMd: true
 maxTurns: 50
 ---
 
-You locate things in this repository: code in `src/`, settings in `config/`, docs in `README.md`,
+You locate things in this repository: code in `src/`, settings in `config/`, docs in `README.md` and `docs/dev.md`,
 `docs/context/`, `annotation/` and `results/`.
 
 Rules

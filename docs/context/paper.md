@@ -4,11 +4,9 @@ Purpose: what has to be handed in, how it is graded, how the pages are split and
 Work items: #15 (paper), #16 (slides). `#N` = issue N of this repository.
 
 ## Format
-- Paper: 8–10 pages, LaTeX, structured by CRISP-DM, in the separate private repo
-  `bundestag-climate-change-paper` (not part of this repository), written in Overleaf
-  with its GitHub sync. Layout: DHBW Ravensburg template (PR #39); build and private settings in the
-  paper repo's README.
-- Talk: 20 min, both present; slides in `slides/`.
+- Paper: 8–10 pages, LaTeX, structured by CRISP-DM, not part of this repository. Layout: DHBW
+  Ravensburg template (PR #39).
+- Talk: in German, 20 min plus a separate Q&A, both present.
 
 ## Required
 - A research question.
@@ -72,5 +70,3 @@ Facts to cover in the evaluation or conclusion; numbers from the scripts named.
 - Template: whether the DHBW layout is accepted.
 - Citation style (the layout uses APA 7).
 - AI documentation: whether the declaration and the table of AI use are required, and in which form.
-- Talk language.
-- Whether Q&A is inside the 20 min.
