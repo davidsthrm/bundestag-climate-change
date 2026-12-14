@@ -241,41 +241,42 @@ style: |
 
 ---
 
-### Evaluation · H1 <span class="badge">vorläufig – Re-run #42</span>
+### Evaluation · H1
 
 # Der Bundestag folgt eher der Öffentlichkeit
 
 <div class="cols" style="margin-top:20px">
 <div>
 
-- Google-Trends-Effekt **≈ 0,44**, Temperatur und Katastrophen **≈ 0**
-- Aber: **ein einziger Monat** entscheidet über die Signifikanz – die Trends-Spitze im April 2022 (Index 100, sonst nie > 24)
-- Mit Spitze nicht signifikant (p ≈ 0,09), Spitze interpoliert: klar signifikant
+- Google-Trends-Effekt **0,44**, Temperatur und Katastrophen **≈ 0**
+- Aber: **ein einziger Monat** bläht das Intervall auf – die Trends-Spitze im April 2022 (Index 100, sonst nie > 24)
+- Spitze interpoliert: fast derselbe Effekt, aber klar signifikant
 
 </div>
 <div>
-<div class="tile" style="margin-bottom:16px"><b>mit Spitze</b><span>Effekt 0,44 · Standardfehler 0,26</span></div>
-<div class="tile accent"><b>Spitze interpoliert</b><span>Effekt 0,47 · Standardfehler 0,04</span></div>
+<div class="tile" style="margin-bottom:16px"><b>0,44</b><span>mit Spitze · 95-%-KI [−0,06; 0,94]</span></div>
+<div class="tile accent"><b>0,46</b><span>Spitze interpoliert · 95-%-KI [0,38; 0,55]</span></div>
 </div>
 </div>
 
-<!-- Hauptmodell war vorab festgelegt, deshalb berichten wir beide Varianten. Granger: Richtung nicht eindeutig, beide reagieren auf dieselben Ereignisse. -->
+<!-- Effekt = Summe der Lags 0–3, standardisiert. Hauptmodell war vorab festgelegt, deshalb berichten wir beide Varianten. Granger (Lag 1): beide Richtungen signifikant (p 0,019 / 0,026) – beide reagieren auf dieselben Ereignisse. -->
 
 ---
 
-### Evaluation · H2 <span class="badge">vorläufig – Re-run #42</span>
+### Evaluation · H2
 
-# Hitze wirkt – aber über die Öffentlichkeit
+# Deutsche Wärme wirkt – nur mit dem April 2022
 
-![w:1050](img/08b_heat_weekly.png)
-
-<div class="cols3" style="margin-top:6px">
-<div class="small">Deutsche Temperatur allein: <b>wirkt</b></div>
-<div class="small">Mit Google Trends im Modell: <b>kein eigener Effekt</b></div>
-<div class="small">Die meisten Hitzewochen liegen in der <b>Sommerpause</b></div>
+<div class="cols" style="grid-template-columns: 1.35fr 1fr; gap:30px">
+<div><img src="img/08b_heat_weekly.png" style="width:100%; margin-top:10px"><p class="small muted">Klima-Anteil je Sitzungswoche, RKI-Hitzewochen rot: die meisten liegen in der Sommerpause</p></div>
+<div>
+<div class="tile" style="margin-bottom:14px"><b>0,38</b><span>DE − global, Hauptmodell · KI [0,12; 0,64]</span></div>
+<div class="tile" style="margin-bottom:14px"><b>0,24</b><span>DE − global, Spitze interpoliert · KI [−0,03; 0,50]</span></div>
+<div class="tile accent"><b>23 von 30</b><span>Hitzeepisoden, danach mehr Klima-Anteil – nur deskriptiv</span></div>
+</div>
 </div>
 
-<!-- 30 Hitzeepisoden, nach 23 mehr Klima-Anteil – nur deskriptiv. -->
+<!-- Der deutsche Effekt fängt offenbar einen Teil der öffentlichen Aufmerksamkeit im April 2022 auf. DE- und globale Temperatur korrelieren nach Trendbereinigung nur schwach (r = 0,21), sie verdecken sich also nicht gegenseitig. Bei Hauptthema-Reden ist schon im Hauptmodell der deutsche Effekt selbst nicht signifikant. -->
 
 ---
 
@@ -296,30 +297,32 @@ style: |
 
 ---
 
-### Evaluation · Robustheit &amp; Grenzen
+### Evaluation · Robustheit
 
-# Was wir geprüft haben – und was offen bleibt
+# Eine Regel, zwölf Varianten
 
-<div class="cols">
+<div class="cols" style="grid-template-columns: 1.6fr 1fr; gap:30px">
+<div><img src="img/09_robustness.png" style="width:100%"></div>
 <div>
-
-**Robustheit** <span class="badge">Ergebnisse folgen</span>
-- zweiter Trends-Export, Themen *Klima* / *Klimaschutz*
-- Spitze interpoliert oder weggelassen
-- ohne Lag 0, deutsche Temperatur allein
-- Todesopfer statt Anzahl Katastrophen
-
+<div class="tile" style="margin-bottom:14px"><b>5 von 12</b><span>H1 hält – fast nur, wenn die Spitze behandelt ist</span></div>
+<div class="tile" style="margin-bottom:14px"><b>6 von 12</b><span>H2 hält – nur, wenn die Spitze drin bleibt</span></div>
+<div class="tile accent"><b>nicht gestützt</b><span>H1 und H2 nach der vorab vereinbarten Regel</span></div>
 </div>
-<div>
+</div>
 
-**Grenzen**
-- Monatsdaten sind grob – Ereignisse dauern Tage
-- Zeitliche Reihenfolge ≠ Ursache
+<!-- Regel: Hypothese zählt nur, wenn sie in allen Robustheitsprüfungen hält. Werte für Klima-Sätze; bei Hauptthema-Reden H1 4 von 12, H2 0 von 12. Ausnahme bei H1: Trends-Thema „Klima“ zeigt keinen Effekt (0,11). -->
+
+---
+
+### Evaluation · Grenzen
+
+# Was offen bleibt
+
+- Monatsdaten sind grob – Ereignisse dauern nur Tage
+- Zeitliche Reihenfolge ≠ Ursache: Bundestag und Öffentlichkeit reagieren oft auf dasselbe Ereignis
+- Ein Ausreißer-Monat entscheidet über beide Zeitreihen-Hypothesen
 - contra fast nur an AfD-Fenstern validiert
-- LLM überschätzt den pro-Anteil leicht
-
-</div>
-</div>
+- Das LLM überschätzt den pro-Anteil leicht
 
 ---
 
@@ -328,8 +331,8 @@ style: |
 # Heat Without Debate?
 
 <div class="cols3" style="margin-top:24px">
-<div class="tile"><span>Aufmerksamkeit</span><b style="font-size:26px;margin-top:6px">folgt eher der Öffentlichkeit als dem Klima – abhängig von einem Ausreißer-Monat</b></div>
-<div class="tile"><span>Hitze</span><b style="font-size:26px;margin-top:6px">bringt Debatte nur über das öffentliche Interesse – und meist in der Sommerpause</b></div>
+<div class="tile"><span>Aufmerksamkeit</span><b style="font-size:26px;margin-top:6px">folgt eher der Öffentlichkeit als dem Klima – nach strenger Regel aber nicht gestützt</b></div>
+<div class="tile"><span>Hitze</span><b style="font-size:26px;margin-top:6px">hat keinen stabilen eigenen Effekt – und fällt meist in die Sommerpause</b></div>
 <div class="tile"><span>Haltung</span><b style="font-size:26px;margin-top:6px">ist eine Parteifrage; das lokale LLM ist die beste der drei Methoden</b></div>
 </div>
 
