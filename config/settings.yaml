@@ -46,3 +46,19 @@ stance_tfidf:
   C: 1.0
   class_weight: balanced     # contra is 16 of 100 training windows
   top_features: 20           # coefficients per class in the party-word check
+# stance method 2 (src/03c_stance_embeddings.py, #10): fixed before any result, nothing tuned.
+# models run in this order; the first one that has embeddings is the main method, the others a sensitivity check
+stance_embeddings:
+  models:
+    - name: Qwen/Qwen3-Embedding-4B                       # main: best German MTEB classification score within our compute (Apple M4 Pro, 24 GB unified memory)
+      prompt: "Instruct: Classify the stance of a German parliamentary speech passage toward climate action as pro, neutral or contra\nQuery: "
+      batch_size: 8
+    - name: Qwen/Qwen3-Embedding-0.6B                     # same family, smaller: size effect; main if the 4B run fails
+      prompt: "Instruct: Classify the stance of a German parliamentary speech passage toward climate action as pro, neutral or contra\nQuery: "
+      batch_size: 16
+    - name: intfloat/multilingual-e5-large-instruct       # established multilingual baseline from another family
+      prompt: "Instruct: Classify the stance of a German parliamentary speech passage toward climate action as pro, neutral or contra\nQuery: "
+      batch_size: 32
+  max_seq_length: 512        # windows: about 600 characters on average, at most about 2,000
+  C: 1.0
+  class_weight: balanced

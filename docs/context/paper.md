@@ -52,6 +52,11 @@ Facts to cover in the evaluation or conclusion; numbers from the scripts named.
   (`results/4_modeling/tables/03b_f1_test.csv`, `03b_tfidf_top_features.csv`).
 - The sceptic markers of the lexicon occur in 1 of 32 gold contra windows, so the lexicon finds
   almost no contra (contra F1 0.118).
+- Embeddings (#10) spread contra beyond AfD, but unevenly: 74.4 % of AfD windows, 9.6 % CDU/CSU,
+  13.2 % GRÜNE, 5.5 % SPD (`data/processed/predictions/embeddings.csv`). In the test split 11 of 16
+  contra predictions are correct (10 of them AfD), 3 are gold pro windows (GRÜNE, SPD). Removing party words
+  lowers contra F1 from 0.688 to 0.647 (`03c_f1_test.csv`).
+- The embedding model was chosen on general German classification benchmarks, none of them political.
 - One speech has a window in the train and one in the test split (1 of 100 test windows).
 
 ## Dates (2026)

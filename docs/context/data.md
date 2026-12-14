@@ -165,6 +165,10 @@ Columns below were read from the real files on 11 Nov 2026, unless marked otherw
 - Read by the evaluation and the speech analyzer; gold labels join on `window_id`.
 - `lexicon` and `tfidf` are written by `src/03b_stance_baseline.py` (#9); the tfidf labels of the 100
   gold train windows are in-sample.
+- `embeddings` is written by `src/03c_stance_embeddings.py` (#10) with the main model Qwen3-Embedding-4B;
+  its labels of the 100 gold train windows are in-sample. The embeddings themselves are cached in
+  `data/interim/embeddings/<model>.npy` (row order of `windows_stance.parquet`), `<model>_masked.npy`
+  (the 200 gold windows without party words) and `<model>.json` (runtime).
 
 ## Heat-related deaths (RKI)
 - Origin: RKI weekly report on heat-related mortality ("Wochenbericht zur hitzebedingten Mortalität"),
