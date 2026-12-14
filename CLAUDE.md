@@ -70,7 +70,7 @@ Student project for a university NLP module (paper + presentation, team of two).
 Working title: Heat Without Debate? Parliamentary Attention to Climate Change in the German Bundestag
 Monthly comparison (2004 to today) of climate attention and stance in Bundestag speeches with the
 physical climate signal and public attention. Research question and hypotheses: only in
-[README.md](README.md#research-question) (single source, do not copy them).
+[docs/dev.md](docs/dev.md#research-question) (single source, do not copy them).
 
 ## Working rules
 - Do NOT edit files, download data, install packages or run git commands (commit, branch, push)
@@ -89,7 +89,7 @@ Read only the files the task needs.
 
 | When you work on | Read |
 |---|---|
-| Research question, hypotheses, pipeline, setup | [README.md](README.md) |
+| Research question, hypotheses, pipeline, setup | [docs/dev.md](docs/dev.md); results overview: [README.md](README.md) |
 | Anything that touches an agreed choice | [docs/context/decisions.md](docs/context/decisions.md); ideas not agreed yet: [extensions.md](docs/context/extensions.md) |
 | Data sources, files, schemas, quirks | [docs/context/data.md](docs/context/data.md), `config/sources.yaml` |
 | Relevance, stance, time series | [docs/context/methods.md](docs/context/methods.md), `config/settings.yaml` |

@@ -5,7 +5,7 @@ Purpose: every agreed decision, one bullet each, with the issue or PR where it w
 New entries only after both team members agreed in an issue or PR (see `CLAUDE.md`).
 
 ## Research question and hypotheses
-Full text: [README.md, "Research question" and "Hypotheses"](../../README.md#research-question).
+Full text: [dev.md, "Research question" and "Hypotheses"](../dev.md#research-question).
 The README is the single source; the bullets below are a short form.
 
 - Hypotheses H1, H1b, H2, H3 and the success criteria are fixed before looking at results (#2, PR #19).
@@ -64,7 +64,7 @@ The README is the single source; the bullets below are a short form.
 - Merging: after approval either team member may merge a PR, usually the reviewer (PR #38).
 
 ## Success criteria
-Full text: [README.md, "Success criteria"](../../README.md#success-criteria).
+Full text: [dev.md, "Success criteria"](../dev.md#success-criteria).
 
 - Gold set: Cohen's κ ≥ 0.6 between both annotators; if lower, revise the guideline once,
   re-annotate, report both values (#2).
@@ -99,7 +99,7 @@ Full text: [README.md, "Success criteria"](../../README.md#success-criteria).
   temperature, social-media or news statistics) (PR #20).
 
 ## Units of analysis
-Table: [README.md, "Units of analysis"](../../README.md#units-of-analysis). Values in
+Table: [dev.md, "Units of analysis"](../dev.md#units-of-analysis). Values in
 `config/settings.yaml`.
 
 - Attention (a) = sentence: share of climate-relevant sentences among all sentences per month
