@@ -75,3 +75,19 @@ stance_embeddings:
   max_seq_length: 512        # windows: about 600 characters on average, at most about 2,000
   C: 1.0
   class_weight: balanced
+# stance method 3, LLM (src/03c_stance_llm.py, #11); any OpenAI-compatible server (vLLM, Ollama, llama.cpp)
+llm_base_url: "http://localhost:8000/v1"   # default only; the real server address is set in the env variable LLM_BASE_URL (not in git, the repo is public)
+llm_model: "gpt-oss-120b"         # open-weight model, chosen by chain A (#33); name as served by vLLM
+llm_temperature: 0
+llm_seed: 11
+llm_max_tokens: 2048              # reasoning + answer; if exhausted, repeated once with twice the budget
+llm_timeout: 300                  # seconds per request
+llm_workers: 16                   # requests at the same time (RTX 6000: 16 -> ~0.3 s per window)
+llm_thermal_host: ""              # SSH target of the server (user@host, key login) for the heat guard; empty = off
+llm_thermal_pause_at: 85          # °C: no new requests from here ...
+llm_thermal_resume_at: 70         # ... until the server is below this
+llm_thermal_interval: 30          # seconds between temperature checks
+# H3, stance by party and government / opposition (src/10_stance_groups.py)
+h3_bootstrap: 1000                # cluster-bootstrap resamples over speeches for the CI of each share
+h3_permutations: 2000             # permutations of whole speeches for the tests
+h3_seed: 3

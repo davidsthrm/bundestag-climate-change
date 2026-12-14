@@ -169,6 +169,10 @@ Columns below were read from the real files on 11 Nov 2026, unless marked otherw
   its labels of the 100 gold train windows are in-sample. The embeddings themselves are cached in
   `data/interim/embeddings/<model>.npy` (row order of `windows_stance.parquet`), `<model>_masked.npy`
   (the 200 gold windows without party words) and `<model>.json` (runtime).
+- `llm.csv` (`src/03c_stance_llm.py`, #11) has one extra column, `prompt_version` (hash of model and prompt);
+  an empty `label` means the answer had no valid label, also after one retry with twice the token budget.
+  Runs are logged in
+  `results/4_modeling/tables/03c_llm_runs.csv`.
 
 ## Heat-related deaths (RKI)
 - Origin: RKI weekly report on heat-related mortality ("Wochenbericht zur hitzebedingten Mortalität"),
