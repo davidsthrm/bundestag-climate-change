@@ -10,3 +10,5 @@ script prefix (e.g. `02_precision_by_period.csv`).
 | Value | Meaning | Produced by script | Commit |
 |---|---|---|---|
 | 0.998 / 0.997 | correlation of two Klimawandel Trends exports on different days, levels / month-to-month changes (273 months; max. difference 2 index points) | `src/05_trends.py` (`05_trends_reexport.csv`) | 3a38e4f |
+| 0.49 % / 2.29 % | climate share of speech sentences per year, lowest (2006) / highest (2025) of 2004–2026: climate-relevant sentences / all sentences, summed per year | `src/07_dashboard_tables.py` (`07_monthly.csv`) | e1c449d |
+| 1.65 % / 2.17 % / 2.01 % | earlier yearly peaks of the same share: 2007 / 2019 / 2023 | `src/07_dashboard_tables.py` (`07_monthly.csv`) | e1c449d |
