@@ -71,6 +71,16 @@ Agreed thresholds and criteria: [decisions.md](decisions.md). Values: `config/se
   windows only, settings fixed in advance (`stance_tfidf`), nothing tuned. Party is not an input; two
   shortcut checks: top coefficients per class flagged for party words (`03b_tfidf_top_features.csv`),
   and the same model refit with the party words removed from the text (`tfidf_masked` in `03b_f1_test.csv`).
+- Method 2 (#10, `src/03c_stance_embeddings.py`): sentence embeddings + logistic regression (balanced
+  class weights, C = 1, fit on the 100 train windows, nothing tuned; `stance_embeddings`). Main model
+  Qwen3-Embedding-4B, fixed before any result: the highest mean score on the 8 German classification
+  tasks of MTEB (public results repo) among models that run within our compute (Apple M4 Pro, 24 GB
+  unified memory); Qwen3-Embedding-8B scores higher but needs 16 GB for its fp16 weights alone. None of the 8 tasks is political.
+  Two further models are a sensitivity check, not a selection: Qwen3-Embedding-0.6B (model size) and
+  multilingual-e5-large-instruct (another family). All three get the same task instruction and at most
+  512 tokens, which cuts the end of 18 windows for Qwen3 and 4 for e5
+  (of 42,081, instruction included). Party check: the 200 gold windows are embedded again with the party
+  words removed and the model refit (`<model>_masked` in `03c_f1_test.csv`).
 - Evaluation: macro-F1 on the test split with bootstrap confidence intervals, compared with the
   lexicon baseline; error analysis for all three methods (#13). The gold sample is balanced by
   party, so macro-F1 is reported twice: unweighted on the sample, and weighted with the window

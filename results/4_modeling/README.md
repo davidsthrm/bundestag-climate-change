@@ -13,3 +13,8 @@ script prefix (e.g. `02_precision_by_period.csv`).
 | 0.733 / 0.125 / 0.222 | TF-IDF F1 per class pro / neutral / contra | `src/03b_stance_baseline.py` (`03b_f1_test.csv`) | this PR (#9) |
 | 0 of 60 | party words among the top 20 TF-IDF coefficients per class | `src/03b_stance_baseline.py` (`03b_tfidf_top_features.csv`) | this PR (#9) |
 | 0.360 | TF-IDF test macro-F1 with the party words removed from the text (same per-class F1 as without) | `src/03b_stance_baseline.py` (`tfidf_masked` in `03b_f1_test.csv`) | this PR (#9) |
+| 0.712 | test-split macro-F1, embeddings (Qwen3-Embedding-4B, main model) | `src/03c_stance_embeddings.py` (`03c_f1_test.csv`) | this PR (#10) |
+| 0.847 / 0.600 / 0.688 | embeddings F1 per class pro / neutral / contra | `src/03c_stance_embeddings.py` (`03c_f1_test.csv`) | this PR (#10) |
+| 0.562 / 0.475 | test macro-F1 of the sensitivity models Qwen3-Embedding-0.6B / multilingual-e5-large-instruct | `src/03c_stance_embeddings.py` (`03c_f1_test.csv`) | this PR (#10) |
+| 0.694 | embeddings test macro-F1 with the party words removed (contra F1 0.647) | `src/03c_stance_embeddings.py` (`Qwen3-Embedding-4B_masked` in `03c_f1_test.csv`) | this PR (#10) |
+| 231 / 37 / 20 min | embedding runtime for 42,081 windows, Qwen3-4B / 0.6B / e5-large-instruct, Apple M4 Pro (MPS, fp16) | `src/03c_stance_embeddings.py` (`03c_runtime.csv`) | this PR (#10) |
