@@ -65,6 +65,25 @@ Agreed thresholds and criteria: [decisions.md](decisions.md). Values: `config/se
   [annotation/README.md](../../annotation/README.md#agreement-and-adjudication-7).
 - Three methods on the same task: lexicon + TF-IDF baseline (#9), sentence embeddings +
   classifier (#10), LLM zero-/few-shot (#11).
+- Method 1 (#9, `src/03b_stance_baseline.py`): lexicon = contra if the window has a `sceptic_markers`
+  term, else pro if it has a `pro_markers` term, else neutral (`config/keywords_de.yaml`); TF-IDF (word
+  1–2-grams + char 3–5-grams) + logistic regression with balanced class weights, fit on the 100 train
+  windows only, settings fixed in advance (`stance_tfidf`), nothing tuned. Party is not an input; two
+  shortcut checks: top coefficients per class flagged for party words (`03b_tfidf_top_features.csv`),
+  and the same model refit with the party words removed from the text (`tfidf_masked` in `03b_f1_test.csv`).
+- Method 2 (#10, `src/03c_stance_embeddings.py`): sentence embeddings + logistic regression (balanced
+  class weights, C = 1, fit on the 100 train windows, nothing tuned; `stance_embeddings`). Main model
+  Qwen3-Embedding-4B, fixed before any result: the highest mean score on the 8 German classification
+  tasks of MTEB (public results repo) among models that run within our compute (Apple M4 Pro, 24 GB
+  unified memory); Qwen3-Embedding-8B scores higher but needs 16 GB for its fp16 weights alone. None of the 8 tasks is political.
+  Two further models are a sensitivity check, not a selection: Qwen3-Embedding-0.6B (model size) and
+  multilingual-e5-large-instruct (another family). All three get the same task instruction and at most
+  512 tokens, which cuts the end of 18 windows for Qwen3 and 4 for e5
+  (of 42,081, instruction included). e5 (XLM-RoBERTa) cannot read more than 512 tokens; Qwen3 could read
+  32k, but all three get the same limit so they see the same input. Qwen3's tokenizer makes more
+  tokens from German text, so more of its windows are cut. Gold set: 1 window cut (train, neutral,
+  548 tokens), no test window. Party check: the 200 gold windows are embedded again with the party
+  words removed and the model refit (`<model>_masked` in `03c_f1_test.csv`).
 - Evaluation: macro-F1 on the test split with bootstrap confidence intervals, compared with the
   lexicon baseline; error analysis for all three methods (#13). The gold sample is balanced by
   party, so macro-F1 is reported twice: unweighted on the sample, and weighted with the window
@@ -97,7 +116,22 @@ Agreed thresholds and criteria: [decisions.md](decisions.md). Values: `config/se
   dropped too.
 - H2: same model with German vs. global predictors.
 - H2, heat deaths (proposed in PR #27): RKI heat-related deaths 2016–2026, descriptive weekly event study
-  (heat weeks vs. attention), not a predictor; winter weeks = 0 (#26).
-- Open: which disaster measure enters the main model (count, deaths or affected) (#17, #12).
+  (heat weeks vs. attention), not a predictor; winter weeks = 0 (#26). `src/08b_heat_events.py`: RKI heat
+  weeks ("heiß") grouped into episodes; attention in the last 2 sitting weeks before vs. the first 2 after
+  each episode, and the weeks until parliament sits again (#12).
+- Implementation: `src/08_timeseries.py` (#12): spline trend + calendar-month dummies removed, z-scores,
+  lags 0–3, effect = sum of the lag coefficients, H1 / H2 / Granger; settings `ts_*`. Government vs.
+  opposition: the H1 model per side, descriptive only, no claim (exploratory).
+- Disaster measure in the main model: number of events, as log(1 + x); deaths and affected are
+  robustness variants ([decisions.md](decisions.md#time-series-12-14)).
 - Robustness (#14): German anomaly instead of the global one; with and without the Trends spike
   months (Apr 2022, Apr 2023); break marker for the Klima topic from 2016-11.
+  `src/09_robustness.py` re-fits the H1 and H2 models once per variant: spike month interpolated
+  (mean of the neighbouring months, `trends_spikes`), without the spike months, second Trends export
+  (also interpolated), Klima topic with break dummy, Klimaschutz topic (also interpolated), German
+  temperature (H1 only), disaster deaths or affected instead of events, lags 1–3 only (`no_lag0`), H2
+  with the German temperature alone (`temperature_de_alone`, plus their residual correlation); effects with confidence
+  intervals and the rule verdict per variant in `results/5_evaluation/tables/09_robustness.csv`.
+  H2 rule: German temperature effect positive and significant and larger than the global one, with a
+  significant Wald difference (PR #42). Stance with the
+  second-best method follows with H3.

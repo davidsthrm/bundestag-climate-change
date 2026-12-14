@@ -163,6 +163,12 @@ Columns below were read from the real files on 11 Nov 2026, unless marked otherw
 - One file per method: `data/processed/predictions/<method>.csv` with columns `window_id, method, label`,
   one row per window. `method`: lexicon, tfidf, embeddings, llm; `label`: pro, neutral, contra.
 - Read by the evaluation and the speech analyzer; gold labels join on `window_id`.
+- `lexicon` and `tfidf` are written by `src/03b_stance_baseline.py` (#9); the tfidf labels of the 100
+  gold train windows are in-sample.
+- `embeddings` is written by `src/03c_stance_embeddings.py` (#10) with the main model Qwen3-Embedding-4B;
+  its labels of the 100 gold train windows are in-sample. The embeddings themselves are cached in
+  `data/interim/embeddings/<model>.npy` (row order of `windows_stance.parquet`), `<model>_masked.npy`
+  (the 200 gold windows without party words) and `<model>.json` (runtime).
 - `llm.csv` (`src/03c_stance_llm.py`, #11) has one extra column, `prompt_version` (hash of model and prompt);
   an empty `label` means the answer had no valid label, also after one retry with twice the token budget.
   Runs are logged in

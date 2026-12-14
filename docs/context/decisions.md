@@ -51,8 +51,9 @@ The README is the single source; the bullets below are a short form.
   assignees of the issues. The final product (#23, results page, #15, #16) is built together (#33).
 - Gold set: 200 windows, both annotators label all of them, κ on all of them (#6, #7); done by
   7 Dec, because chain A depends on it (#11, H3) (#33).
-- LLM for #11: an open model on the NVIDIA Spark, chosen by chain A by 7 Dec; the embeddings for
-  #10 run there too (#33).
+- LLM for #11: an open model on the NVIDIA Spark, chosen by chain A by 7 Dec (#33).
+- Embeddings for #10 run locally on an Apple M4 Pro with 24 GB unified memory instead of the
+  Spark; the choice of embedding model is bounded by that compute (PR #44).
 - One hub, two modes: every page exists once; Pages shows everything legal to publish, anything
   that needs `data/` runs locally; the local hub also serves the climate explorer (#33).
 - One monthly aggregation: `06_merge.py` builds the panel, `07_dashboard_tables.py` reads it (#33).
@@ -147,6 +148,23 @@ Details: [data.md, "Monthly panel"](data.md#monthly-panel).
   `config/settings.yaml` (PR #35).
 - The panel is the single monthly source for the dashboard (`energy` / `sceptic` included),
   written unrounded; stance columns follow once the shared prediction file exists (PR #35).
+
+## Time series (#12, #14)
+Details: [methods.md, "Time series"](methods.md#time-series-8-12-14).
+
+- Detrending: natural cubic spline of time (6 df) plus calendar-month dummies, then z-scores;
+  lags 0–3 per predictor, effect = sum of the lag coefficients; Newey-West, max. lag 6; Granger lags
+  1–3; α = 0.05 (PR #42).
+- Main model: Trends search term Klimawandel; disasters = number of events, as log(1 + x); deaths and
+  affected are robustness variants (PR #42).
+- H1 rule: Trends effect significant, larger than both physical effects, both Wald differences
+  significant. H2 rule: German temperature effect positive and significant, larger than the global one,
+  Wald difference significant; disasters DE vs. rest of world descriptive (PR #42).
+- The Apr 2022 Trends spike stays in the main model; results are reported with the spike, with the
+  spike month interpolated (mean of the neighbouring months) and without the spike months; H1 and
+  H2 are both re-fitted in every robustness variant (PR #42).
+- Effects are reported with 95 % confidence intervals, not p-values. Government vs. opposition and the
+  heat-event study are descriptive only (PR #42).
 
 ## Paper (#15)
 - Layout: DHBW Ravensburg template, English, type "Final Paper", APA 7 with biber (`maxcitenames=3`),

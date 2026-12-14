@@ -8,6 +8,17 @@ script prefix (e.g. `02_precision_by_period.csv`).
 ## Key numbers for the paper
 | Value | Meaning | Produced by script | Commit |
 |---|---|---|---|
+| 30 / 23 | heat episodes (RKI) / episodes after which the climate share of the next 2 sitting weeks was higher than in the last 2 before; mean change +0.6 points on a mean of 1.5 %; descriptive only: episodes of one summer share sitting weeks, and the after-weeks often fall after the summer recess | `src/08b_heat_events.py` (`08b_heat_events.csv`) | this PR (#12) |
+| 0.270 / 0.360 | test-split macro-F1 (100 gold windows), lexicon / TF-IDF | `src/03b_stance_baseline.py` (`03b_f1_test.csv`) | this PR (#9) |
+| 0.278 / 0.414 / 0.118 | lexicon F1 per class pro / neutral / contra (test: 61 / 23 / 16 windows) | `src/03b_stance_baseline.py` (`03b_f1_test.csv`) | this PR (#9) |
+| 0.733 / 0.125 / 0.222 | TF-IDF F1 per class pro / neutral / contra | `src/03b_stance_baseline.py` (`03b_f1_test.csv`) | this PR (#9) |
+| 0 of 60 | party words among the top 20 TF-IDF coefficients per class | `src/03b_stance_baseline.py` (`03b_tfidf_top_features.csv`) | this PR (#9) |
+| 0.360 | TF-IDF test macro-F1 with the party words removed from the text (same per-class F1 as without) | `src/03b_stance_baseline.py` (`tfidf_masked` in `03b_f1_test.csv`) | this PR (#9) |
+| 0.712 | test-split macro-F1, embeddings (Qwen3-Embedding-4B, main model) | `src/03c_stance_embeddings.py` (`03c_f1_test.csv`) | this PR (#10) |
+| 0.847 / 0.600 / 0.688 | embeddings F1 per class pro / neutral / contra | `src/03c_stance_embeddings.py` (`03c_f1_test.csv`) | this PR (#10) |
+| 0.562 / 0.475 | test macro-F1 of the sensitivity models Qwen3-Embedding-0.6B / multilingual-e5-large-instruct | `src/03c_stance_embeddings.py` (`03c_f1_test.csv`) | this PR (#10) |
+| 0.694 | embeddings test macro-F1 with the party words removed (contra F1 0.647) | `src/03c_stance_embeddings.py` (`Qwen3-Embedding-4B_masked` in `03c_f1_test.csv`) | this PR (#10) |
+| 231 / 37 / 20 min | embedding runtime for 42,081 windows, Qwen3-4B / 0.6B / e5-large-instruct, Apple M4 Pro (MPS, fp16) | `src/03c_stance_embeddings.py` (`03c_runtime.csv`) | this PR (#10) |
 | 42,080 of 42,081 | windows with an LLM label (gpt-oss-120b, zero-shot, prompt version 11ae9fd2c45c); 1 without a valid label after the retry; 33,145 pro / 4,844 neutral / 4,091 contra | `src/03c_stance_llm.py` (`03c_llm_runs.csv`) | this PR (#11) |
 | 0.3 s / 12,691 s | time per window with 16 parallel requests on the RTX 6000 server / whole run (41,881 windows); the DGX Spark took ~4.9 s per window | `src/03c_stance_llm.py` (`03c_llm_runs.csv`) | this PR (#11) |
 | 0.757 [0.64, 0.87] / 0.797 | LLM macro-F1 on the test split (100), weighted / unweighted, 95 % bootstrap CI; F1 pro 0.90, neutral 0.49, contra 0.88 (weighted); 13 of 23 neutral windows labelled pro. Preview, own check: the values of #13 count | own check, not a script in the repo | this PR (#11) |
@@ -15,3 +26,6 @@ script prefix (e.g. `02_precision_by_period.csv`).
 | 75.4 % [73.9, 76.8] | contra share of AfD windows (95 % cluster-bootstrap CI over speeches); other parliamentary groups 1.1–5.4 % (GRÜNE lowest, CDU/CSU and FDP highest); pro 80–92 % | `src/10_stance_groups.py` (`10_stance_shares.csv`) | this PR (H3) |
 | V = 0.25, p < 0.001 | H3, government vs. opposition, all parties; contra 2.7 % vs. 17.7 % | `src/10_stance_groups.py` (`10_stance_tests.csv`) | this PR (H3) |
 | V = 0.046, p = 0.020 | H3, government vs. opposition within CDU/CSU, FDP, GRÜNE, SPD (side permuted within party); largest gap CDU/CSU: contra 4.0 % in government vs. 10.3 % in opposition | `src/10_stance_groups.py` (`10_stance_tests.csv`, `10_stance_shares.csv`) | this PR (H3) |
+
+H1 / H2 / Granger numbers of `src/08_timeseries.py` follow from the re-run on the data snapshot
+(PR #42 review, point 3); effects are reported with 95 % confidence intervals, not p-values.

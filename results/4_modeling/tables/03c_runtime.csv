@@ -1,0 +1,4 @@
+model,device,n_windows,seconds
+Qwen/Qwen3-Embedding-4B,mps,42081,13884
+Qwen/Qwen3-Embedding-0.6B,mps,42081,2234
+intfloat/multilingual-e5-large-instruct,mps,42081,1175
