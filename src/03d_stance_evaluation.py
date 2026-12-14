@@ -23,7 +23,10 @@ Output: results/5_evaluation/tables/03d_scores.csv      (per method x weighting 
         results/5_evaluation/tables/03d_confusion.csv   (gold x predicted counts per method)
         results/5_evaluation/tables/03d_criteria.csv    (success criteria per method)
         annotation/03d_errors.csv                       (error sheet, see above)
+        results/5_evaluation/figures/03d_f1.png         (weighted F1 per method and class with CI, criteria lines)
+        results/5_evaluation/figures/03d_confusion.png  (confusion matrix per method, shade = share of the gold row)
         results/5_evaluation/tables/03d_error_categories.csv (--summarise: category counts per method)
+        results/5_evaluation/figures/03d_error_categories.png (--summarise: share of each category per method)
 
 python src/03d_stance_evaluation.py
 python src/03d_stance_evaluation.py --summarise
@@ -33,12 +36,21 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+import matplotlib
 import numpy as np
 import pandas as pd
 import yaml
+from matplotlib.colors import LinearSegmentedColormap
 from sklearn.metrics import precision_recall_fscore_support
 
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
+FIGURES = ROOT / "results" / "5_evaluation" / "figures"
+NAMES = {"lexicon": "lexicon", "tfidf": "TF-IDF", "embeddings": "embeddings", "llm": "LLM"}  # fixed plot order
+INK, MUTED, GRID = "#333333", "#999999", "#e5e5e5"
+SHADE = LinearSegmentedColormap.from_list("shade", ["#ffffff", "#2a9d8f", "#16544d"])  # teal of the pro colour
 WINDOWS = ROOT / "data" / "interim" / "windows_stance.parquet"
 GOLD = ROOT / "annotation" / "03_gold_final.csv"
 SAMPLE = ROOT / "annotation" / "03_gold_sample.csv"
@@ -137,7 +149,102 @@ def evaluate(test: pd.DataFrame, pred: dict[str, np.ndarray]) -> None:
         t.to_csv(TABLES / f"{name}.csv", index=False)
     print(sc[sc["class"] == "macro"].to_string(index=False), vs.to_string(index=False), crit.to_string(index=False),
           sep="\n\n")
+    f1_figure(sc)
+    confusion_figure(conf)
     error_sheet(test, pred)
+
+
+def ordered(methods) -> list[str]:
+    return [m for m in NAMES if m in set(methods)] + sorted(set(methods) - set(NAMES))
+
+
+def clean(ax) -> None:
+    ax.tick_params(labelsize=8, length=0)
+    for side in ("top", "right", "left"):
+        ax.spines[side].set_visible(False)
+
+
+def heat(ax, counts: pd.DataFrame, share: pd.DataFrame, vmax: float) -> None:
+    """Cells shaded by share, labelled with the count (blank for 0)."""
+    ax.imshow(share.to_numpy(dtype=float), cmap=SHADE, vmin=0, vmax=vmax, aspect="auto")
+    for (i, j), n in np.ndenumerate(counts.to_numpy()):
+        if n:
+            r, g, b, _ = SHADE(share.iat[i, j] / vmax)
+            dark = 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.45  # white text on dark cells
+            ax.text(j, i, int(n), ha="center", va="center", fontsize=8, color="white" if dark else INK)
+    ax.set_xticks(np.arange(counts.shape[1] + 1) - 0.5, minor=True)
+    ax.set_yticks(np.arange(counts.shape[0] + 1) - 0.5, minor=True)
+    ax.grid(which="minor", color="white", lw=2)  # gap between cells
+    ax.tick_params(which="minor", length=0)
+    for side in ax.spines.values():
+        side.set_visible(False)
+    ax.tick_params(labelsize=8, length=0)
+
+
+def f1_figure(sc: pd.DataFrame) -> None:
+    w = sc[sc["weighting"] == "weighted"].set_index(["method", "class"])
+    methods = ordered(sc["method"])
+    panels = [("macro", "macro-F1", 0.6), ("pro", "F1 pro", 0.5), ("neutral", "F1 neutral", None), ("contra", "F1 contra", 0.5)]
+    fig, axes = plt.subplots(1, 4, figsize=(10, 0.42 * len(methods) + 1.3), sharey=True, sharex=True)
+    for ax, (c, title, line) in zip(axes, panels):
+        for i, m in enumerate(methods):
+            r = w.loc[(m, c)]
+            ax.plot([r["f1_ci_low"], r["f1_ci_high"]], [i, i], color=INK, lw=2, solid_capstyle="round")
+            ax.plot(r["f1"], i, "o", ms=6, color=INK)
+            ax.annotate(f"{r['f1']:.2f}", (r["f1"], i), xytext=(0, 6), textcoords="offset points",
+                        ha="center", fontsize=7, color=INK)
+        if line is not None:
+            ax.axvline(line, color=MUTED, lw=1, ls="--")
+            ax.text(line, -0.75, f" criterion {line}", fontsize=7, color=MUTED, va="center")
+        ax.set_title(title, fontsize=9, loc="left")
+        ax.set_xlim(0, 1.03)
+        ax.set_xticks(np.arange(0, 1.01, 0.2))
+        ax.grid(axis="x", color=GRID, lw=0.8)
+        ax.set_axisbelow(True)
+        clean(ax)
+    axes[0].set_yticks(range(len(methods)), [NAMES.get(m, m) for m in methods])
+    axes[0].set_ylim(len(methods) - 0.5, -1.0)
+    fig.supxlabel("F1 on the 100 gold test windows, weighted by window weights, with 95 % bootstrap CI", fontsize=8)
+    fig.tight_layout()
+    FIGURES.mkdir(parents=True, exist_ok=True)
+    fig.savefig(FIGURES / "03d_f1.png", dpi=200)
+    plt.close(fig)
+
+
+def confusion_figure(conf: pd.DataFrame) -> None:
+    methods = ordered(conf["method"])
+    fig, axes = plt.subplots(1, len(methods), figsize=(2.2 * len(methods) + 0.8, 2.7), sharey=True, squeeze=False)
+    for ax, m in zip(axes[0], methods):
+        t = conf[conf["method"] == m].pivot(index="gold", columns="predicted", values="n")
+        t = t.reindex(index=LABELS, columns=[c for c in LABELS + ["none"] if c in t.columns], fill_value=0)
+        heat(ax, t, t.div(t.sum(axis=1), axis=0), 1.0)
+        ax.set_xticks(range(t.shape[1]), t.columns)
+        ax.set_title(NAMES.get(m, m), fontsize=9, loc="left")
+        ax.set_xlabel("predicted", fontsize=8)
+    axes[0][0].set_yticks(range(len(LABELS)), LABELS)
+    axes[0][0].set_ylabel("gold", fontsize=8)
+    fig.supxlabel("number of test windows; shade = share of the gold row", fontsize=8)
+    fig.tight_layout()
+    FIGURES.mkdir(parents=True, exist_ok=True)
+    fig.savefig(FIGURES / "03d_confusion.png", dpi=200)
+    plt.close(fig)
+
+
+def category_figure(t: pd.DataFrame) -> None:
+    methods = ordered(t["method"])
+    cats = [c for c in S["eval_error_categories"] if c in set(t["category"])]
+    n = t.pivot(index="category", columns="method", values="n").reindex(index=cats, columns=methods).fillna(0)
+    share = n / n.sum()
+    fig, ax = plt.subplots(figsize=(1.1 * len(methods) + 1.8, 0.3 * len(cats) + 1.1))
+    heat(ax, n, share, float(share.to_numpy().max()))
+    ax.set_xticks(range(len(methods)), [f"{NAMES.get(m, m)}\n{int(n[m].sum())} errors" for m in methods])
+    ax.set_yticks(range(len(cats)), [c.replace("irony_polemic", "irony, polemic").replace("_", " ") for c in cats])
+    ax.xaxis.tick_top()
+    ax.set_xlabel("number of errors; shade = share of the method's errors", fontsize=8)
+    fig.tight_layout()
+    FIGURES.mkdir(parents=True, exist_ok=True)
+    fig.savefig(FIGURES / "03d_error_categories.png", dpi=200)
+    plt.close(fig)
 
 
 def error_sheet(test: pd.DataFrame, pred: dict[str, np.ndarray]) -> None:
@@ -167,6 +274,7 @@ def summarise() -> None:
     t = (sheet.groupby(["method", "category"]).size().rename("n").reset_index()
          .assign(share=lambda d: (d["n"] / d.groupby("method")["n"].transform("sum")).round(3)))
     t.to_csv(TABLES / "03d_error_categories.csv", index=False)
+    category_figure(t)
     print(t.to_string(index=False))
 
 
