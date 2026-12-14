@@ -73,6 +73,7 @@ government and opposition. Tested with three methods: lexicon + TF-IDF, embeddin
 | 5 | `src/05_trends.py`      | monthly Google Trends index (DE) |
 | 6 | `src/06_merge.py`       | one monthly panel in `data/processed/`, with stance counts per method |
 | 7 | `src/07_dashboard_tables.py` | aggregate tables for the dashboard (`results/2_data_understanding/tables/07_*.csv`) |
+| 7b | `src/07b_figures.py`   | data-understanding figures for the paper (`results/2_data_understanding/figures/`) |
 | 8 | `src/08_timeseries.py`  | H1 and H2: time-series models, Wald and Granger tests (`results/4_modeling/`) |
 | 8b | `src/08b_heat_events.py` | H2, heat deaths: weekly event study around RKI heat episodes (`results/4_modeling/`) |
 | 8c | `src/08c_h1b_tone.py`   | H1b: pro share over time against Trends, temperature and disasters (`results/4_modeling/`) |
