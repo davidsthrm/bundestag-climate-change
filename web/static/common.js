@@ -105,10 +105,11 @@ const fmt = {
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 // Fixed party -> colour mapping (colour follows the entity, never its rank).
-// CDU/CSU uses the primary ink (its conventional black); others use palette slots.
+// Conventional party colours (style.css, config/design.yaml).
 const PARTY_VAR = {
-  "CDU/CSU": "--ink", "SPD": "--s8", "GRÜNE": "--s6", "FDP": "--s4", "AfD": "--s1",
-  "DIE LINKE": "--s5", "BSW": "--s7", "fraktionslos": "--s3", "parteilos": "--ink-2", "": "--ink-2",
+  "CDU/CSU": "--party-union", "SPD": "--party-spd", "GRÜNE": "--party-gruene", "FDP": "--party-fdp",
+  "AfD": "--party-afd", "DIE LINKE": "--party-linke", "BSW": "--party-bsw", "fraktionslos": "--party-other",
+  "parteilos": "--ink-2", "": "--ink-2",
 };
 const PARTY_ORDER = ["CDU/CSU", "SPD", "GRÜNE", "FDP", "AfD", "DIE LINKE", "BSW", "fraktionslos", "parteilos"];
 const cssVar = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();

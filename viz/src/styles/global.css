@@ -1,22 +1,22 @@
 :root {
   color-scheme: light;
-  --page: #f9f9f7;
-  --surface: #fcfcfb;
-  --text-primary: #0b0b0b;
-  --text-secondary: #52514e;
-  --text-muted: #898781;
-  --grid: #e1e0d9;
-  --baseline: #c3c2b7;
-  --border: rgba(11, 11, 11, 0.1);
-  --series-1: #2a78d6; /* Bundestag */
-  --series-2: #eb6834; /* Google Trends */
-  --series-3: #1baf7a; /* temperature DE */
-  --series-4: #eda100; /* temperature global */
-  --div-warm: #e34948;
-  --div-cool: #2a78d6;
-  --div-mid: #f0efec;
-  --seq-low: #cde2fb;
-  --seq-high: #0d366b;
+  --page: #ffffff;
+  --surface: #ffffff;
+  --text-primary: #111111;
+  --text-secondary: #5c5c5c;
+  --text-muted: #8a8a8a;
+  --grid: #e6e6e6;
+  --baseline: #bdbdbd;
+  --border: rgba(17, 17, 17, 0.1);
+  --series-1: #5b4bc4; /* Bundestag (config/design.yaml) */
+  --series-2: #d99a00; /* Google Trends */
+  --series-3: #8f1d12; /* temperature DE */
+  --series-4: #d7301f; /* temperature global */
+  --div-warm: #b2182b;
+  --div-cool: #2166ac;
+  --div-mid: #f4f4f4;
+  --seq-low: #deebf7;
+  --seq-high: #08306b;
   /* conventional party colours, stepped for each surface */
   --party-union: #3a3a3a;
   --party-spd: #d7262e;
@@ -31,23 +31,23 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --page: #0d0d0d;
-    --surface: #1a1a19;
-    --text-primary: #f0efec;
-    --text-secondary: #c3c2b7;
-    --text-muted: #898781;
-    --grid: #2c2c2a;
-    --baseline: #383835;
+    --page: #111111;
+    --surface: #1a1a1a;
+    --text-primary: #f2f2f2;
+    --text-secondary: #a8a8a8;
+    --text-muted: #7a7a7a;
+    --grid: #2c2c2c;
+    --baseline: #474747;
     --border: rgba(255, 255, 255, 0.1);
-    --series-1: #3987e5;
-    --series-2: #d95926;
-    --series-3: #199e70;
-    --series-4: #c98500;
-    --div-warm: #e66767;
-    --div-cool: #3987e5;
-    --div-mid: #383835;
+    --series-1: #8f80ec;
+    --series-2: #c9910c;
+    --series-3: #f29a8a;
+    --series-4: #e8503a;
+    --div-warm: #e0505a;
+    --div-cool: #5b9bd5;
+    --div-mid: #242424;
     --seq-low: #1c2c44;
-    --seq-high: #cde2fb;
+    --seq-high: #c6dbef;
     --party-union: #b9b9b9;
     --party-spd: #ef5b5b;
     --party-gruene: #45b956;
@@ -60,23 +60,23 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --page: #0d0d0d;
-  --surface: #1a1a19;
-  --text-primary: #f0efec;
-  --text-secondary: #c3c2b7;
-  --text-muted: #898781;
-  --grid: #2c2c2a;
-  --baseline: #383835;
+  --page: #111111;
+  --surface: #1a1a1a;
+  --text-primary: #f2f2f2;
+  --text-secondary: #a8a8a8;
+  --text-muted: #7a7a7a;
+  --grid: #2c2c2c;
+  --baseline: #474747;
   --border: rgba(255, 255, 255, 0.1);
-  --series-1: #3987e5;
-  --series-2: #d95926;
-  --series-3: #199e70;
-  --series-4: #c98500;
-  --div-warm: #e66767;
-  --div-cool: #3987e5;
-  --div-mid: #383835;
+  --series-1: #8f80ec;
+  --series-2: #c9910c;
+  --series-3: #f29a8a;
+  --series-4: #e8503a;
+  --div-warm: #e0505a;
+  --div-cool: #5b9bd5;
+  --div-mid: #242424;
   --seq-low: #1c2c44;
-  --seq-high: #cde2fb;
+  --seq-high: #c6dbef;
   --party-union: #b9b9b9;
   --party-spd: #ef5b5b;
   --party-gruene: #45b956;
@@ -92,7 +92,8 @@ body {
   margin: 0;
   background: var(--page);
   color: var(--text-primary);
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
   line-height: 1.5;
 }
 
@@ -103,7 +104,7 @@ main { max-width: 1120px; margin: 0 auto; padding: 32px 16px 80px; }
 .topbar .in { max-width: 1400px; margin: 0 auto; padding: 0 16px; display: flex; align-items: center; gap: 4px; height: 52px; }
 .topbar .brand { font-weight: 650; color: var(--text-primary); margin-right: 16px; white-space: nowrap; text-decoration: none; }
 .topbar nav { display: flex; gap: 2px; overflow-x: auto; flex: 1; }
-.topbar nav a { color: var(--text-secondary); padding: 6px 10px; border-radius: 8px; white-space: nowrap; text-decoration: none; }
+.topbar nav a { color: var(--text-secondary); padding: 6px 10px; border-radius: 4px; white-space: nowrap; text-decoration: none; }
 .topbar nav a:hover { background: var(--grid); color: var(--text-primary); }
 .topbar nav a.on { color: var(--text-primary); background: color-mix(in oklab, var(--series-1) 12%, transparent); }
 
@@ -121,16 +122,16 @@ nav.toc a:hover { color: var(--text-primary); }
 
 button.theme {
   border: 1px solid var(--border); background: var(--surface); color: var(--text-secondary);
-  border-radius: 8px; padding: 6px 10px; font: inherit; font-size: 0.85rem; cursor: pointer; white-space: nowrap;
+  border-radius: 4px; padding: 6px 10px; font: inherit; font-size: 0.85rem; cursor: pointer; white-space: nowrap;
 }
 
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 24px 0; }
-.tile { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.tile { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 14px 16px; }
 .tile .value { font-size: 1.7rem; font-weight: 600; line-height: 1.2; }
 .tile .label { color: var(--text-secondary); font-size: 0.85rem; }
 
 section { margin-top: 48px; }
-.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-top: 12px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 16px; margin-top: 12px; }
 .chart { width: 100%; min-height: 120px; }
 .chart svg { overflow: visible; }
 
@@ -162,3 +163,7 @@ code { font-size: 0.85em; }
 .grid-2 > *, .grid-3 > *, .grid-4 > *, .tiles > * { min-width: 0; }
 header.top > div { min-width: 0; }
 .foot { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--baseline); color: var(--text-secondary); font-size: 0.85rem; }
+
+/* warming stripes band under the top bar (design system "Streifen", src/07c_warming_stripes.py) */
+.stripes { height: 10px; line-height: 0; }
+.stripes svg { width: 100%; height: 100%; display: block; }

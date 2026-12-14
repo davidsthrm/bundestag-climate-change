@@ -86,11 +86,13 @@ def figure(att: pd.DataFrame, heat: pd.DataFrame) -> None:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    import plot_style as ps
+    ps.apply()
     FIGURES.mkdir(parents=True, exist_ok=True)
     fig, ax = plt.subplots(figsize=(10, 3.5))
-    ax.plot(att["monday"], att["share"] * 100, ".", ms=3, label="climate share per sitting week (%)")
+    ax.plot(att["monday"], att["share"] * 100, ".", ms=3, color=ps.C["bundestag"], label="climate share per sitting week (%)")
     for m in heat.loc[heat["hot"], "monday"]:
-        ax.axvspan(m, m + pd.Timedelta(weeks=1), color="tab:red", alpha=0.3, lw=0)
+        ax.axvspan(m, m + pd.Timedelta(weeks=1), color=ps.C["temperature"], alpha=0.3, lw=0)
     ax.set_title("Climate share of Bundestag sentences per sitting week; RKI heat weeks in red", fontsize=9, loc="left")
     ax.tick_params(labelsize=8)
     fig.tight_layout()

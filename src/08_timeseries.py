@@ -45,6 +45,9 @@ import yaml
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+import plot_style as ps  # noqa: E402
+
+ps.apply()
 
 ROOT = Path(__file__).resolve().parents[1]
 PANEL = ROOT / "data" / "processed" / "panel_monthly.csv"
@@ -173,8 +176,10 @@ def figure(p: pd.DataFrame) -> None:
               (f"{S['ts_disaster_measure']}_global", f"EM-DAT disasters, global ({S['ts_disaster_measure']})")]
     fig, axes = plt.subplots(len(series), 1, figsize=(9, 11), sharex=True)
     x = pd.to_datetime(p["month"])
+    colour = {"share": ps.C["bundestag"], "main_share": ps.C["bundestag_2"], "trends": ps.C["trends"],
+              "anomaly_global": ps.C["temperature"], "anomaly_de": ps.C["temperature_de"]}
     for ax, (c, title) in zip(axes, series):
-        ax.plot(x, p[c], lw=0.9)
+        ax.plot(x, p[c], lw=0.9, color=colour.get(c, ps.C["disasters"]), ls="--" if c == "anomaly_de" else "-")
         ax.set_title(title, fontsize=9, loc="left")
         ax.tick_params(labelsize=8)
     fig.tight_layout()
@@ -182,7 +187,7 @@ def figure(p: pd.DataFrame) -> None:
     plt.close(fig)
 
 
-COLORS = ["#257de0", "#f47230"]  # categorical slots 1-2 (validated palette), one per attention measure
+COLORS = [ps.C["bundestag"], ps.C["bundestag_2"]]  # one per attention measure (config/design.yaml)
 LABELS = {"trends": "Google Trends", "anomaly_global": "Temperature, global", "disasters_global": "Disasters, global",
           "anomaly_de": "Temperature, Germany", "disasters_de": "Disasters, Germany",
           "disasters_row": "Disasters, rest of world", "share": "(a) climate sentences",
@@ -198,20 +203,20 @@ def effects_figure(tests: pd.DataFrame) -> None:
                 r = tests[(tests["model"] == name) & (tests["y"] == y) & (tests["test"] == f"effect {c}")].iloc[0]
                 pos = i + (j - 0.5) * 0.3
                 ax.plot([r["ci_low"], r["ci_high"]], [pos, pos], color=COLORS[j], lw=2, solid_capstyle="round")
-                ax.plot(r["estimate"], pos, "o", ms=6, color=COLORS[j], mec="white", mew=1.5,
+                ax.plot(r["estimate"], pos, "o", ms=6, color=COLORS[j], mec=ps.L["surface"], mew=1.5,
                         label=LABELS[y] if i == 0 else None)
         ax.set_yticks(range(len(preds)), [LABELS[c] for c in preds], fontsize=8)
         ax.invert_yaxis()
-        ax.axvline(0, color="#999999", lw=1)
+        ax.axvline(0, color=ps.L["axis"], lw=1)
         ax.set_title(name, fontsize=9, loc="left")
         ax.tick_params(labelsize=8)
-        ax.grid(axis="x", color="#e5e5e5", lw=0.8)
+        ax.grid(axis="x", color=ps.L["grid"], lw=0.8)
         ax.set_axisbelow(True)
         for side in ("top", "right"):
             ax.spines[side].set_visible(False)
     axes[0].set_xlabel("standardized effect (sum of lags 0-3), 95 % CI", fontsize=8)
     axes[1].set_xlabel("standardized effect (sum of lags 0-3), 95 % CI", fontsize=8)
-    handles = [plt.Line2D([], [], color=c, marker="o", lw=2, ms=6, mec="white", mew=1.5) for c in COLORS]
+    handles = [plt.Line2D([], [], color=c, marker="o", lw=2, ms=6, mec=ps.L["surface"], mew=1.5) for c in COLORS]
     fig.legend(handles, [LABELS[y] for y in MEASURES.values()], loc="upper center", ncol=2, fontsize=8, frameon=False)
     fig.tight_layout(rect=(0, 0, 1, 0.92))
     fig.savefig(FIGURES / "08_effects.png", dpi=200)

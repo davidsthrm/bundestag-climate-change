@@ -13,23 +13,18 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import pandas as pd
+import plot_style as ps
+
+ps.apply()
 
 ROOT = Path(__file__).resolve().parents[1]
 TABLES = ROOT / "results" / "2_data_understanding" / "tables"
 FIGURES = ROOT / "results" / "2_data_understanding" / "figures"
 
-# Categorical slots in fixed order; text and grid in neutral inks.
-BLUE, ORANGE, AQUA, YELLOW = "#257de0", "#f47230", "#00b894", "#f2a600"
-TEXT, MUTED, GRID = "#191919", "#666666", "#e5e5e5"
-# English names as in the paper text; the font has no umlauts.
+# One colour per data concept (config/design.yaml); text and grid in the neutral inks.
+TEXT, MUTED, GRID = ps.L["ink"], ps.L["ink_2"], ps.L["grid"]
+# English names as in the paper text.
 NAMES = {"GRÜNE": "Greens", "DIE LINKE": "Die Linke"}
-
-plt.rcParams.update({
-    "font.family": "serif", "font.serif": ["cmr10"], "mathtext.fontset": "cm",
-    "axes.formatter.use_mathtext": True, "font.size": 8,
-    "axes.edgecolor": MUTED, "axes.labelcolor": TEXT, "xtick.color": MUTED, "ytick.color": MUTED,
-    "axes.spines.top": False, "axes.spines.right": False,
-})
 
 
 def attention_and_drivers(m: pd.DataFrame) -> None:
@@ -37,19 +32,20 @@ def attention_and_drivers(m: pd.DataFrame) -> None:
     m = m.assign(date=pd.to_datetime(m["month"]))
     fig, axes = plt.subplots(3, 1, figsize=(6.3, 4.6), sharex=True)
     panels = [
-        (axes[0], [("share", "share_12m", BLUE, None)], 100,
+        (axes[0], [("share", "share_12m", ps.C["bundestag"], None)], 100,
          "Climate-relevant sentences (%)"),
-        (axes[1], [("Klimawandel", "Klimawandel_12m", ORANGE, None)], 1,
+        (axes[1], [("Klimawandel", "Klimawandel_12m", ps.C["trends"], None)], 1,
          "Google Trends, search term Klimawandel (index 0 to 100)"),
-        (axes[2], [(None, "anomaly_de_12m", YELLOW, ("Germany", 5)),
-                   (None, "anomaly_global_12m", AQUA, ("global", -5))], 1,
-         r"Temperature anomaly against 1991 to 2020 ($^\circ$C), 12-month mean"),
+        (axes[2], [(None, "anomaly_de_12m", ps.C["temperature_de"], ("Germany", 5)),
+                   (None, "anomaly_global_12m", ps.C["temperature"], ("global", -5))], 1,
+         "Temperature anomaly against 1991 to 2020 (°C), 12-month mean"),
     ]
     for ax, series, scale, title in panels:
         for raw, smooth, color, label in series:
             if raw:  # monthly German anomalies swing by several degrees: 12-month mean only
                 ax.plot(m["date"], m[raw] * scale, color=color, lw=0.6, alpha=0.35)
-            ax.plot(m["date"], m[smooth] * scale, color=color, lw=1.6)
+            ax.plot(m["date"], m[smooth] * scale, color=color, lw=1.6,
+                    ls="--" if smooth == "anomaly_de_12m" else "-")  # Germany dashed, as in every figure
             if label:
                 last = m.dropna(subset=[smooth]).iloc[-1]
                 ax.annotate(label[0], (last["date"], last[smooth] * scale), xytext=(4, label[1]),
@@ -74,7 +70,7 @@ def climate_share_by_party(p: pd.DataFrame) -> None:
     p = p.assign(share=p["climate"] / p["sentences"]).sort_values("share")  # unrounded
     p["party"] = p["party"].replace(NAMES)
     fig, ax = plt.subplots(figsize=(4.2, 1.9))
-    ax.barh(p["party"], p["share"] * 100, color=BLUE, height=0.62)
+    ax.barh(p["party"], p["share"] * 100, color=ps.C["bundestag"], height=0.62)
     for y, v in enumerate(p["share"] * 100):
         ax.text(v + 0.03, y, f"{v:.2f} %", va="center", fontsize=7.5, color=TEXT)
     ax.set_xlim(0, (p["share"].max() * 100) * 1.18)

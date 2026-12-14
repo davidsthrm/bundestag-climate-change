@@ -1,0 +1,59 @@
+# Design system "Streifen" for every visual: result figures, slides, viz app, web page.
+# One colour per data concept, the same on every surface. Figures read this file via src/plot_style.py;
+# viz/src/styles/global.css and web/static/style.css carry the same values; the talk deck takes them in its front matter.
+# Palette checked for colour-vision deficiency (light: all pairs pass; amber is below 3:1 on white,
+# so amber lines always get a direct label). Warming stripes after Ed Hawkins (CC BY 4.0).
+
+font:
+  sans: ["IBM Plex Sans", "Helvetica Neue", "Arial", "DejaVu Sans"]
+  mono: ["IBM Plex Mono", "Menlo", "DejaVu Sans Mono"]
+  sizes: {caption: 8, label: 9, title: 11}   # pt in figures
+radius: 4
+
+light:
+  page: "#ffffff"
+  surface: "#ffffff"
+  surface_2: "#f4f4f4"
+  ink: "#111111"
+  ink_2: "#5c5c5c"
+  muted: "#8a8a8a"
+  grid: "#e6e6e6"
+  axis: "#bdbdbd"
+  slide_dark: "#111111"   # title slides
+dark:
+  page: "#111111"
+  surface: "#1a1a1a"
+  surface_2: "#242424"
+  ink: "#f2f2f2"
+  ink_2: "#a8a8a8"
+  muted: "#7a7a7a"
+  grid: "#2c2c2c"
+  axis: "#474747"
+
+# data concepts (light / dark)
+series:
+  bundestag:   ["#5b4bc4", "#8f80ec"]   # attention measure (a), climate sentences
+  bundestag_2: ["#2e2370", "#c4bbf6"]   # attention measure (b), main-topic speeches
+  trends:      ["#d99a00", "#c9910c"]   # Google Trends
+  temperature: ["#d7301f", "#e8503a"]   # temperature, global
+  temperature_de: ["#8f1d12", "#f29a8a"] # temperature, Germany (also drawn dashed)
+  disasters:   ["#1b9e77", "#24a882"]   # EM-DAT disasters
+stance:
+  pro: ["#2166ac", "#5b9bd5"]
+  neutral: ["#d9d9d9", "#555555"]
+  contra: ["#b2182b", "#e0505a"]
+party:
+  CDU/CSU: "#3a3a3a"
+  SPD: "#d7262e"
+  GRÜNE: "#2e9e3e"
+  FDP: "#c9a000"
+  DIE LINKE: "#b8296d"
+  AfD: "#0a8fd0"
+  BSW: "#792d8a"
+  fraktionslos: "#8a8a8a"
+
+# warming stripes, cold to warm; scale fixed to the global anomaly range of the panel
+stripes:
+  colors: ["#08306b", "#08519c", "#2171b5", "#4292c6", "#6baed6", "#9ecae1", "#c6dbef", "#deebf7",
+           "#fee0d2", "#fcbba1", "#fc9272", "#fb6a4a", "#ef3b2c", "#cb181d", "#a50f15", "#67000d"]
+  range: [-0.45, 0.75]   # °C, global anomaly (GISTEMP, as in the panel)
