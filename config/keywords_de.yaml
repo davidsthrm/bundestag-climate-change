@@ -110,3 +110,28 @@ left_out:          # ambiguous terms left out of core on purpose (PR #28 review)
   - emittier
   - bepreisung
   - transformationsfonds
+pro_markers:       # stance lexicon baseline only (#9): phrases supporting climate action, chosen from the
+                   # stance guidelines (annotation/README.md); counts looked at on the train split only
+  - mehr klimaschutz
+  - mehr tempo
+  - ambitio          # ambitioniert, Ambition
+  - ehrgeizig
+  - klimakrise
+  - erderhitzung
+  - klimaneutral
+  - 1,5-grad
+  - 1,5 grad
+party_words:       # party-shortcut check of the TF-IDF model only (#9), never an input
+  - afd
+  - alternative für deutschland
+  - cdu
+  - csu
+  - union            # also "Europäische Union": a flag, not proof
+  - spd
+  - sozialdemokrat
+  - grüne
+  - bündnis 90
+  - linke
+  - fdp
+  - freie demokraten
+  - liberal

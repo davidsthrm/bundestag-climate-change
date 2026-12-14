@@ -1,0 +1,61 @@
+label,rank,kind,feature,coef,party_word
+contra,1,word,ihrem,0.3864,False
+contra,2,word,ihrer,0.3351,False
+contra,3,word,keinen,0.3084,False
+contra,4,word,sie haben,0.2894,False
+contra,5,word,bürger,0.2768,False
+contra,6,word,gas,0.2688,False
+contra,7,word,um die,0.261,False
+contra,8,word,sie,0.2545,False
+contra,9,word,gehen,0.2475,False
+contra,10,word,steuer,0.247,False
+contra,11,word,ihre,0.2454,False
+contra,12,word,ist auch,0.2397,False
+contra,13,word,sich,0.2338,False
+contra,14,word,co,0.2332,False
+contra,15,word,von,0.2325,False
+contra,16,word,in ihrem,0.2307,False
+contra,17,word,und für,0.225,False
+contra,18,word,und nicht,0.2176,False
+contra,19,word,ihren,0.217,False
+contra,20,word,klar,0.2163,False
+neutral,1,word,über,0.2565,False
+neutral,2,word,schon,0.2521,False
+neutral,3,word,sich die,0.2515,False
+neutral,4,word,regierung,0.2346,False
+neutral,5,word,sehen,0.2311,False
+neutral,6,word,ja,0.231,False
+neutral,7,word,energie,0.225,False
+neutral,8,word,ich,0.2118,False
+neutral,9,word,milliarden,0.2118,False
+neutral,10,word,für die,0.208,False
+neutral,11,word,folgen,0.2015,False
+neutral,12,word,haushalt,0.2008,False
+neutral,13,word,bei dem,0.1986,False
+neutral,14,word,ergebnis,0.1958,False
+neutral,15,word,einigen,0.1936,False
+neutral,16,word,ende der,0.188,False
+neutral,17,word,anderen,0.1864,False
+neutral,18,word,gestellt,0.1839,False
+neutral,19,word,danke,0.1832,False
+neutral,20,word,deutschen,0.1795,False
+pro,1,word,wir,0.2788,False
+pro,2,word,es,0.2214,False
+pro,3,word,hat,0.1998,False
+pro,4,word,ist die,0.195,False
+pro,5,word,bei der,0.1939,False
+pro,6,word,wo,0.1914,False
+pro,7,word,muss,0.1902,False
+pro,8,word,eine,0.181,False
+pro,9,word,uns,0.1755,False
+pro,10,word,mich,0.1751,False
+pro,11,word,brauchen,0.1566,False
+pro,12,word,klimaschutz,0.1561,False
+pro,13,word,für den,0.1517,False
+pro,14,word,ganz,0.1485,False
+pro,15,word,ist eine,0.1476,False
+pro,16,word,beispiel,0.1387,False
+pro,17,word,zum beispiel,0.1387,False
+pro,18,word,aufgabe,0.1382,False
+pro,19,word,deswegen,0.1374,False
+pro,20,word,viel,0.1367,False

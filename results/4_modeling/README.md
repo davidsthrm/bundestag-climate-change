@@ -8,3 +8,8 @@ script prefix (e.g. `02_precision_by_period.csv`).
 ## Key numbers for the paper
 | Value | Meaning | Produced by script | Commit |
 |---|---|---|---|
+| 0.270 / 0.360 | test-split macro-F1 (100 gold windows), lexicon / TF-IDF | `src/03b_stance_baseline.py` (`03b_f1_test.csv`) | this PR (#9) |
+| 0.278 / 0.414 / 0.118 | lexicon F1 per class pro / neutral / contra (test: 61 / 23 / 16 windows) | `src/03b_stance_baseline.py` (`03b_f1_test.csv`) | this PR (#9) |
+| 0.733 / 0.125 / 0.222 | TF-IDF F1 per class pro / neutral / contra | `src/03b_stance_baseline.py` (`03b_f1_test.csv`) | this PR (#9) |
+| 0 of 60 | party words among the top 20 TF-IDF coefficients per class | `src/03b_stance_baseline.py` (`03b_tfidf_top_features.csv`) | this PR (#9) |
+| 0.360 | TF-IDF test macro-F1 with the party words removed from the text (same per-class F1 as without) | `src/03b_stance_baseline.py` (`tfidf_masked` in `03b_f1_test.csv`) | this PR (#9) |

@@ -65,6 +65,12 @@ Agreed thresholds and criteria: [decisions.md](decisions.md). Values: `config/se
   [annotation/README.md](../../annotation/README.md#agreement-and-adjudication-7).
 - Three methods on the same task: lexicon + TF-IDF baseline (#9), sentence embeddings +
   classifier (#10), LLM zero-/few-shot (#11).
+- Method 1 (#9, `src/03b_stance_baseline.py`): lexicon = contra if the window has a `sceptic_markers`
+  term, else pro if it has a `pro_markers` term, else neutral (`config/keywords_de.yaml`); TF-IDF (word
+  1–2-grams + char 3–5-grams) + logistic regression with balanced class weights, fit on the 100 train
+  windows only, settings fixed in advance (`stance_tfidf`), nothing tuned. Party is not an input; two
+  shortcut checks: top coefficients per class flagged for party words (`03b_tfidf_top_features.csv`),
+  and the same model refit with the party words removed from the text (`tfidf_masked` in `03b_f1_test.csv`).
 - Evaluation: macro-F1 on the test split with bootstrap confidence intervals, compared with the
   lexicon baseline; error analysis for all three methods (#13). The gold sample is balanced by
   party, so macro-F1 is reported twice: unweighted on the sample, and weighted with the window
