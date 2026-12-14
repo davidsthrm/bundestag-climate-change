@@ -9,6 +9,13 @@ script prefix (e.g. `02_precision_by_period.csv`).
 ## Key numbers for the paper
 | Value | Meaning | Produced by script | Commit |
 |---|---|---|---|
+| 5 of 12 / 4 of 12 | robustness variants in which the H1 rule holds, share / main_share: the four with the Apr 2022 Trends spike handled (`no_spike_months` and three interpolated) for both, plus `disasters_deaths` for share | `src/09_robustness.py` (`09_robustness.csv`) | this PR (#14) |
+| 0.47 [0.38, 0.55] / 0.33 [0.22, 0.44] | Trends effect with the Apr 2022 spike interpolated, share / main_share (main model: 0.44 [−0.06, 0.94] / 0.25 [−0.16, 0.65]) | `src/09_robustness.py` (`spike_interpolated`) | this PR (#14) |
+| 0.12 [−0.12, 0.35] | Trends effect with the topic "Klima" instead of the search term, share; H1 fails | `src/09_robustness.py` (`trends_klima`) | this PR (#14) |
+| 6 of 12 / 0 of 12 | robustness variants in which the H2 rule holds, share / main_share; it fails in every variant with the spike handled | `src/09_robustness.py` (`09_robustness.csv`) | this PR (#14) |
+| 0.24 [−0.03, 0.50] | temperature DE − global with the spike interpolated, share (main model: 0.38 [0.12, 0.64]) | `src/09_robustness.py` (`spike_interpolated`) | this PR (#14) |
+| 0.21 | correlation of the detrended German and global temperature anomalies (273 months) | `src/09_robustness.py` (`09_temperature_correlation.csv`) | this PR (#14) |
+| not supported / not supported | H1 / H2 under the agreed rule (supported only if the result holds in all robustness checks) | `src/09_robustness.py` | this PR (#14) |
 | 0.757 [0.64, 0.87] / 0.722 [0.59, 0.83] / 0.393 [0.28, 0.51] / 0.255 [0.16, 0.35] | test macro-F1, weighted, 95 % bootstrap CI: LLM / embeddings / TF-IDF / lexicon (unweighted 0.797 / 0.712 / 0.360 / 0.270) | `src/03d_stance_evaluation.py` (`03d_scores.csv`) | this PR (#13) |
 | 0.897 / 0.494 / 0.880 [0.70, 1.00] | LLM F1 pro / neutral / contra, weighted; neutral recall 0.33 (13 of 23 neutral windows labelled pro); contra rests on 16 test windows | `src/03d_stance_evaluation.py` (`03d_scores.csv`, `03d_confusion.csv`) | this PR (#13) |
 | 0.878 / 0.657 / 0.631 [0.37, 0.85] | embeddings F1 pro / neutral / contra, weighted | `src/03d_stance_evaluation.py` (`03d_scores.csv`) | this PR (#13) |
@@ -17,6 +24,5 @@ script prefix (e.g. `02_precision_by_period.csv`).
 | 8 of 16 / 24 of 50 / 11 of 41 / 5 + 5 of 24 | main error category per method: LLM `mention_only` (climate only mentioned, read as pro), lexicon `implicit` (sampled 50 of 66 errors), TF-IDF `mention_only`, embeddings `criticism_direction` and `mention_only`; categories drafted by Claude, spot-checked by an author (annotation/README.md) | `src/03d_stance_evaluation.py --summarise` (`03d_error_categories.csv`) | this PR (#13) |
 | 13 of 16 / 51 of 66 / 21 of 41 / 8 of 24 | largest error cell per method: LLM neutral → pro, lexicon pro → neutral, TF-IDF neutral → pro, embeddings pro → neutral | `src/03d_stance_evaluation.py` (`03d_confusion.csv`) | this PR (#13) |
 
-Robustness numbers of `src/09_robustness.py` (H1 and H2 per variant, with and without the Apr 2022
-Trends spike) follow from the re-run on the data snapshot (PR #42 review, point 3). `trends_klima` fails for real
+Robustness numbers come from a re-run on the data snapshot (PR #42 review, point 3). `trends_klima` fails for real
 (also with log values and with data from Nov 2016 only, PR #42 review); it stays in the table with that note.
