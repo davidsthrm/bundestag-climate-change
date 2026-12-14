@@ -30,6 +30,10 @@ script prefix (e.g. `02_precision_by_period.csv`).
 | V = 0.50, p < 0.001 | H3, party x label (LLM): Cramér's V, permutation test over 19,709 speeches | `src/10_stance_groups.py` (`10_stance_tests.csv`) | this PR (H3) |
 | 75.4 % [73.9, 76.8] | contra share of AfD windows (95 % cluster-bootstrap CI over speeches); other parliamentary groups 1.1–5.4 % (GRÜNE lowest, CDU/CSU and FDP highest); pro 80–92 % | `src/10_stance_groups.py` (`10_stance_shares.csv`) | this PR (H3) |
 | V = 0.25, p < 0.001 | H3, government vs. opposition, all parties; contra 2.7 % vs. 17.7 % | `src/10_stance_groups.py` (`10_stance_tests.csv`) | this PR (H3) |
+| 0.11 [−0.05, 0.27] / 0.03 [−0.09, 0.16] / −0.06 [−0.23, 0.11] | H1b, all parties, monthly, LLM: effect of Trends / global temperature / global disasters on the pro share (standardized, sum of lags 0–3, 95 % CI; 224 months); H1 pattern does not hold | `src/08c_h1b_tone.py` (`08c_h1b_tests.csv`) | this PR (H1b) |
+| 0.15 [−0.06, 0.36] / 0.10 [−0.04, 0.24] / −0.02 [−0.25, 0.21] | H1b check with embeddings labels: same effects, same verdict | `src/08c_h1b_tone.py` (`08c_h1b_tests.csv`) | this PR (H1b) |
+| 0 of 18 | significant effects in the six party models (quarterly, lags 0–1); closest: AfD Trends 0.20 [−0.00, 0.39], p = 0.051 | `src/08c_h1b_tone.py` (`08c_h1b_tests.csv`) | this PR (H1b) |
+| 0.85 / 0.75 | pro share of all LLM-labelled windows before / from Oct 2017 (19th Bundestag); within CDU/CSU, SPD, GRÜNE, FDP, DIE LINKE it changes by about 0.03 at most (FDP 0.033), the AfD (15 % of the windows from Oct 2017) has 0.13, so the drop is the change in party composition | `src/08c_h1b_tone.py` (`08c_pro_share_periods.csv`) | this PR (H1b) |
 | V = 0.046, p = 0.020 | H3, government vs. opposition within CDU/CSU, FDP, GRÜNE, SPD (side permuted within party); largest gap CDU/CSU: contra 4.0 % in government vs. 10.3 % in opposition | `src/10_stance_groups.py` (`10_stance_tests.csv`, `10_stance_shares.csv`) | this PR (H3) |
 
 Time-series numbers come from a re-run on the data snapshot (PR #42 review, point 3). Effects are

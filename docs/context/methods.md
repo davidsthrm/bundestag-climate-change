@@ -142,3 +142,13 @@ Agreed thresholds and criteria: [decisions.md](decisions.md). Values: `config/se
   H2 rule: German temperature effect positive and significant and larger than the global one, with a
   significant Wald difference (PR #42). Stance with the
   second-best method follows with H3.
+- H1b, tone over time (exploratory, `src/08c_h1b_tone.py`): the H1 model with the pro share of the
+  stance windows as outcome (pro / labelled windows per month). LLM labels are the main result, the
+  embeddings labels a check (`h1b_methods`). Months with fewer than 10 labelled windows have no value
+  (`h1b_min_windows`). Within parties quarterly, because party-months are sparse (median 15–41
+  windows): counts summed, Trends and temperature averaged, disaster events summed before log(1 + x),
+  calendar-quarter dummies, lags 0–1 quarters (0–5 months, about the horizon of the monthly lags
+  0–3), Newey-West 3 (rule of thumb 0.75 · T^(1/3) for T ≈ 90 quarters) (`h1b_*`). Reported: effects with CIs and
+  whether the H1 pattern holds; no "supported" claim. Descriptive: pooled pro share per group before /
+  from Oct 2017 (`h1b_period_split`, AfD enters). The panel gets the stance counts from
+  `src/06_merge.py` (`panel_stance_methods`).

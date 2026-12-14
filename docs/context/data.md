@@ -239,4 +239,8 @@ Columns below were read from the real files on 11 Nov 2026, unless marked otherw
   (2022-04, 2023-04); both in `config/settings.yaml`.
 - Months without sittings (28 in `all`) and party-months without a speech have empty counts and shares,
   not 0. Sparse groups: AfD 98 months, BSW 15, FDP 189, the others 245.
-- Values are written unrounded. `07_monthly.csv` is built from group `all`. No stance columns yet (#33).
+- Stance per method in `panel_stance_methods` (llm, embeddings; only if its prediction file exists):
+  `<method>_windows` (windows with a valid label), `<method>_pro`, `_neutral`, `_contra`, and
+  `<method>_pro_share` = pro / windows; windows count in the month and group of their speech, empty
+  where a month or group has no window (H1b).
+- Values are written unrounded. `07_monthly.csv` is built from group `all`.

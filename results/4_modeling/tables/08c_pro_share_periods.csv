@@ -1,0 +1,29 @@
+method,group,period,windows,pro_share,share_of_windows
+llm,AfD,before 2017-10,0.0,,0.0
+llm,AfD,from 2017-10,3728.0,0.1255,0.1457
+llm,CDU/CSU,before 2017-10,5080.0,0.8037,0.3081
+llm,CDU/CSU,from 2017-10,5969.0,0.7981,0.2333
+llm,DIE LINKE,before 2017-10,1982.0,0.8421,0.1202
+llm,DIE LINKE,from 2017-10,2178.0,0.8719,0.0851
+llm,FDP,before 2017-10,1383.0,0.7809,0.0839
+llm,FDP,from 2017-10,2032.0,0.8135,0.0794
+llm,GRÜNE,before 2017-10,3651.0,0.9162,0.2214
+llm,GRÜNE,from 2017-10,5562.0,0.9216,0.2174
+llm,SPD,before 2017-10,4389.0,0.8649,0.2662
+llm,SPD,from 2017-10,5904.0,0.8708,0.2307
+llm,all,before 2017-10,16490.0,0.8477,1.0
+llm,all,from 2017-10,25590.0,0.749,1.0
+embeddings,AfD,before 2017-10,0.0,,0.0
+embeddings,AfD,from 2017-10,3729.0,0.0501,0.1457
+embeddings,CDU/CSU,before 2017-10,5080.0,0.6787,0.3081
+embeddings,CDU/CSU,from 2017-10,5969.0,0.6019,0.2332
+embeddings,DIE LINKE,before 2017-10,1982.0,0.5484,0.1202
+embeddings,DIE LINKE,from 2017-10,2178.0,0.5859,0.0851
+embeddings,FDP,before 2017-10,1383.0,0.5127,0.0839
+embeddings,FDP,from 2017-10,2032.0,0.5822,0.0794
+embeddings,GRÜNE,before 2017-10,3651.0,0.6138,0.2214
+embeddings,GRÜNE,from 2017-10,5562.0,0.6969,0.2173
+embeddings,SPD,before 2017-10,4389.0,0.7015,0.2662
+embeddings,SPD,from 2017-10,5904.0,0.7583,0.2307
+embeddings,all,before 2017-10,16490.0,0.6409,1.0
+embeddings,all,from 2017-10,25591.0,0.5731,1.0
