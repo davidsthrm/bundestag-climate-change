@@ -1,9 +1,65 @@
-# Bundestag & Climate Change (2004–today)
+<!-- warming stripes: add after feat/design-streifen merges -->
 
-Student project for a university NLP module.
+# Heat without debate? Climate change in the German Bundestag, 2004–2026
 
-Project page: https://davidsthrm.github.io/bundestag-climate-change/ (climate explorer, board, results).
-Local hub with the speech explorer: `python web/server.py`; details in [docs/context/dashboard.md](docs/context/dashboard.md).
+**Does the Bundestag follow the climate or the headlines?**
+
+We read every sentence of every Bundestag speech from January 2004 to September 2026 (5.14 million),
+find the ones about climate and label the tone of each passage as pro climate action, neutral or
+contra. Month by month, we set this against the physical climate signal (temperature, climate
+disasters) and against public attention (Google searches). Student project for a university NLP
+module, team of two; the paper is handed in separately. This repository holds the code, the
+configuration, the annotated gold set and every result table and figure.
+
+Project page with an interactive climate explorer: https://davidsthrm.github.io/bundestag-climate-change/
+
+## Results
+Verdicts under the rules fixed before the analysis (see [Hypotheses](#hypotheses)). The numbers
+behind each line, with confidence intervals and the script that produced them, are in the README of
+the results phase linked in the last column.
+
+| Question | Result | Numbers |
+|---|---|---|
+| Relevance filter | 64,891 climate-relevant sentences (1.26 % of 5.14 M); precision 98.6 %, estimated recall 96.6 % | [3_data_preparation](results/3_data_preparation/README.md) |
+| Stance gold set | 200 windows, two annotators, Cohen's κ 0.683 (criterion ≥ 0.6 met) | [3_data_preparation](results/3_data_preparation/README.md) |
+| Stance methods | LLM macro-F1 0.757, embeddings 0.722, TF-IDF 0.393, lexicon 0.255 (weighted, test split of 100); LLM and embeddings meet the criteria | [5_evaluation](results/5_evaluation/README.md) |
+| H1: public attention or physical signal? | not supported: the Trends effect is positive but not significant in the main model, and the rule holds in only 5 (share) and 4 (main topic) of 12 robustness variants | [4_modeling](results/4_modeling/README.md), [5_evaluation](results/5_evaluation/README.md) |
+| H2: local or distant signals? | not supported: the German temperature effect beats the global one in the main model, but not once the April 2022 Trends spike is handled | [4_modeling](results/4_modeling/README.md), [5_evaluation](results/5_evaluation/README.md) |
+| H1b: does the tone follow? (exploratory) | no significant effect, overall or within a party; the pro share falls from 0.85 to 0.75 after October 2017 because the AfD entered, not because parties changed | [4_modeling](results/4_modeling/README.md) |
+| H3: do parties differ in stance? | yes, strongly (Cramér's V 0.50); government vs. opposition within the same party differs slightly (V 0.046) | [4_modeling](results/4_modeling/README.md) |
+
+![Monthly series from 2004 to 2026: share of Bundestag sentences about climate and of speeches with climate as main topic, Google searches for Klimawandel, the global and German temperature anomaly and global climate-related disasters.](results/4_modeling/figures/08_series.png)
+
+The climate share of speeches comes in waves, with peaks in 2007, 2019 and 2023 and its highest year
+in 2025. Temperature rises too, so the models first remove the long-term trend and the seasons, then
+test which signal the remaining month-to-month movement follows.
+
+![Standardized effects of Google Trends, temperature and disasters on the climate share of speeches, with 95 % confidence intervals, for H1 and H2.](results/4_modeling/figures/08_effects.png)
+
+![Macro-F1 and F1 per class of the four stance methods on the gold test split, with bootstrap confidence intervals and the success criteria as lines.](results/5_evaluation/figures/03d_f1.png)
+
+The LLM and the sentence embeddings meet the stance criteria, and their confidence intervals overlap.
+H1b and H3 use the LLM labels of all 42,081 windows.
+
+![Share of pro, neutral and contra windows per party, one panel per stance method.](results/4_modeling/figures/10_stance_party.png)
+
+![Share of pro windows over time: all parties monthly from 2004, the six parliamentary groups quarterly.](results/4_modeling/figures/08c_pro_share.png)
+
+**Answer:** neither, in a way that holds up. Climate talk moves more with Google searches than with
+temperature, but not significantly and not through the robustness checks. The tone depends on who sits in parliament:
+the parties differ strongly (Cramér's V 0.50), and the pro share fell from 0.85 to 0.75 when the AfD
+came in in 2017.
+
+## Repository layout
+| Folder | Content |
+|---|---|
+| `src/` | the pipeline, one script per step, numbered in run order (see [Reproduce](#reproduce)) |
+| `config/` | all settings: time window, keywords, thresholds, source URLs, government dates, party overrides |
+| `annotation/` | relevance checks, stance guidelines, the gold set of both annotators and the final labels |
+| `results/` | tables and figures by CRISP-DM phase, each with a README of key numbers; generated by code, never edited by hand |
+| `docs/context/` | data schemas, methods, agreed decisions, future work |
+| `viz/`, `web/` | the project page (GitHub Pages) |
+| `data/` | not in git: raw downloads and intermediate files, created locally by the pipeline |
 
 ## Research question
 Does the Bundestag's attention to climate change follow the **physical climate signal** or
@@ -55,7 +111,23 @@ government and opposition. Tested with three methods: lexicon + TF-IDF, embeddin
 - **H2:** same model with German vs. global predictors.
 - H1 / H2 count as supported only if the result holds in the robustness checks.
 
-## Pipeline
+## Reproduce
+Raw data is **not** in git: each person runs the download script locally. All URLs are in
+`config/sources.yaml`. Every download is logged with URL, access time and SHA-256 in
+`data/raw/MANIFEST.csv`. Google Trends and EM-DAT are exported by hand (below); the EM-DAT licence
+forbids redistribution.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+Then run the scripts in the order of the table; each one names its inputs and outputs in its docstring.
+The embedding step runs on a GPU or Apple Silicon (about 4 h for all windows on an M4 Pro). The LLM step
+needs an OpenAI-compatible server with gpt-oss-120b; its address goes into the uncommitted `.env` as
+`LLM_BASE_URL`, see `src/03c_stance_llm.py`.
+
 | Step | Script | Output |
 |------|--------|--------|
 | 0 | `src/00_download.py`    | raw data into `data/raw/` (+ MANIFEST.csv) |
@@ -80,7 +152,7 @@ government and opposition. Tested with three methods: lexicon + TF-IDF, embeddin
 | 9 | `src/09_robustness.py`  | robustness variants of H1 and H2 (`results/5_evaluation/`) |
 | 10 | `src/10_stance_groups.py` | H3: stance by party and by government vs. opposition (`results/4_modeling/`) |
 
-## Data sources
+### Data sources
 | Data | Source | Coverage | How we get it |
 |------|--------|----------|---------------|
 | Plenary speeches WP15–20 | PoliCorp-GermaParl2-PLUS, Zenodo [10.5281/zenodo.21295610](https://doi.org/10.5281/zenodo.21295610), CC BY 4.0 | 1949 – 18 Mar 2025, sentence-level, with party | `src/00_download.py policorp` |
@@ -91,21 +163,6 @@ government and opposition. Tested with three methods: lexicon + TF-IDF, embeddin
 | Public attention | Google Trends, region DE | 2004 – today, monthly | manual CSV export (below) |
 | Climate disasters | EM-DAT (CRED, UCLouvain), free for academic use after registration, no redistribution | 2000 – today (our export), one row per event and country | manual export (below) |
 | Heat-related deaths Germany | RKI weekly report on heat-related mortality (model estimate); before 2016 Winklmayr et al. 2022 ([10.3238/arztebl.m2022.0202](https://doi.org/10.3238/arztebl.m2022.0202)), eTable in `config/heat_deaths_paper.yaml` | weekly 2016 – today (summer weeks 15–40); yearly 2004–2021 from the paper (which covers 1992–2021) | `src/00_download.py rki` |
-
-All URLs are in `config/sources.yaml`. Raw data is **not** in git: each person runs the
-download script locally. Every download is logged with URL, access time and SHA-256 in
-`data/raw/MANIFEST.csv` (use it for the data section of the paper).
-
-```bash
-python src/00_download.py            # all scripted sources (~900 MB, mostly PoliCorp)
-python src/01a_wp21_to_policorp.py   # -> data/interim/wp21_policorp.json (--validate: compare with PoliCorp)
-python src/01_speeches.py            # -> data/interim/sentences.parquet
-python src/04_temperature.py         # -> data/processed/temperature_monthly.csv
-python src/04b_disasters.py          # -> data/processed/disasters_monthly.csv
-python src/04c_heat_mortality.py     # -> data/processed/heat_mortality_monthly.csv + _yearly.csv
-python src/05_trends.py              # -> data/processed/trends_monthly.csv
-python src/06_merge.py               # -> data/processed/panel_monthly.csv (needs 02, 04, 04b, 04c, 05)
-```
 
 ### Google Trends export (manual)
 Google Trends has no official API and scrapers get rate-limited, so we export by hand.
@@ -149,7 +206,7 @@ all countries (`global`). An event that hits Germany and other countries is a Ge
 in `de` (German deaths / affected) and in `global`, not in `row`. The licence forbids redistribution: never commit
 the export or share it outside the team.
 
-### Units of analysis
+## Units of analysis
 | Measure | Unit | Setting |
 |---|---|---|
 | Attention (a): mentions | sentence; share of climate-relevant sentences among all sentences per month | `attention_unit` |
@@ -159,7 +216,7 @@ the export or share it outside the team.
 Single sentences are too short for stance (many need the previous sentence to be labelled);
 ± 1 sentence was too little context. Interjections are not part of any unit.
 
-### Known caveats
+## Known caveats
 - PoliCorp transcripts are split into **sentences**, not paragraphs (`text_raw` = list of sentences
   with `type` speech / interjection / call to order). Interjections must be filtered out.
 - PoliCorp ends with the 20th Bundestag (last session 18 Mar 2025); WP21 comes from the Bundestag XML,
@@ -196,18 +253,25 @@ Single sentences are too short for stance (many need the previous sentence to be
   week fall into the following week, so monthly sums split heatwaves at month ends. Before 2016 only
   yearly values from an earlier model version exist (2016–2021: up to 500 deaths apart).
 
-## Setup
-```bash
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-```
+## Paper and talk
+The paper (8–10 pages, English, structured by CRISP-DM) is written in a separate private repository and
+handed in on its own. The talk is in German. Methods and decisions behind every number are documented in
+[docs/context/methods.md](docs/context/methods.md) and [docs/context/decisions.md](docs/context/decisions.md).
 
-## Paper
-The paper is in a separate private repository, `bundestag-climate-change-paper`, and is edited in Overleaf
-with its GitHub sync. It is not part of this repository; for a local copy, clone it next to this one.
+## Use of AI tools
+Claude Code was used as a coding assistant under the rules in [CLAUDE.md](CLAUDE.md): it proposes
+changes, the team reviews and merges them. In the relevance check it labelled the sample independently
+next to a team member (κ 0.72), and it drafted the error categories of the stance evaluation, which a
+team member spot-checked; both are marked in `annotation/README.md`. The two team members labelled
+the stance gold set. The paper's declaration covers the rest.
 
-## Workflow
-- `main` stays runnable. Work on a branch per task (`feat/trends-download`), merge via pull request.
-- Tasks live in GitHub Issues; assign yourself before starting.
-- Config (time window, keywords) lives in `config/`, not hard-coded in scripts.
+## How we worked
+- One branch per task, merged into `main` through a pull request that the other team member reviews.
+- Tasks are GitHub issues; a choice counts as agreed once both of us agreed in an issue or pull request
+  ([decisions.md](docs/context/decisions.md)).
+- Settings live in `config/`, not in the scripts; results are generated by code.
+
+## Future work
+Planned after the exam, collected in issue #51 and [docs/context/extensions.md](docs/context/extensions.md):
+the speech analyzer for single plenary protocols, an updated interface, and refinements of the stance
+methods (the LLM's weak neutral class, a larger and more balanced test split).
