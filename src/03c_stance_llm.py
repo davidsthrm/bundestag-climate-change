@@ -3,8 +3,9 @@
 The model gets the stance guidelines of annotation/README.md (section "Stance guidelines", the single
 source) as system prompt and one window as user message, and answers pro, neutral or contra.
 It is called through an OpenAI-compatible chat API (vLLM, Ollama, llama.cpp server), so the model runs
-locally on the NVIDIA DGX Spark (gpt-oss-120b on vLLM); address and model name in config/settings.yaml
-(llm_*). Greedy decoding (temperature 0, fixed seed). The model may reason first; only the final answer
+on our own hardware (gpt-oss-120b on vLLM, RTX 6000 server; tested on a DGX Spark too); model name and
+settings in config/settings.yaml (llm_*). The server address is not in git (the repository is public):
+set it in the environment variable LLM_BASE_URL. Greedy decoding (temperature 0, fixed seed). The model may reason first; only the final answer
 is parsed. If the token budget runs out, the request is repeated once with twice the budget; a window
 still without a valid label gets an empty label (an error in the evaluation).
 Few-shot (examples only from the training split) follows once #7 has the split.
@@ -18,6 +19,7 @@ The prediction file is appended to and windows already in it are skipped, so a r
 resumed, and a --gold run is reused by the full run. A changed prompt or model needs a new file
 (delete llm.csv by hand); the script refuses to mix prompt versions.
 
+export LLM_BASE_URL=http://<server>:8000/v1    # once per shell
 python src/03c_stance_llm.py --gold            # the 200 gold-set windows
 python src/03c_stance_llm.py --gold --limit 5  # quick test
 python src/03c_stance_llm.py                   # all windows
@@ -26,6 +28,7 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import os
 import re
 import subprocess
 import sys
@@ -45,6 +48,7 @@ GUIDE = ROOT / "annotation" / "README.md"
 OUT = ROOT / "data" / "processed" / "predictions" / "llm.csv"
 RUNS = ROOT / "results" / "4_modeling" / "tables" / "03c_llm_runs.csv"
 S = yaml.safe_load((ROOT / "config" / "settings.yaml").read_text(encoding="utf-8"))
+S["llm_base_url"] = os.environ.get("LLM_BASE_URL", S["llm_base_url"])  # server address stays out of git
 LABELS = ("pro", "neutral", "contra")
 
 
