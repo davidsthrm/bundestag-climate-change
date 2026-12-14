@@ -89,8 +89,7 @@ needs an OpenAI-compatible server with gpt-oss-120b; its address goes into the u
 | 2 | `src/02_relevance.py`   | climate-relevant sentences (keyword dictionary, substring match) + main-topic speeches |
 | 3 | `src/03_stance.py`      | stance windows (relevant sentence ± 2 sentences), gold sample, κ and final gold labels |
 | 3b | `src/03b_stance_baseline.py` | stance method 1: lexicon and TF-IDF predictions (`data/processed/predictions/`) |
-| 3c | `src/03c_stance_embeddings.py` | stance method 2: sentence-embedding predictions (`data/processed/predictions/`) |
-| 3c | `src/03c_stance_llm.py` | stance method 3: LLM zero-shot predictions (`data/processed/predictions/`) |
+| 3c | `src/03c_stance_embeddings.py`, `src/03c_stance_llm.py` | stance methods 2 and 3: sentence-embedding and LLM zero-shot predictions (`data/processed/predictions/`) |
 | 3d | `src/03d_stance_evaluation.py` | all stance methods on the gold test split: F1 with CIs, criteria, error sheet (`results/5_evaluation/`) |
 | 4 | `src/04_temperature.py` | monthly temperature anomalies DE + global |
 | 4b | `src/04b_disasters.py` | monthly climate-related disasters (EM-DAT), Germany + rest of world |
@@ -207,8 +206,7 @@ Single sentences are too short for stance (many need the previous sentence to be
   yearly values from an earlier model version exist (2016–2021: up to 500 deaths apart).
 
 ## Paper and talk
-The paper (8–10 pages, English, structured by CRISP-DM) is written in a separate private repository and
-handed in on its own. The talk is in German. Methods and decisions behind every number are documented in
+The paper (8–10 pages, English, structured by CRISP-DM) is handed in on its own. The talk is in German. Methods and decisions behind every number are documented in
 [docs/context/methods.md](context/methods.md) and [docs/context/decisions.md](context/decisions.md).
 
 ## Use of AI tools
@@ -216,7 +214,7 @@ Claude Code was used as a coding assistant under the rules in [CLAUDE.md](../CLA
 changes, the team reviews and merges them. In the relevance check it labelled the sample independently
 next to a team member (κ 0.72), and it drafted the error categories of the stance evaluation, which a
 team member spot-checked; both are marked in `annotation/README.md`. The two team members labelled
-the stance gold set. The paper's declaration covers the rest.
+the stance gold set.
 
 ## How we worked
 - One branch per task, merged into `main` through a pull request that the other team member reviews.

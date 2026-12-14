@@ -26,8 +26,7 @@ The README is the single source; the bullets below are a short form.
   methods (#2).
 
 ## Second goal: protocol analyser
-- Moved to after the exam, with the other items in [extensions.md](extensions.md) (proposed in the
-  final cleanup PR).
+- Moved to after the exam, with the other items in [extensions.md](extensions.md) (#53).
 - The speech explorer and the protocol analyser (#23) become one speech analyzer on Pages: every
   climate passage with party, date, matched keywords and the stance from all three methods
   (lexicon and TF-IDF as variants of method 1) next to the gold label, filterable by party, period

@@ -22,7 +22,7 @@ contra. Month by month, we compared this with temperature and climate disasters 
 
 **Answer:** neither, in a way that holds up. What changed the tone was who sits in parliament: the pro
 share fell from 0.85 to 0.75 when the AfD came in in 2017, while within each of the other parties it
-moved by at most 0.03.
+moved by about 0.03 at most.
 
 Hypotheses, how to reproduce every result, data sources and caveats: [docs/dev.md](docs/dev.md).
 Numbers with confidence intervals: the README in each folder of [results/](results/).
