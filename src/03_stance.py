@@ -1,6 +1,7 @@
 """Stance per window: pro climate action / neutral / contra.
 
-Part 1 (#32): build the windows. Part 2 (classification) comes later; every method writes
+Builds the windows (#32) and the gold set (#6, #7). The classifiers are separate scripts
+(03b_stance_baseline.py, 03c_stance_embeddings.py, ...); every method writes
 data/processed/predictions/<method>.csv (window_id, method, label), see docs/context/data.md.
 
 Window rules (docs/context/decisions.md, "Units of analysis"; values in config/settings.yaml):

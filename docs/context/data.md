@@ -42,10 +42,10 @@ Columns below were read from the real files on 11 Nov 2026, unless marked otherw
 
 ## All speeches, sentence level
 - File: `data/interim/sentences.parquet`, written by `src/01_speeches.py`.
-- **From code, not verified on data:** one sentence per row; columns `speech_id`, `date`, `month`,
+- One sentence per row; columns `speech_id`, `date`, `month`,
   `lp`, `sessionno`, `agenda_id`, `agenda_type`, `topic`, `role`, `position`, `speaker_id`, `name`,
   `party`, `party_source`, `party_in_government`, `seq_no`, `text`.
-- Size according to #3: 5.14 M sentences in 206,915 speeches.
+- 5,142,813 sentences in 206,915 speeches.
 - Only sentences of type speech: interjections and calls to order are excluded.
 - Only roles in `speaker_roles` (`config/settings.yaml`): mp, government, federal_council.
 - Party = parliamentary group on the speech date; rules and exceptions (CDU/CSU merged, Linke

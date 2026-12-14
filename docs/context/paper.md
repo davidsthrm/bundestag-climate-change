@@ -8,7 +8,7 @@ Work items: #15 (paper), #16 (slides). `#N` = issue N of this repository.
   `bundestag-climate-change-paper` (not part of this repository), written in Overleaf
   with its GitHub sync. Layout: DHBW Ravensburg template (PR #39); build and private settings in the
   paper repo's README.
-- Talk: 20 min, both present; slides in `slides/`.
+- Talk: in German, 20 min plus a separate Q&A, both present; slides in `slides/`.
 
 ## Required
 - A research question.
@@ -72,5 +72,3 @@ Facts to cover in the evaluation or conclusion; numbers from the scripts named.
 - Template: whether the DHBW layout is accepted.
 - Citation style (the layout uses APA 7).
 - AI documentation: whether the declaration and the table of AI use are required, and in which form.
-- Talk language.
-- Whether Q&A is inside the 20 min.

@@ -25,7 +25,7 @@ python src/06_merge.py              # monthly panel, read by step 7 (#8)
 python src/07_dashboard_tables.py   # about 1-2 min, needs data/interim and data/processed
 ```
 
-then commit the changed `07_*.csv`. Numbers on the page are provisional until the relevance check (#5) is done.
+then commit the changed `07_*.csv`.
 
 ## Run and preview
 ```bash

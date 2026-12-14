@@ -62,13 +62,22 @@ government and opposition. Tested with three methods: lexicon + TF-IDF, embeddin
 | 1a | `src/01a_wp21_to_policorp.py` | 21st Bundestag XML in PoliCorp format (`data/interim/wp21_policorp.json`) |
 | 1 | `src/01_speeches.py`    | all speeches 2004–today, one row per sentence, with party and government/opposition (`config/governments.yaml`) (`data/interim/sentences.parquet`) |
 | 2 | `src/02_relevance.py`   | climate-relevant sentences (keyword dictionary, substring match) + main-topic speeches |
-| 3 | `src/03_stance.py`      | stance label per window (relevant sentence ± 2 sentences) |
+| 3 | `src/03_stance.py`      | stance windows (relevant sentence ± 2 sentences), gold sample, κ and final gold labels |
+| 3b | `src/03b_stance_baseline.py` | stance method 1: lexicon and TF-IDF predictions (`data/processed/predictions/`) |
+| 3c | `src/03c_stance_embeddings.py` | stance method 2: sentence-embedding predictions (`data/processed/predictions/`) |
+| 3c | `src/03c_stance_llm.py` | stance method 3: LLM zero-shot predictions (`data/processed/predictions/`) |
+| 3d | `src/03d_stance_evaluation.py` | all stance methods on the gold test split: F1 with CIs, criteria, error sheet (`results/5_evaluation/`) |
 | 4 | `src/04_temperature.py` | monthly temperature anomalies DE + global |
 | 4b | `src/04b_disasters.py` | monthly climate-related disasters (EM-DAT), Germany + rest of world |
 | 4c | `src/04c_heat_mortality.py` | heat-related deaths in Germany (RKI), monthly 2016–today, yearly 2004–today |
 | 5 | `src/05_trends.py`      | monthly Google Trends index (DE) |
-| 6 | `src/06_merge.py`       | one monthly panel in `data/processed/` |
+| 6 | `src/06_merge.py`       | one monthly panel in `data/processed/`, with stance counts per method |
 | 7 | `src/07_dashboard_tables.py` | aggregate tables for the dashboard (`results/2_data_understanding/tables/07_*.csv`) |
+| 8 | `src/08_timeseries.py`  | H1 and H2: time-series models, Wald and Granger tests (`results/4_modeling/`) |
+| 8b | `src/08b_heat_events.py` | H2, heat deaths: weekly event study around RKI heat episodes (`results/4_modeling/`) |
+| 8c | `src/08c_h1b_tone.py`   | H1b: pro share over time against Trends, temperature and disasters (`results/4_modeling/`) |
+| 9 | `src/09_robustness.py`  | robustness variants of H1 and H2 (`results/5_evaluation/`) |
+| 10 | `src/10_stance_groups.py` | H3: stance by party and by government vs. opposition (`results/4_modeling/`) |
 
 ## Data sources
 | Data | Source | Coverage | How we get it |
@@ -143,7 +152,7 @@ the export or share it outside the team.
 | Measure | Unit | Setting |
 |---|---|---|
 | Attention (a): mentions | sentence; share of climate-relevant sentences among all sentences per month | `attention_unit` |
-| Attention (b): main topic | speech with ≥ 20 % relevant sentences and ≥ 2 relevant sentences (provisional) | `main_topic_threshold`, `main_topic_min_hits` |
+| Attention (b): main topic | speech with ≥ 20 % relevant sentences and ≥ 2 relevant sentences | `main_topic_threshold`, `main_topic_min_hits` |
 | Stance | window: relevant sentence ± 2 sentences of the same speech, overlapping windows merged, split above 7 sentences into chunks of (nearly) equal length, larger first (9 → 5 + 4) | `stance_unit`, `stance_context_window`, `stance_max_window` |
 
 Single sentences are too short for stance (many need the previous sentence to be labelled);

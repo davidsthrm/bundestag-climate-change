@@ -25,10 +25,9 @@ Agreed thresholds and criteria: [decisions.md](decisions.md). Values: `config/se
 - Word list for the slides: every word containing "klima" with its sentence count and rule,
   `results/3_data_preparation/tables/02_klima_words.csv`.
 - Output unit: sentence (attention a) and speech (main topic b), see decisions.md.
-- Quality, round 1 (rules before the PR #28 review): `annotation/02_relevance_check.csv` (80 core
-  hits spread over the terms, 20 standalone-Klima hits, 50 unflagged sentences containing "klima"),
-  summary `results/3_data_preparation/tables/02_relevance_check_summary.csv`; labels by Claude.
-  44 of 50 unflagged "klima" sentences were about climate, which led to the prefix rule.
+- An earlier check of the rules before the PR #28 review (`annotation/02_relevance_check.csv`) found
+  that 44 of 50 unflagged "klima" sentences were about climate, which led to the prefix rule; its
+  numbers are superseded by round 2.
 - Quality, round 2 (current rules): `annotation/02_relevance_check_2.csv`, written by
   `src/02_relevance.py --sample`: 30 sentences per Bundestag term (210). For precision 20 random
   relevant sentences per term, so all current rules (core, klima prefix, standalone Klima) appear as
@@ -43,7 +42,7 @@ Agreed thresholds and criteria: [decisions.md](decisions.md). Values: `config/se
   main-topic sentences. Recall ≈ 97 % (worst case ≈ 84 %, one-sided 95 % upper bounds), estimated by
   `--summarise 2` from the group sizes (`02_relevance_check_2_recall.csv`); unflagged sentences outside
   the three groups are assumed to hold no climate sentences.
-- Main-topic threshold (20 %, ≥ 2 hits) is kept for now; 3,111 speeches pass, 419 of them have
+- Main-topic threshold (20 %, ≥ 2 hits) is kept after the relevance check (PR #37); 3,111 speeches pass, 419 of them have
   ≤ 5 sentences.
 
 ## Stance (#6, #7, #9, #10, #11, #13)

@@ -16,8 +16,6 @@ script prefix (e.g. `02_precision_by_period.csv`).
 | 84.6 % | round 2: precision of hits only through the standalone word Klima (11 of 13) | `src/02_relevance.py --summarise 2` | this PR (#5) |
 | 61 % / 0 % / 0 % | round 2: climate share among unflagged sentences with a `left_out` term (28) / the energy flag (21) / in main-topic speeches (21), i.e. where the filter misses climate sentences | `src/02_relevance.py --summarise 2` | this PR (#5) |
 | 96.6 % (worst case 83.8 %) | round 2: estimated recall; misses = unflagged sentences per recall group × climate share in its sample, worst case with the one-sided 95 % upper bound in every group | `src/02_relevance.py --summarise 2` (`02_relevance_check_2_recall.csv`) | this PR (#5) |
-| 98 % | round 1, rules before the review: precision of flagged sentences (100 check sentences; labels by Claude) | `src/02_relevance.py --summarise` | e94dcf3 |
-| 88 % | round 1, rules before the review: climate share among unflagged "klima" sentences (50), i.e. a recall gap, fixed by the prefix rule | `src/02_relevance.py --summarise` | e94dcf3 |
 | 42,081 | stance windows (hit sentence ± 2, merged, ≤ 7 sentences) in 19,710 speeches, 215,990 sentences | `src/03_stance.py` | this PR (#32) |
 | 26,288 | windows with one hit sentence | `src/03_stance.py` | this PR (#32) |
 | 22,459 / 19,622 | windows of government / opposition parties | `src/03_stance.py` | this PR (#32) |
