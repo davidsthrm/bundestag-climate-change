@@ -120,7 +120,8 @@ Agreed thresholds and criteria: [decisions.md](decisions.md). Values: `config/se
   `src/09_robustness.py` re-fits the H1 and H2 models once per variant: spike month interpolated
   (mean of the neighbouring months, `trends_spikes`), without the spike months, second Trends export
   (also interpolated), Klima topic with break dummy, Klimaschutz topic (also interpolated), German
-  temperature (H1 only), disaster deaths or affected instead of events; effects with confidence
+  temperature (H1 only), disaster deaths or affected instead of events, lags 1–3 only (`no_lag0`), H2
+  with the German temperature alone (`temperature_de_alone`, plus their residual correlation); effects with confidence
   intervals and the rule verdict per variant in `results/5_evaluation/tables/09_robustness.csv`.
   H2 rule: German temperature effect positive and significant and larger than the global one, with a
   significant Wald difference (PR #42). Stance with the

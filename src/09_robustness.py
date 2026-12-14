@@ -8,6 +8,7 @@ Input : data/processed/panel_monthly.csv               (src/06_merge.py), group 
 Output: results/5_evaluation/tables/09_robustness.csv   (one row per variant x hypothesis x measure x test,
                                                          effect with confidence interval, rule verdict)
         results/5_evaluation/figures/09_robustness.png  (key effect per variant with CI; filled = rule holds)
+        results/5_evaluation/tables/09_temperature_correlation.csv (German vs. global anomaly after detrending)
 
 Variants (H1 and H2 unless noted)
 - main:                 the models as in 08_timeseries.py (Trends spike kept, data.md)
@@ -22,6 +23,9 @@ Variants (H1 and H2 unless noted)
                         interpolated (trends_klimaschutz_interpolated)
 - temperature_de:       German instead of global temperature anomaly (H1 only; H2 already has both)
 - disasters_deaths, disasters_affected: deaths or affected people instead of the event count
+- no_lag0:              lags 1-3 only, so the same month cannot carry reverse influence (review of the paper)
+- temperature_de_alone: H2 with the German temperature alone (no global anomaly), because the two
+                        anomalies are correlated; rule: German effect positive and significant
 Stance with the second-best method (#14) follows with H3, once the predictions exist.
 
 python src/09_robustness.py
@@ -49,7 +53,20 @@ def module(name: str):
 
 TS = module("08_timeseries")
 S = TS.S
-MODELS = {"H1": (TS.H1_PREDS, TS.H1_TESTS, TS.h1_rule), "H2": (TS.H2_PREDS, TS.H2_TESTS, TS.h2_rule)}
+
+
+def h2_alone_rule(get: dict[str, dict]) -> bool:
+    """H2 with the German temperature alone: its effect is positive and significant."""
+    de = get["effect anomaly_de"]
+    return bool(de["p"] < S["ts_alpha"] and de["estimate"] > 0)
+
+
+# model key -> (predictors, Wald tests, rule, hypothesis written to the table)
+MODELS = {"H1": (TS.H1_PREDS, TS.H1_TESTS, TS.h1_rule, "H1"),
+          "H2": (TS.H2_PREDS, TS.H2_TESTS, TS.h2_rule, "H2"),
+          "H2_de_alone": ([c for c in TS.H2_PREDS if c != "anomaly_global"],
+                          {k: v for k, v in TS.H2_TESTS.items() if k.startswith("disasters")}, h2_alone_rule, "H2")}
+LAGS = {"no_lag0": [1, 2, 3]}  # variants with other lags than ts_lags
 
 
 def reexport() -> pd.Series | None:
@@ -89,6 +106,8 @@ def variants(p: pd.DataFrame) -> dict[str, tuple[pd.DataFrame, list[str], list[s
     out["trends_klimaschutz_interpolated"] = (p.assign(trends=interpolate(p, p["Klimaschutz"], "Klimaschutz")),
                                               [], both)
     out["temperature_de"] = (p.assign(anomaly_global=p["anomaly_de"]), [], ["H1"])
+    out["temperature_de_alone"] = (p, [], ["H2_de_alone"])
+    out["no_lag0"] = (p, [], both)
     for alt in ("deaths", "affected"):
         if alt != S["ts_disaster_measure"]:
             d = {f"disasters_{r}": np.log1p(p[f"{alt}_{r}"]) for r in ("de", "row", "global")}
@@ -139,22 +158,30 @@ def figure(out: pd.DataFrame) -> None:
 
 def main() -> None:
     p = TS.load()
+    TABLES.mkdir(parents=True, exist_ok=True)
     if not REEXPORT.exists():
         print(f"{REEXPORT.relative_to(ROOT)} missing: variants trends_reexport* skipped")
     rows = []
+    lags = S["ts_lags"]
     for name, (frame, extra, hyps) in variants(p).items():
         cols = sorted(set().union(*(MODELS[h][0] for h in hyps)))
         z = TS.adjust(frame, ["trends"], extra).join(
             TS.adjust(frame, list(TS.MEASURES.values()) + [c for c in cols if c != "trends"]))
+        if name == "main":
+            r = z["anomaly_de"].corr(z["anomaly_global"])
+            pd.DataFrame([{"r": r, "n": int(z[["anomaly_de", "anomaly_global"]].dropna().shape[0])}]).to_csv(
+                TABLES / "09_temperature_correlation.csv", index=False)
+            print(f"German vs. global anomaly after detrending: r = {r:.3f}")
+        S["ts_lags"] = LAGS.get(name, lags)  # read by TS.design and TS.contrast
         for h in hyps:
-            preds, tests, rule = MODELS[h]
+            preds, tests, rule, label = MODELS[h]
             for y in TS.MEASURES.values():
-                _, t = TS.model(z, h, y, preds, tests)
+                _, t = TS.model(z, label, y, preds, tests)
                 ok = rule({r["test"]: r for r in t})
-                rows += [{"variant": name, "hypothesis": h, "y": y, "test": r["test"], "estimate": r["estimate"],
+                rows += [{"variant": name, "hypothesis": label, "y": y, "test": r["test"], "estimate": r["estimate"],
                           "ci_low": r["ci_low"], "ci_high": r["ci_high"], "p": r["p"], "n": r["n"],
                           "supported": ok} for r in t]
-    TABLES.mkdir(parents=True, exist_ok=True)
+        S["ts_lags"] = lags
     out = pd.DataFrame(rows)
     out.to_csv(TABLES / "09_robustness.csv", index=False)
     figure(out)
