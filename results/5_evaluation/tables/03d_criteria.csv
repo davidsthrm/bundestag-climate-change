@@ -1,0 +1,5 @@
+method,macro_f1,macro_f1_ge_0_6,above_lexicon,above_lexicon_ci,pro_f1,contra_f1,h1b_pro_contra_ge_0_5
+embeddings,0.722,True,True,True,0.878,0.631,True
+lexicon,0.255,False,,,0.292,0.098,False
+llm,0.757,True,True,True,0.897,0.88,True
+tfidf,0.393,False,True,False,0.785,0.205,False

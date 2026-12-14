@@ -1,0 +1,7 @@
+method,weighting,diff_macro_f1,ci_low,ci_high,share_resamples_not_above
+embeddings,weighted,0.467,0.292,0.627,0.0
+embeddings,unweighted,0.442,0.273,0.588,0.0
+llm,weighted,0.502,0.337,0.665,0.0
+llm,unweighted,0.527,0.373,0.665,0.0
+tfidf,weighted,0.138,-0.024,0.293,0.043
+tfidf,unweighted,0.09,-0.059,0.235,0.121
