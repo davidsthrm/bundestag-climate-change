@@ -79,7 +79,10 @@ Agreed thresholds and criteria: [decisions.md](decisions.md). Values: `config/se
   Two further models are a sensitivity check, not a selection: Qwen3-Embedding-0.6B (model size) and
   multilingual-e5-large-instruct (another family). All three get the same task instruction and at most
   512 tokens, which cuts the end of 18 windows for Qwen3 and 4 for e5
-  (of 42,081, instruction included). Party check: the 200 gold windows are embedded again with the party
+  (of 42,081, instruction included). e5 (XLM-RoBERTa) cannot read more than 512 tokens; Qwen3 could read
+  32k, but all three get the same limit so they see the same input. Qwen3's tokenizer makes more
+  tokens from German text, so more of its windows are cut. Gold set: 1 window cut (train, neutral,
+  548 tokens), no test window. Party check: the 200 gold windows are embedded again with the party
   words removed and the model refit (`<model>_masked` in `03c_f1_test.csv`).
 - Evaluation: macro-F1 on the test split with bootstrap confidence intervals, compared with the
   lexicon baseline; error analysis for all three methods (#13). The gold sample is balanced by
