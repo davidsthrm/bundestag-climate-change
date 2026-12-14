@@ -9,7 +9,13 @@ script prefix (e.g. `02_precision_by_period.csv`).
 ## Key numbers for the paper
 | Value | Meaning | Produced by script | Commit |
 |---|---|---|---|
+| 5 of 12 / 4 of 12 | robustness variants in which the H1 rule holds, share / main_share: the four with the Apr 2022 Trends spike handled (`no_spike_months` and three interpolated) for both, plus `disasters_deaths` for share | `src/09_robustness.py` (`09_robustness.csv`) | this PR (#14) |
+| 0.47 [0.38, 0.55] / 0.33 [0.22, 0.44] | Trends effect with the Apr 2022 spike interpolated, share / main_share (main model: 0.44 [−0.06, 0.94] / 0.25 [−0.16, 0.65]) | `src/09_robustness.py` (`spike_interpolated`) | this PR (#14) |
+| 0.12 [−0.12, 0.35] | Trends effect with the topic "Klima" instead of the search term, share; H1 fails | `src/09_robustness.py` (`trends_klima`) | this PR (#14) |
+| 6 of 12 / 0 of 12 | robustness variants in which the H2 rule holds, share / main_share; it fails in every variant with the spike handled | `src/09_robustness.py` (`09_robustness.csv`) | this PR (#14) |
+| 0.24 [−0.03, 0.50] | temperature DE − global with the spike interpolated, share (main model: 0.38 [0.12, 0.64]) | `src/09_robustness.py` (`spike_interpolated`) | this PR (#14) |
+| 0.21 | correlation of the detrended German and global temperature anomalies (273 months) | `src/09_robustness.py` (`09_temperature_correlation.csv`) | this PR (#14) |
+| not supported / not supported | H1 / H2 under the agreed rule (supported only if the result holds in all robustness checks) | `src/09_robustness.py` | this PR (#14) |
 
-Robustness numbers of `src/09_robustness.py` (H1 and H2 per variant, with and without the Apr 2022
-Trends spike) follow from the re-run on the data snapshot (PR #42 review, point 3). `trends_klima` fails for real
+Robustness numbers come from a re-run on the data snapshot (PR #42 review, point 3). `trends_klima` fails for real
 (also with log values and with data from Nov 2016 only, PR #42 review); it stays in the table with that note.
