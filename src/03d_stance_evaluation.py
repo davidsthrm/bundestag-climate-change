@@ -190,7 +190,9 @@ def f1_figure(sc: pd.DataFrame) -> None:
     w = sc[sc["weighting"] == "weighted"].set_index(["method", "class"])
     methods = ordered(sc["method"])
     panels = [("macro", "macro-F1", 0.6), ("pro", "F1 pro", 0.5), ("neutral", "F1 neutral", None), ("contra", "F1 contra", 0.5)]
-    fig, axes = plt.subplots(1, 4, figsize=(10, 0.42 * len(methods) + 1.3), sharey=True, sharex=True)
+    # 2 x 2 panels: at text width in the paper the labels stay at about 7-9 pt
+    fig, axes = plt.subplots(2, 2, figsize=(6.4, 2 * (0.42 * len(methods) + 1.0)), sharey=True, sharex=True)
+    axes = axes.ravel()
     for ax, (c, title, line) in zip(axes, panels):
         col = CLASS_COLOUR[c]  # stance colour per class panel, ink for macro-F1
         for i, m in enumerate(methods):
