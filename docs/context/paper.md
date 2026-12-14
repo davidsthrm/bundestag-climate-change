@@ -5,7 +5,7 @@ Work items: #15 (paper), #16 (slides). `#N` = issue N of this repository.
 
 ## Format
 - Paper: 8–10 pages, LaTeX, structured by CRISP-DM, in the separate private repo
-  `bundestag-climate-change-paper` (submodule `paper/`, URL in `.gitmodules`), written in Overleaf
+  `bundestag-climate-change-paper` (not part of this repository), written in Overleaf
   with its GitHub sync. Layout: DHBW Ravensburg template (PR #39); build and private settings in the
   paper repo's README.
 - Talk: 20 min, both present; slides in `slides/`.
