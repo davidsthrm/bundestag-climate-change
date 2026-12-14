@@ -38,6 +38,7 @@ dashboard_min_party_year_sentences: 2000   # party-years with fewer sentences ar
 # monthly panel (src/06_merge.py, #8); groups = dashboard_parties + government / opposition
 trends_break_month: "2016-11"     # B_topic_klima jumps x3 when the climate-change topics drop to 0 (data.md)
 spike_months: ["2022-04", "2023-04"]   # one-week Trends spikes: Klimawandel, Klimaschutz (data.md)
+panel_stance_methods: [llm, embeddings]   # stance counts per month x group, from data/processed/predictions/<method>.csv (H1b)
 trends_spikes:                    # spike month per Trends series, interpolated in 09_robustness.py (PR #42)
   Klimawandel: ["2022-04"]
   Klimaschutz: ["2023-04"]
@@ -51,6 +52,13 @@ ts_disaster_measure: "events"     # events | deaths | affected, entered as log(1
 ts_alpha: 0.05                    # significance level of the H1 rule
 heat_event_sitting_weeks: 2       # H2 heat event study (src/08b_heat_events.py): sitting weeks before / after a heat episode
 heat_event_lag_weeks: 1           # weeks after an episode whose heat deaths still count (heat kills with a delay)
+# H1b, tone over time (src/08c_h1b_tone.py): the H1 model with the pro share as outcome, exploratory
+h1b_methods: [llm, embeddings]    # first = main result, the others a robustness check
+h1b_min_windows: 10               # months (all) and party-quarters with fewer labelled windows have no pro share
+h1b_parties: ["CDU/CSU", "SPD", "GRÜNE", "FDP", "DIE LINKE", "AfD"]   # within-party models, quarterly
+h1b_quarter_lags: [0, 1]          # lags in quarters of the party models: 0-5 months, about the horizon of ts_lags (0-3 months)
+h1b_quarter_hac_lags: 3           # Newey-West maximum lag of the party models: 0.75 * T^(1/3) with T ~ 90 quarters
+h1b_period_split: "2017-10"       # descriptive pro share before / from this month (19th Bundestag, AfD enters)
 # stance method 1 (src/03b_stance_baseline.py, #9): fixed in advance, nothing tuned
 stance_tfidf:
   word_ngrams: [1, 2]

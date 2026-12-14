@@ -5,6 +5,8 @@ Input : data/interim/sentences_relevant.parquet   (src/02_relevance.py)
         data/processed/trends_monthly.csv         (src/05_trends.py)
         data/processed/disasters_monthly.csv      (src/04b_disasters.py)
         data/processed/heat_mortality_monthly.csv (src/04c_heat_mortality.py)
+        data/interim/windows_stance.parquet       (src/03_stance.py)
+        data/processed/predictions/<method>.csv   (for each method in panel_stance_methods that exists)
 Output: data/processed/panel_monthly.csv
         one row per month x group (long): group_type all / party / side, group = all, a party in
         dashboard_parties, or Government parties / Opposition (party_in_government on the speech date)
@@ -18,7 +20,9 @@ Rules
   months in which a party has no speech, have empty counts and shares, not 0 (PR #19).
 - Exogenous series are the same on every row of a month. heat_deaths_de starts in 2016-01.
 - trends_break = 1 from trends_break_month on, spike = 1 in spike_months (config/settings.yaml).
-- No stance columns yet: they follow once the shared prediction file exists (#33).
+- Stance per method in panel_stance_methods (H1b): <method>_windows = windows with a valid label,
+  <method>_pro / _neutral / _contra = windows per label, <method>_pro_share = pro / windows. Windows are
+  counted in the month and group of their speech; a month or group without windows stays empty.
 
 python src/06_merge.py
 """
@@ -31,6 +35,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 SENTENCES = ROOT / "data" / "interim" / "sentences_relevant.parquet"
+WINDOWS = ROOT / "data" / "interim" / "windows_stance.parquet"
 PROCESSED = ROOT / "data" / "processed"
 OUT = PROCESSED / "panel_monthly.csv"
 SETTINGS = yaml.safe_load((ROOT / "config" / "settings.yaml").read_text(encoding="utf-8"))
@@ -52,6 +57,28 @@ def attention(df: pd.DataFrame, speech: pd.DataFrame, key: str | None) -> pd.Dat
     p = speech.groupby(by).agg(speeches=("climate", "size"), climate_speeches=("climate", "sum"),
                                main_topic=("main_topic", "sum"))
     return s.join(p)
+
+
+def stance(panel: pd.DataFrame) -> pd.DataFrame:
+    """Label counts and pro share per month x group for each method in panel_stance_methods."""
+    win = pd.read_parquet(WINDOWS, columns=["window_id", "month", "party", "party_in_government"])
+    win["side"] = win.party_in_government.map({True: "Government parties", False: "Opposition"})
+    for m in SETTINGS["panel_stance_methods"]:
+        f = PROCESSED / "predictions" / f"{m}.csv"
+        if not f.exists():
+            print(f"{f.relative_to(ROOT)} missing: no {m} columns")
+            continue
+        w = win.merge(pd.read_csv(f, usecols=["window_id", "label"]), on="window_id", how="left")
+        w = w[w["label"].isin(["pro", "neutral", "contra"])]
+        parts = [w.assign(group="all")] + [w.assign(group=w[k]) for k in ("party", "side")]
+        c = (pd.concat(parts).dropna(subset=["group"]).groupby(["month", "group"])["label"].value_counts()
+             .unstack(fill_value=0).reindex(columns=["pro", "neutral", "contra"], fill_value=0))
+        c = c.add_prefix(f"{m}_").assign(**{f"{m}_windows": c.sum(axis=1)})
+        c[f"{m}_pro_share"] = c[f"{m}_pro"] / c[f"{m}_windows"]
+        panel = panel.merge(c.reset_index(), on=["month", "group"], how="left")
+        for col in c.columns.drop(f"{m}_pro_share"):
+            panel[col] = panel[col].astype("Int64")
+    return panel
 
 
 def main() -> None:
@@ -91,7 +118,7 @@ def main() -> None:
     exo["trends_break"] = (exo.month >= SETTINGS["trends_break_month"]).astype(int)
     exo["spike"] = exo.month.isin(SETTINGS["spike_months"]).astype(int)
 
-    panel = panel.merge(exo, on="month", how="left").sort_values(["month", "group_type", "group"])
+    panel = stance(panel.merge(exo, on="month", how="left")).sort_values(["month", "group_type", "group"])
     panel.to_csv(OUT, index=False)
     a = panel[panel.group_type == "all"]
     print(f"wrote {OUT.relative_to(ROOT)}: {len(panel)} rows ({len(months)} months x "
