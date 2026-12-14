@@ -51,8 +51,9 @@ The README is the single source; the bullets below are a short form.
   assignees of the issues. The final product (#23, results page, #15, #16) is built together (#33).
 - Gold set: 200 windows, both annotators label all of them, κ on all of them (#6, #7); done by
   7 Dec, because chain A depends on it (#11, H3) (#33).
-- LLM for #11: an open model on the NVIDIA Spark, chosen by chain A by 7 Dec; the embeddings for
-  #10 run there too (#33).
+- LLM for #11: an open model on the NVIDIA Spark, chosen by chain A by 7 Dec (#33).
+- Embeddings for #10 run locally on an Apple M4 Pro with 24 GB unified memory instead of the
+  Spark; the choice of embedding model is bounded by that compute (PR #44).
 - One hub, two modes: every page exists once; Pages shows everything legal to publish, anything
   that needs `data/` runs locally; the local hub also serves the climate explorer (#33).
 - One monthly aggregation: `06_merge.py` builds the panel, `07_dashboard_tables.py` reads it (#33).
