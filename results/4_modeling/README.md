@@ -8,3 +8,10 @@ script prefix (e.g. `02_precision_by_period.csv`).
 ## Key numbers for the paper
 | Value | Meaning | Produced by script | Commit |
 |---|---|---|---|
+| 42,080 of 42,081 | windows with an LLM label (gpt-oss-120b, zero-shot, prompt version 11ae9fd2c45c); 1 without a valid label after the retry; 33,145 pro / 4,844 neutral / 4,091 contra | `src/03c_stance_llm.py` (`03c_llm_runs.csv`) | this PR (#11) |
+| 0.3 s / 12,691 s | time per window with 16 parallel requests on the RTX 6000 server / whole run (41,881 windows); the DGX Spark took ~4.9 s per window | `src/03c_stance_llm.py` (`03c_llm_runs.csv`) | this PR (#11) |
+| 0.757 [0.64, 0.87] / 0.797 | LLM macro-F1 on the test split (100), weighted / unweighted, 95 % bootstrap CI; F1 pro 0.90, neutral 0.49, contra 0.88 (weighted); 13 of 23 neutral windows labelled pro. Preview, own check: the values of #13 count | own check, not a script in the repo | this PR (#11) |
+| V = 0.50, p < 0.001 | H3, party x label (LLM): Cramér's V, permutation test over 19,709 speeches | `src/10_stance_groups.py` (`10_stance_tests.csv`) | this PR (H3) |
+| 75.4 % [73.9, 76.8] | contra share of AfD windows (95 % cluster-bootstrap CI over speeches); other parliamentary groups 1.1–5.4 % (GRÜNE lowest, CDU/CSU and FDP highest); pro 80–92 % | `src/10_stance_groups.py` (`10_stance_shares.csv`) | this PR (H3) |
+| V = 0.25, p < 0.001 | H3, government vs. opposition, all parties; contra 2.7 % vs. 17.7 % | `src/10_stance_groups.py` (`10_stance_tests.csv`) | this PR (H3) |
+| V = 0.046, p = 0.020 | H3, government vs. opposition within CDU/CSU, FDP, GRÜNE, SPD (side permuted within party); largest gap CDU/CSU: contra 4.0 % in government vs. 10.3 % in opposition | `src/10_stance_groups.py` (`10_stance_tests.csv`, `10_stance_shares.csv`) | this PR (H3) |

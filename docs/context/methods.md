@@ -72,6 +72,15 @@ Agreed thresholds and criteria: [decisions.md](decisions.md). Values: `config/se
   CSV rounds to 2 decimals) as the estimate for all windows; the weighted one counts for the success
   criteria (PR #38).
 - Interjections are not part of any window.
+- H3 (`src/10_stance_groups.py`): label shares per party (the six parliamentary groups, all others as
+  "other") and per government / opposition, for every method with a prediction file. Windows of one
+  speech are not independent, so the speech is the unit: 95 % CI by a cluster bootstrap over speeches,
+  tests by permutation of whole speeches (chi-square statistic, Cramér's V as effect size).
+  Government vs. opposition also within the parties that were on both sides (CDU/CSU, FDP, GRÜNE,
+  SPD), side permuted within party, because AfD and DIE LINKE were always in opposition. Settings `h3_*`.
+- LLM (#11): zero-shot only; few-shot dropped because zero-shot already meets the criteria. Runs on the
+  RTX 6000 server (16 parallel requests, ~0.3 s per window); the same model on the DGX Spark gave the same
+  label for 95 % of 128 windows.
 
 ## Time series (#8, #12, #14)
 - Monthly panel from `src/06_merge.py` (#8, PR #35): attention (a) and (b) per month × group,

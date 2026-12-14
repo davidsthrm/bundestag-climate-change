@@ -116,7 +116,7 @@ def figure(sh: pd.DataFrame) -> None:
     methods = list(sh["method"].unique())
     order = S["gold_parties"] + ["other"]
     colors = {"pro": "#2a9d8f", "neutral": "#bdbdbd", "contra": "#c0504d"}
-    fig, axes = plt.subplots(1, len(methods), figsize=(5 * len(methods), 4), squeeze=False, sharey=True)
+    fig, axes = plt.subplots(1, len(methods), figsize=(5 * len(methods), 4.3), squeeze=False, sharey=True)
     for ax, m in zip(axes[0], methods):
         p = sh[(sh["method"] == m) & (sh["grouping"] == "group")].pivot(index="group", columns="label", values="share")
         p = p.reindex([o for o in order if o in p.index])[LABELS]
@@ -126,10 +126,10 @@ def figure(sh: pd.DataFrame) -> None:
             left += p[label].to_numpy()
         ax.invert_yaxis()
         ax.set_xlim(0, 1)
-        ax.set_title(m)
+        ax.set_title(m.upper() if m == "llm" else m)
         ax.set_xlabel("share of windows")
-    axes[0][0].legend(loc="lower right", fontsize=8)
-    fig.tight_layout()
+    fig.legend(*axes[0][0].get_legend_handles_labels(), loc="lower center", ncol=3, fontsize=8, frameon=False)
+    fig.tight_layout(rect=(0, 0.06, 1, 1))
     fig.savefig(FIGURES / "10_stance_party.png", dpi=150)
 
 
