@@ -8,11 +8,7 @@ script prefix (e.g. `02_precision_by_period.csv`).
 ## Key numbers for the paper
 | Value | Meaning | Produced by script | Commit |
 |---|---|---|---|
-| 242 | months in the H1 / H2 regressions (months without sittings left out), 2004-01 to 2026 | `src/08_timeseries.py` (`08_tests.csv`) | this PR (#12) |
-| 0.45 (SE 0.26, p = 0.082) | H1, attention (a) share: cumulative Trends effect (Klimawandel, lags 0–3, standardized); temperature −0.05 (p = 0.54), disasters 0.03 (p = 0.78); R² 0.12 | `src/08_timeseries.py` (`08_tests.csv`) | this PR (#12) |
-| p = 0.064 / 0.153 | H1 share: Wald tests Trends vs. temperature / Trends vs. disasters → H1 not supported before the robustness checks | `src/08_timeseries.py` (`08_tests.csv`) | this PR (#12) |
-| 0.27 (p = 0.21) | H1, attention (b) main_share: Trends effect; not supported (Wald p = 0.088 / 0.297) | `src/08_timeseries.py` (`08_tests.csv`) | this PR (#12) |
-| 0.26 (p = 0.038) vs. −0.12 (p = 0.091) | H2 share: German vs. global temperature effect; difference 0.38, Wald p = 0.005 (main_share: difference 0.29, p = 0.029); disasters DE vs. rest of world: no difference (p = 0.97) | `src/08_timeseries.py` (`08_tests.csv`) | this PR (#12) |
-| p = 0.018 / 0.027 | Granger, lag 1: Trends → share and share → Trends both significant (temporal order only); main_share: no direction significant at lags 1–3 | `src/08_timeseries.py` (`08_granger.csv`) | this PR (#12) |
-| 0.51 (p = 0.027) vs. 0.32 (p = 0.21) | H1 share, Trends effect for government parties vs. opposition (exploratory, descriptive) | `src/08_timeseries.py` (`08_tests.csv`) | this PR (#12) |
-| 30 / 23 | heat episodes (RKI) / episodes after which the climate share of the next 2 sitting weeks was higher than in the last 2 before; mean change +0.6 points on a mean of 1.5 %; episodes of one summer share sitting weeks, so not independent (descriptive) | `src/08b_heat_events.py` (`08b_heat_events.csv`) | this PR (#12) |
+| 30 / 23 | heat episodes (RKI) / episodes after which the climate share of the next 2 sitting weeks was higher than in the last 2 before; mean change +0.6 points on a mean of 1.5 %; descriptive only: episodes of one summer share sitting weeks, and the after-weeks often fall after the summer recess | `src/08b_heat_events.py` (`08b_heat_events.csv`) | this PR (#12) |
+
+H1 / H2 / Granger numbers of `src/08_timeseries.py` follow from the re-run on the data snapshot
+(PR #42 review, point 3); effects are reported with 95 % confidence intervals, not p-values.

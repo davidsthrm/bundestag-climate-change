@@ -19,7 +19,10 @@ Rules (README.md, "Success criteria"; docs/context/methods.md, "Time series"; va
   global disasters. Supported if the Trends effect is significant (p < ts_alpha), larger than both
   physical effects, and both differences are significant in a Wald test.
 - H2: attention ~ Trends + German and global temperature + German and non-German disasters; Wald tests
-  German vs. global effect. German disasters are rare, so that part may stay descriptive.
+  German vs. global effect. Supported if the German temperature effect is positive and significant and
+  larger than the global one, with a significant Wald difference (PR #42). German disasters are rare,
+  so the disaster part stays descriptive.
+- Effects are reported with (1 - ts_alpha) confidence intervals; p-values only feed the rules.
 - Granger (temporal order, not causation): attention and Trends, both directions, lags in
   ts_granger_lags. Rows with a missing lagged value (the first months after each recess) are dropped.
 - Government vs. opposition (exploratory): the H1 model separately for the groups "Government parties"
@@ -54,6 +57,9 @@ SIDES = ["Government parties", "Opposition"]
 H1_PREDS = ["trends", "anomaly_global", "disasters_global"]
 H1_TESTS = {"trends - temperature": (["trends"], ["anomaly_global"]),
             "trends - disasters": (["trends"], ["disasters_global"])}
+H2_PREDS = ["trends", "anomaly_de", "anomaly_global", "disasters_de", "disasters_row"]
+H2_TESTS = {"temperature: DE - global": (["anomaly_de"], ["anomaly_global"]),
+            "disasters: DE - rest of world": (["disasters_de"], ["disasters_row"])}
 
 
 def load(group: str = "all") -> pd.DataFrame:
@@ -106,8 +112,9 @@ def contrast(res, plus: list[str], minus: list[str] = ()) -> dict:
             for k in S["ts_lags"]:
                 r[list(res.params.index).index(f"{c}_l{k}")] += sign
     t = res.t_test(r)
+    lo, hi = np.squeeze(t.conf_int(alpha=S["ts_alpha"]))
     return {"estimate": float(np.squeeze(t.effect)), "se": float(np.squeeze(t.sd)),
-            "p": float(np.squeeze(t.pvalue))}
+            "ci_low": float(lo), "ci_high": float(hi), "p": float(np.squeeze(t.pvalue))}
 
 
 def model(z: pd.DataFrame, name: str, y: str, preds: list[str], tests: dict[str, tuple]) -> tuple[list, list]:
@@ -132,13 +139,27 @@ def granger(z: pd.DataFrame, cause: str, effect: str, lags: int) -> dict:
     return {"cause": cause, "effect": effect, "lags": lags, "F": f, "p": p, "n": int(full.nobs)}
 
 
-def verdict(rows: list[dict], y: str) -> dict:
-    """H1 rule for one attention measure (README.md, "Success criteria")."""
-    get = {r["test"]: r for r in rows if r["model"] == "H1" and r["y"] == y}
+def h1_rule(get: dict[str, dict]) -> bool:
+    """H1 (README.md, "Success criteria"): Trends effect significant, larger than both physical effects,
+    both Wald differences significant. `get`: test name -> row of one H1 fit."""
+    a = S["ts_alpha"]
     tr, temp, dis = get["effect trends"], get["effect anomaly_global"], get["effect disasters_global"]
-    ok = (tr["p"] < S["ts_alpha"] and tr["estimate"] > max(temp["estimate"], dis["estimate"])
-          and get["trends - temperature"]["p"] < S["ts_alpha"] and get["trends - disasters"]["p"] < S["ts_alpha"])
-    return {"model": "H1", "y": y, "test": "H1 supported (before robustness checks)", "estimate": float(ok)}
+    return bool(tr["p"] < a and tr["estimate"] > max(temp["estimate"], dis["estimate"])
+                and get["trends - temperature"]["p"] < a and get["trends - disasters"]["p"] < a)
+
+
+def h2_rule(get: dict[str, dict]) -> bool:
+    """H2 (PR #42): German temperature effect positive and significant, larger than the global one,
+    Wald difference significant. Disasters stay descriptive (German events are rare)."""
+    a, de, diff = S["ts_alpha"], get["effect anomaly_de"], get["temperature: DE - global"]
+    return bool(de["p"] < a and de["estimate"] > 0 and diff["p"] < a and diff["estimate"] > 0)
+
+
+def verdict(rows: list[dict], name: str, y: str) -> dict:
+    """Rule of hypothesis `name` (H1 or H2) for one attention measure, before the robustness checks."""
+    get = {r["test"]: r for r in rows if r["model"] == name and r["y"] == y}
+    ok = (h1_rule if name == "H1" else h2_rule)(get)
+    return {"model": name, "y": y, "test": f"{name} supported (before robustness checks)", "estimate": float(ok)}
 
 
 def figure(p: pd.DataFrame) -> None:
@@ -169,12 +190,10 @@ def main() -> None:
     for y in MEASURES.values():
         c, t = model(z, "H1", y, H1_PREDS, H1_TESTS)
         coefs += c
-        tests += t + [verdict(t, y)]
-        c, t = model(z, "H2", y, ["trends", "anomaly_de", "anomaly_global", "disasters_de", "disasters_row"],
-                     {"temperature: DE - global": (["anomaly_de"], ["anomaly_global"]),
-                      "disasters: DE - rest of world": (["disasters_de"], ["disasters_row"])})
+        tests += t + [verdict(t, "H1", y)]
+        c, t = model(z, "H2", y, H2_PREDS, H2_TESTS)
         coefs += c
-        tests += t
+        tests += t + [verdict(t, "H2", y)]
         for lags in S["ts_granger_lags"]:
             grang += [granger(z, "trends", y, lags), granger(z, y, "trends", lags)]
     for side in SIDES:
@@ -188,7 +207,7 @@ def main() -> None:
         pd.DataFrame(rows).to_csv(TABLES / f"08_{name}.csv", index=False)
     figure(p)
     out = pd.DataFrame(tests)
-    print(out[out["test"].str.startswith(("effect", "trends -", "H1"))].round(3).to_string(index=False))
+    print(out[out["model"].isin(["H1", "H2"])].round(3).to_string(index=False))
     side = out[out["model"].str.startswith("H1 ") & (out["test"] == "effect trends")]
     print("\nTrends effect by side:\n" + side[["model", "y", "estimate", "se", "p", "n"]].round(3).to_string(index=False))
     print(f"wrote {TABLES.relative_to(ROOT)}/08_*.csv and {FIGURES.relative_to(ROOT)}/08_series.png")

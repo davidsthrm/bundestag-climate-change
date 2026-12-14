@@ -1,20 +1,25 @@
-"""Robustness checks of the H1 result (#14).
+"""Robustness checks of the H1 and H2 results (#14).
 
-The H1 model of src/08_timeseries.py (same detrending, lags, Newey-West, Wald tests and H1 rule) is
-re-fitted with one change at a time. H1 / H2 count as supported only if the result holds here (#2, #14).
+The H1 and H2 models of src/08_timeseries.py (same detrending, lags, Newey-West, Wald tests and rules)
+are re-fitted with one change at a time. H1 / H2 count as supported only if the result holds here (#2, #14).
 
 Input : data/processed/panel_monthly.csv               (src/06_merge.py), group "all"
-        data/raw/trends/check/A_term_klimawandel_2.csv   (second Trends export, #4; variant skipped if missing)
-Output: results/5_evaluation/tables/09_robustness.csv   (one row per variant x attention measure)
+        data/raw/trends/check/A_term_klimawandel_2.csv   (second Trends export, #4; variants skipped if missing)
+Output: results/5_evaluation/tables/09_robustness.csv   (one row per variant x hypothesis x measure x test,
+                                                         effect with confidence interval, rule verdict)
 
-Variants
-- main:               the H1 model as in 08_timeseries.py
-- no_spike_months:    the Trends spike months (spike_months) left out of every series
-- trends_reexport:    the second export of the Klimawandel search term instead of the first
-- trends_klima:       Google topic "Klima" instead of the search term, with a break dummy from
-                      trends_break_month removed together with trend and season
-- trends_klimaschutz: Google topic "Klimaschutz" instead of the search term
-- temperature_de:     German instead of global temperature anomaly
+Variants (H1 and H2 unless noted)
+- main:                 the models as in 08_timeseries.py (Trends spike kept, data.md)
+- spike_interpolated:   spike month of the Trends series (trends_spikes) replaced by the mean of the
+                        month before and after (PR #42 review)
+- no_spike_months:      the Trends spike months (spike_months) left out of every series
+- trends_reexport:      the second export of the Klimawandel search term instead of the first,
+                        also with its spike interpolated (trends_reexport_interpolated)
+- trends_klima:         Google topic "Klima" instead of the search term, with a break dummy from
+                        trends_break_month removed together with trend and season
+- trends_klimaschutz:   Google topic "Klimaschutz" instead of the search term, also with its spike
+                        interpolated (trends_klimaschutz_interpolated)
+- temperature_de:       German instead of global temperature anomaly (H1 only; H2 already has both)
 - disasters_deaths, disasters_affected: deaths or affected people instead of the event count
 Stance with the second-best method (#14) follows with H3, once the predictions exist.
 
@@ -31,9 +36,6 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 TABLES = ROOT / "results" / "5_evaluation" / "tables"
 REEXPORT = ROOT / "data" / "raw" / "trends" / "check" / "A_term_klimawandel_2.csv"
-PREDS = ["trends", "temperature", "disasters"]
-TESTS = {"trends - temperature": (["trends"], ["temperature"]),
-         "trends - disasters": (["trends"], ["disasters"])}
 
 
 def module(name: str):
@@ -45,6 +47,7 @@ def module(name: str):
 
 TS = module("08_timeseries")
 S = TS.S
+MODELS = {"H1": (TS.H1_PREDS, TS.H1_TESTS, TS.h1_rule), "H2": (TS.H2_PREDS, TS.H2_TESTS, TS.h2_rule)}
 
 
 def reexport() -> pd.Series | None:
@@ -54,59 +57,68 @@ def reexport() -> pd.Series | None:
     return t[t["term"] == S["ts_trends_term"]].set_index("month")["index"]
 
 
-def variants(p: pd.DataFrame) -> dict[str, tuple[pd.DataFrame, list[str]]]:
-    """Variant name -> (frame with columns trends, temperature, disasters, measures; extra regressors)."""
-    m = S["ts_disaster_measure"]
-    base = p[["month"] + list(TS.MEASURES.values())].copy()
-    base["trends"] = p[S["ts_trends_term"]]
-    base["temperature"] = p["anomaly_global"]
-    base["disasters"] = np.log1p(p[f"{m}_global"])
-    out = {"main": (base, [])}
-    spike = base.copy()
-    spike.loc[p["month"].isin(S["spike_months"]), list(TS.MEASURES.values()) + PREDS] = np.nan
-    out["no_spike_months"] = (spike, [])
-    second = reexport()
-    if second is not None:
-        out["trends_reexport"] = (base.assign(trends=p["month"].map(second).to_numpy()), [])
-    klima = base.assign(trends=p["Klima"], trends_break=(p["month"] >= S["trends_break_month"]).astype(float))
-    out["trends_klima"] = (klima, ["trends_break"])
-    out["trends_klimaschutz"] = (base.assign(trends=p["Klimaschutz"]), [])
-    out["temperature_de"] = (base.assign(temperature=p["anomaly_de"]), [])
-    for alt in ("deaths", "affected"):
-        if alt != m:
-            out[f"disasters_{alt}"] = (base.assign(disasters=np.log1p(p[f"{alt}_global"])), [])
+def interpolate(p: pd.DataFrame, values: pd.Series, term: str) -> pd.Series:
+    """Trends series `values` (aligned with p) with the spike months of `term` (trends_spikes) replaced
+    by the mean of the month before and the month after."""
+    out = values.astype(float).copy()
+    for m in S["trends_spikes"].get(term, []):
+        i = p.index[p["month"] == m][0]
+        out[i] = (values[i - 1] + values[i + 1]) / 2
     return out
 
 
-def summary(variant: str, y: str, rows: list[dict]) -> dict:
-    get = {r["test"]: r for r in rows}
-    tr, te, di = (get[f"effect {c}"] for c in PREDS)
-    d_te, d_di = get["trends - temperature"], get["trends - disasters"]
-    a = S["ts_alpha"]
-    ok = tr["p"] < a and tr["estimate"] > max(te["estimate"], di["estimate"]) and d_te["p"] < a and d_di["p"] < a
-    return {"variant": variant, "y": y, "n": tr["n"],
-            "trends": tr["estimate"], "trends_p": tr["p"], "temperature": te["estimate"], "temperature_p": te["p"],
-            "disasters": di["estimate"], "disasters_p": di["p"],
-            "wald_trends_temperature_p": d_te["p"], "wald_trends_disasters_p": d_di["p"], "h1_supported": ok}
+def variants(p: pd.DataFrame) -> dict[str, tuple[pd.DataFrame, list[str], list[str]]]:
+    """Variant name -> (panel with the changed columns, extra regressors of trends, hypotheses)."""
+    both, term = ["H1", "H2"], S["ts_trends_term"]
+    out = {"main": (p, [], both),
+           "spike_interpolated": (p.assign(trends=interpolate(p, p["trends"], term)), [], both)}
+    spike = p.copy()
+    cols = list(TS.MEASURES.values()) + sorted(set(TS.H1_PREDS + TS.H2_PREDS))
+    spike.loc[p["month"].isin(S["spike_months"]), cols] = np.nan
+    out["no_spike_months"] = (spike, [], both)
+    second = reexport()
+    if second is not None:
+        t = pd.Series(p["month"].map(second).to_numpy(), index=p.index)
+        out["trends_reexport"] = (p.assign(trends=t), [], both)
+        out["trends_reexport_interpolated"] = (p.assign(trends=interpolate(p, t, term)), [], both)
+    klima = p.assign(trends=p["Klima"], trends_break=(p["month"] >= S["trends_break_month"]).astype(float))
+    out["trends_klima"] = (klima, ["trends_break"], both)
+    out["trends_klimaschutz"] = (p.assign(trends=p["Klimaschutz"]), [], both)
+    out["trends_klimaschutz_interpolated"] = (p.assign(trends=interpolate(p, p["Klimaschutz"], "Klimaschutz")),
+                                              [], both)
+    out["temperature_de"] = (p.assign(anomaly_global=p["anomaly_de"]), [], ["H1"])
+    for alt in ("deaths", "affected"):
+        if alt != S["ts_disaster_measure"]:
+            d = {f"disasters_{r}": np.log1p(p[f"{alt}_{r}"]) for r in ("de", "row", "global")}
+            out[f"disasters_{alt}"] = (p.assign(**d), [], both)
+    return out
 
 
 def main() -> None:
     p = TS.load()
     if not REEXPORT.exists():
-        print(f"{REEXPORT.relative_to(ROOT)} missing: variant trends_reexport skipped")
+        print(f"{REEXPORT.relative_to(ROOT)} missing: variants trends_reexport* skipped")
     rows = []
-    for name, (frame, extra) in variants(p).items():
-        cols = list(TS.MEASURES.values()) + PREDS
-        z = TS.adjust(frame, ["trends"], extra).join(TS.adjust(frame, [c for c in cols if c != "trends"]))
-        for y in TS.MEASURES.values():
-            _, tests = TS.model(z, name, y, PREDS, TESTS)
-            rows.append(summary(name, y, tests))
+    for name, (frame, extra, hyps) in variants(p).items():
+        cols = sorted(set().union(*(MODELS[h][0] for h in hyps)))
+        z = TS.adjust(frame, ["trends"], extra).join(
+            TS.adjust(frame, list(TS.MEASURES.values()) + [c for c in cols if c != "trends"]))
+        for h in hyps:
+            preds, tests, rule = MODELS[h]
+            for y in TS.MEASURES.values():
+                _, t = TS.model(z, h, y, preds, tests)
+                ok = rule({r["test"]: r for r in t})
+                rows += [{"variant": name, "hypothesis": h, "y": y, "test": r["test"], "estimate": r["estimate"],
+                          "ci_low": r["ci_low"], "ci_high": r["ci_high"], "p": r["p"], "n": r["n"],
+                          "supported": ok} for r in t]
     TABLES.mkdir(parents=True, exist_ok=True)
     out = pd.DataFrame(rows)
     out.to_csv(TABLES / "09_robustness.csv", index=False)
-    print(out.round(3).to_string(index=False))
-    held = out.groupby("y")["h1_supported"].all()
-    print("\nH1 holds in every variant:", held.to_dict())
+    keep = out["test"].isin(["effect trends", "effect anomaly_de", "temperature: DE - global"])
+    print(out[keep].drop(columns="p").round(3).to_string(index=False))
+    verdicts = out.drop_duplicates(["variant", "hypothesis", "y"]).pivot(
+        index="variant", columns=["hypothesis", "y"], values="supported")
+    print("\nrule holds:\n" + verdicts.to_string())
     print(f"wrote {(TABLES / '09_robustness.csv').relative_to(ROOT)}")
 
 
