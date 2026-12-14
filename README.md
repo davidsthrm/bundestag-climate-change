@@ -1,4 +1,6 @@
-<!-- warming stripes: add after feat/design-streifen merges -->
+<img alt="Warming stripes: global temperature anomaly per year, 2004 to 2026, from blue (cooler) to red (warmer)." src="results/2_data_understanding/figures/07c_warming_stripes.svg" width="100%">
+
+<sub>Warming stripes after Ed Hawkins (CC BY 4.0), computed from NASA GISTEMP.</sub>
 
 # Heat without debate? Climate change in the German Bundestag, 2004–2026
 

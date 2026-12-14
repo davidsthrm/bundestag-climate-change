@@ -45,12 +45,17 @@ from sklearn.metrics import precision_recall_fscore_support
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+import plot_style as ps  # noqa: E402
+
+ps.apply()
 
 ROOT = Path(__file__).resolve().parents[1]
 FIGURES = ROOT / "results" / "5_evaluation" / "figures"
 NAMES = {"lexicon": "lexicon", "tfidf": "TF-IDF", "embeddings": "embeddings", "llm": "LLM"}  # fixed plot order
-INK, MUTED, GRID = "#333333", "#999999", "#e5e5e5"
-SHADE = LinearSegmentedColormap.from_list("shade", ["#ffffff", "#2a9d8f", "#16544d"])  # teal of the pro colour
+INK, MUTED, GRID = ps.L["ink"], ps.L["ink_2"], ps.L["grid"]  # config/design.yaml
+SHADE = LinearSegmentedColormap.from_list(  # one hue, light to dark: the Bundestag purple
+    "shade", [ps.L["surface"], ps.C["bundestag"], ps.C["bundestag_2"]])
+CLASS_COLOUR = {"macro": INK, "pro": ps.STANCE["pro"], "neutral": MUTED, "contra": ps.STANCE["contra"]}
 WINDOWS = ROOT / "data" / "interim" / "windows_stance.parquet"
 GOLD = ROOT / "annotation" / "03_gold_final.csv"
 SAMPLE = ROOT / "annotation" / "03_gold_sample.csv"
@@ -171,10 +176,10 @@ def heat(ax, counts: pd.DataFrame, share: pd.DataFrame, vmax: float) -> None:
         if n:
             r, g, b, _ = SHADE(share.iat[i, j] / vmax)
             dark = 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.45  # white text on dark cells
-            ax.text(j, i, int(n), ha="center", va="center", fontsize=8, color="white" if dark else INK)
+            ax.text(j, i, int(n), ha="center", va="center", fontsize=8, color=ps.L["page"] if dark else INK)
     ax.set_xticks(np.arange(counts.shape[1] + 1) - 0.5, minor=True)
     ax.set_yticks(np.arange(counts.shape[0] + 1) - 0.5, minor=True)
-    ax.grid(which="minor", color="white", lw=2)  # gap between cells
+    ax.grid(which="minor", color=ps.L["surface"], lw=2)  # gap between cells
     ax.tick_params(which="minor", length=0)
     for side in ax.spines.values():
         side.set_visible(False)
@@ -187,10 +192,11 @@ def f1_figure(sc: pd.DataFrame) -> None:
     panels = [("macro", "macro-F1", 0.6), ("pro", "F1 pro", 0.5), ("neutral", "F1 neutral", None), ("contra", "F1 contra", 0.5)]
     fig, axes = plt.subplots(1, 4, figsize=(10, 0.42 * len(methods) + 1.3), sharey=True, sharex=True)
     for ax, (c, title, line) in zip(axes, panels):
+        col = CLASS_COLOUR[c]  # stance colour per class panel, ink for macro-F1
         for i, m in enumerate(methods):
             r = w.loc[(m, c)]
-            ax.plot([r["f1_ci_low"], r["f1_ci_high"]], [i, i], color=INK, lw=2, solid_capstyle="round")
-            ax.plot(r["f1"], i, "o", ms=6, color=INK)
+            ax.plot([r["f1_ci_low"], r["f1_ci_high"]], [i, i], color=col, lw=2, solid_capstyle="round")
+            ax.plot(r["f1"], i, "o", ms=6, color=col)
             ax.annotate(f"{r['f1']:.2f}", (r["f1"], i), xytext=(0, 6), textcoords="offset points",
                         ha="center", fontsize=7, color=INK)
         if line is not None:

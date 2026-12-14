@@ -34,6 +34,9 @@ import pandas as pd
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+import plot_style as ps  # noqa: E402
+
+ps.apply()
 
 ROOT = Path(__file__).resolve().parents[1]
 TABLES = ROOT / "results" / "4_modeling" / "tables"
@@ -50,7 +53,9 @@ def module(name: str):
 TS = module("08_timeseries")
 S = TS.S
 NAMES = {"llm": "LLM", "embeddings": "embeddings"}
-INK, MUTED, GRID = "#333333", "#999999", "#e5e5e5"
+INK, MUTED, GRID = ps.L["ink"], ps.L["ink_2"], ps.L["grid"]  # config/design.yaml
+PRO = ps.STANCE["pro"]
+PRED_COLOUR = {"trends": ps.C["trends"], "anomaly_global": ps.C["temperature"], "anomaly_de": ps.C["temperature_de"]}
 
 
 def monthly(m: str) -> pd.DataFrame:
@@ -105,7 +110,7 @@ def figure_share(series: dict[str, pd.DataFrame], parties: dict[str, pd.DataFram
         x, y = pd.to_datetime(p["month"]), p["pro_share"]
         if k == 0:
             ax.plot(x, y, "o", ms=2.5, color=MUTED, alpha=0.6)
-        ax.plot(x, y.rolling(12, min_periods=6, center=True).mean(), color=INK, lw=2 if k == 0 else 1.2,
+        ax.plot(x, y.rolling(12, min_periods=6, center=True).mean(), color=PRO, lw=2 if k == 0 else 1.2,
                 ls="-" if k == 0 else "--", label=f"{NAMES.get(m, m)}, 12-month mean")
     ax.set_title(f"All parties, monthly (dots: {NAMES.get(next(iter(series)))}, months with "
                  f"≥ {S['h1b_min_windows']} windows)", fontsize=9, loc="left")
@@ -113,7 +118,7 @@ def figure_share(series: dict[str, pd.DataFrame], parties: dict[str, pd.DataFram
     axes = [ax]
     for i, (party, q) in enumerate(parties.items()):
         a = fig.add_subplot(grid[1 + i // 3, i % 3], sharey=ax, sharex=ax)
-        a.plot(q["quarter"].dt.start_time, q["pro_share"], color=INK, lw=1.2, marker="o", ms=2.5)
+        a.plot(q["quarter"].dt.start_time, q["pro_share"], color=PRO, lw=1.2, marker="o", ms=2.5)
         a.set_title(f"{party}, quarterly", fontsize=9, loc="left")
         axes.append(a)
     for a in axes:
@@ -133,10 +138,11 @@ def figure_effects(out: pd.DataFrame) -> None:
     models = list(dict.fromkeys(out["model_label"]))
     fig, axes = plt.subplots(1, 3, figsize=(9, 0.32 * len(models) + 1.4), sharey=True, sharex=True)
     for ax, c in zip(axes, TS.H1_PREDS):
+        col = PRED_COLOUR.get(c, ps.C["disasters"])  # concept colour of the predictor
         for i, label in enumerate(models):
             r = out[(out["model_label"] == label) & (out["test"] == f"effect {c}")].iloc[0]
-            ax.plot([r["ci_low"], r["ci_high"]], [i, i], color=INK, lw=2, solid_capstyle="round")
-            ax.plot(r["estimate"], i, "o", ms=6, color=INK, mfc=INK if i == 0 else "white", mew=1.5)
+            ax.plot([r["ci_low"], r["ci_high"]], [i, i], color=col, lw=2, solid_capstyle="round")
+            ax.plot(r["estimate"], i, "o", ms=6, color=col, mfc=col if i == 0 else ps.L["surface"], mew=1.5)
         ax.axvline(0, color=MUTED, lw=1)
         ax.set_title(TS.LABELS[c], fontsize=9, loc="left")
         ax.tick_params(labelsize=8, length=0)

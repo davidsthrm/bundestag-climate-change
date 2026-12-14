@@ -134,20 +134,20 @@ def figure(out: pd.DataFrame) -> None:
                 r, pos = d.loc[v], i + (j - 0.5) * 0.3
                 ax.plot([r["ci_low"], r["ci_high"]], [pos, pos], color=TS.COLORS[j], lw=2, solid_capstyle="round")
                 ax.plot(r["estimate"], pos, "o", ms=6, mec=TS.COLORS[j], mew=1.5,
-                        mfc=TS.COLORS[j] if r["supported"] else "white",
+                        mfc=TS.COLORS[j] if r["supported"] else TS.ps.L["surface"],
                         label=TS.LABELS[y] if i == 0 else None)
-        ax.axvline(0, color="#999999", lw=1)
+        ax.axvline(0, color=TS.ps.L["axis"], lw=1)
         ax.set_title(title, fontsize=9, loc="left")
         ax.set_xlabel("standardized effect, 95 % CI", fontsize=8)
         ax.tick_params(labelsize=8)
-        ax.grid(axis="x", color="#e5e5e5", lw=0.8)
+        ax.grid(axis="x", color=TS.ps.L["grid"], lw=0.8)
         ax.set_axisbelow(True)
         for side in ("top", "right"):
             ax.spines[side].set_visible(False)
     axes[0].set_yticks(range(len(variants)), [v.replace("_", " ") for v in variants])
     axes[0].invert_yaxis()
     handles = [plt.Line2D([], [], color=c, marker="o", lw=2, ms=6, mec=c, mfc=c) for c in TS.COLORS]
-    handles.append(plt.Line2D([], [], color="#666666", marker="o", lw=0, ms=6, mfc="white", mew=1.5))
+    handles.append(plt.Line2D([], [], color=TS.ps.L["ink_2"], marker="o", lw=0, ms=6, mfc=TS.ps.L["surface"], mew=1.5))
     fig.legend(handles, [TS.LABELS[y] for y in TS.MEASURES.values()] + ["hollow = rule does not hold"],
                loc="upper center", ncol=3, fontsize=8, frameon=False)
     fig.tight_layout(rect=(0, 0, 1, 1 - 0.35 / fig.get_figheight()))

@@ -33,6 +33,9 @@ import yaml
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+import plot_style as ps  # noqa: E402
+
+ps.apply()
 
 ROOT = Path(__file__).resolve().parents[1]
 WINDOWS = ROOT / "data" / "interim" / "windows_stance.parquet"
@@ -115,14 +118,14 @@ def shares(d: pd.DataFrame, method: str, key: str, rng) -> list[dict]:
 def figure(sh: pd.DataFrame) -> None:
     methods = list(sh["method"].unique())
     order = S["gold_parties"] + ["other"]
-    colors = {"pro": "#2a9d8f", "neutral": "#bdbdbd", "contra": "#c0504d"}
+    colors = ps.STANCE
     fig, axes = plt.subplots(1, len(methods), figsize=(5 * len(methods), 4.3), squeeze=False, sharey=True)
     for ax, m in zip(axes[0], methods):
         p = sh[(sh["method"] == m) & (sh["grouping"] == "group")].pivot(index="group", columns="label", values="share")
         p = p.reindex([o for o in order if o in p.index])[LABELS]
         left = np.zeros(len(p))
         for label in LABELS:
-            ax.barh(p.index, p[label], left=left, color=colors[label], label=label)
+            ax.barh(p.index, p[label], left=left, color=colors[label], label=label, edgecolor=ps.L["surface"], linewidth=1)
             left += p[label].to_numpy()
         ax.invert_yaxis()
         ax.set_xlim(0, 1)
