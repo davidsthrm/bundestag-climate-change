@@ -171,5 +171,7 @@ Details: [methods.md, "Time series"](methods.md#time-series-8-12-14).
   serif font; lists of abbreviations, figures and tables only; chapters by CRISP-DM in the order and page
   budget of [paper.md](paper.md); statement of authorship and AI declaration in English ("we", two
   signatures); names of authors, lecturer and place only in the uncommitted `config/private.tex` (PR #39).
-- The paper lives in its own private repository, linked as the submodule `paper/`, and is edited in
-  Overleaf with its GitHub sync, i.e. directly on its `main`, without pull requests (PR #40).
+- The paper lives in its own private repository and is edited in Overleaf with its GitHub sync, i.e.
+  directly on its `main`, without pull requests (PR #40).
+- The paper repository is not a submodule of this one: a submodule pins one commit and was always
+  behind Overleaf; README and paper.md only name the repository (PR #47).
