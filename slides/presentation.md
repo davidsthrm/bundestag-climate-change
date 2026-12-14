@@ -4,54 +4,45 @@ paginate: true
 title: Heat Without Debate?
 lang: de
 style: |
+  /* Streifen tokens (config/design.yaml): ink #111111 / #5c5c5c, muted #8a8a8a, surface_2 #f4f4f4,
+     axis #bdbdbd, radius 4; accent = Bundestag #5b4bc4; stance pro #2166ac, contra #b2182b */
   section {
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    background: #ffffff; color: #191919;
+    font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+    background: #ffffff; color: #111111;
     padding: 56px 72px 48px; font-size: 26px; line-height: 1.4;
     justify-content: flex-start;
   }
-  h1 { font-size: 44px; font-weight: 700; color: #191919; margin: 0 0 6px; letter-spacing: -0.5px; }
-  h2 { font-size: 26px; font-weight: 400; color: #666666; margin: 0 0 28px; }
-  h3 { font-size: 22px; color: #257de0; text-transform: uppercase; letter-spacing: 1.5px; margin: 0 0 8px; }
-  strong { color: #191919; }
+  h1 { font-size: 44px; font-weight: 600; color: #111111; margin: 0 0 6px; letter-spacing: -0.3px; }
+  h2 { font-size: 26px; font-weight: 400; color: #5c5c5c; margin: 0 0 28px; }
+  h3 { font-size: 20px; font-weight: 600; color: #5b4bc4; text-transform: uppercase; letter-spacing: 1.5px; margin: 0 0 8px; }
+  strong { color: #111111; font-weight: 600; }
   ul { margin: 0; padding-left: 1.1em; } li { margin: 6px 0; }
-  li::marker { color: #257de0; }
-  section::after { color: #9c9c9c; font-size: 16px; }
-  header { color: #9c9c9c; font-size: 16px; }
+  li::marker { color: #5b4bc4; }
+  section::after { color: #8a8a8a; font-size: 16px; }
+  header { color: #8a8a8a; font-size: 16px; }
   img { display: block; margin: 0 auto; }
-  .muted { color: #666666; } .small { font-size: 19px; }
+  .muted { color: #5c5c5c; } .small { font-size: 19px; }
   .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
   .cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
   .cols4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-  .tile { background: #f5f7fa; border-radius: 14px; padding: 18px 22px; }
-  .tile b { display: block; font-size: 40px; line-height: 1.1; color: #191919; }
-  .tile span { color: #666666; font-size: 18px; }
-  .tile.accent { background: #257de0; } .tile.accent b, .tile.accent span { color: #ffffff; }
-  .badge { display: inline-block; font-size: 15px; padding: 2px 10px; border-radius: 99px;
-           background: #fff3d6; color: #7a5200; vertical-align: middle; margin-left: 8px; }
+  .tile { background: #f4f4f4; border-radius: 4px; padding: 18px 22px; border-left: 4px solid #bdbdbd; }
+  .tile b { display: block; font-size: 40px; font-weight: 600; line-height: 1.1; color: #111111; }
+  .tile span { color: #5c5c5c; font-size: 18px; }
+  .tile.accent { background: #5b4bc4; border-left-color: #2e2370; } .tile.accent b, .tile.accent span { color: #ffffff; }
+  .tile.pro { border-left-color: #2166ac; } .tile.contra { border-left-color: #b2182b; }
+  .tile.contra b { color: #b2182b; }
   .hyp { display: grid; grid-template-columns: 70px 1fr; gap: 6px 14px; margin: 10px 0; }
-  .hyp div:nth-child(odd) { font-weight: 700; color: #257de0; }
+  .hyp div:nth-child(odd) { font-weight: 600; color: #5b4bc4; }
   .flow { display: flex; gap: 10px; align-items: stretch; margin-top: 10px; }
-  .flow div { flex: 1; background: #f5f7fa; border-radius: 12px; padding: 14px; font-size: 19px; }
-  .flow div b { display: block; font-size: 21px; margin-bottom: 4px; }
-  .arrow { flex: 0 0 auto !important; background: none !important; padding: 14px 0 !important; color: #9c9c9c; font-size: 28px !important; }
-  /* method chart: categorical slots 1-4, values on the bars */
-  .chart { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; height: 330px; position: relative; margin-top: 14px; }
-  .grp { display: flex; flex-direction: column; justify-content: flex-end; }
-  .bars { display: flex; gap: 6px; align-items: flex-end; height: 290px; border-bottom: 2px solid #c7c7c7; }
-  .bar { flex: 1; border-radius: 4px 4px 0 0; position: relative; }
-  .bar i { position: absolute; top: -24px; left: 0; right: 0; text-align: center; font-style: normal; font-size: 15px; color: #191919; }
-  .grp p { text-align: center; margin: 8px 0 0; font-size: 19px; color: #666666; }
-  .crit { position: absolute; left: 0; right: 0; bottom: calc(40px + 290px * 0.6); border-top: 2px dashed #191919; }
-  .crit span { position: absolute; right: 0; top: -26px; font-size: 15px; background: #fff; padding: 0 4px; }
-  .legend { display: flex; gap: 22px; font-size: 18px; color: #666666; margin-top: 4px; }
-  .legend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
-  .s1 { background: #257de0; } .s2 { background: #f47230; } .s3 { background: #00b894; } .s4 { background: #f2a600; }
-  section.title { background: #191919; color: #efefef; justify-content: center; }
-  section.title h1 { color: #ffffff; font-size: 64px; } section.title h2 { color: #9c9c9c; }
+  .flow div { flex: 1; background: #f4f4f4; border-radius: 4px; padding: 14px; font-size: 19px; }
+  .flow div b { display: block; font-size: 21px; font-weight: 600; margin-bottom: 4px; }
+  .arrow { flex: 0 0 auto !important; background: none !important; padding: 14px 0 !important; color: #8a8a8a; font-size: 28px !important; }
+  img.stripes { position: absolute; left: 0; bottom: 0; width: 100%; height: 56px; }
+  section.title { background: #111111; color: #f2f2f2; justify-content: center; }
+  section.title h1 { color: #ffffff; font-size: 64px; } section.title h2 { color: #a8a8a8; }
   section.title::after { display: none; }
-  section.divider { background: #257de0; color: #ffffff; justify-content: center; }
-  section.divider h1 { color: #ffffff; } section.divider h2 { color: #d9e8fb; }
+  section.divider { background: #5b4bc4; color: #ffffff; justify-content: center; }
+  section.divider h1 { color: #ffffff; } section.divider h2 { color: #c4bbf6; }
 ---
 
 <!-- _class: title -->
@@ -62,6 +53,9 @@ style: |
 <p class="muted small">NLP-Projekt · 18. Dezember 2026</p>
 
 <!-- Teil 1 (Minute 0–10). Einstieg mit der Hitze-Zahl auf der nächsten Folie. -->
+
+
+<img class="stripes" src="img/07c_warming_stripes.png" alt="Warming Stripes 2004–2026">
 
 ---
 
@@ -110,7 +104,7 @@ style: |
 <div class="arrow">+</div>
 <div><b>Öffentlichkeit</b>Google Trends „Klimawandel“, zweimal exportiert (r = 0,998)</div>
 <div class="arrow">→</div>
-<div style="background:#257de0;color:#fff"><b>Monatspanel</b>273 Monate × 10 Gruppen</div>
+<div style="background:#5b4bc4;color:#fff"><b>Monatspanel</b>273 Monate × 10 Gruppen</div>
 </div>
 
 <div class="cols4" style="margin-top:30px">
@@ -183,18 +177,17 @@ style: |
 
 ### Evaluation · Stance
 
-# Das Sprachmodell gewinnt – vor allem bei contra
+# LLM und Embeddings bestehen die Kriterien
 
-<div class="chart">
-<div class="crit"><span>Kriterium 0,6</span></div>
-<div class="grp"><div class="bars"><div class="bar s1" style="height:27%"><i>0,27</i></div><div class="bar s2" style="height:36%"><i>0,36</i></div><div class="bar s3" style="height:71%"><i>0,71</i></div><div class="bar s4" style="height:80%"><i>0,80</i></div></div><p><b>Macro-F1</b></p></div>
-<div class="grp"><div class="bars"><div class="bar s1" style="height:28%"><i>0,28</i></div><div class="bar s2" style="height:73%"><i>0,73</i></div><div class="bar s3" style="height:85%"><i>0,85</i></div><div class="bar s4" style="height:90%"><i>0,90</i></div></div><p>pro</p></div>
-<div class="grp"><div class="bars"><div class="bar s1" style="height:41%"><i>0,41</i></div><div class="bar s2" style="height:13%"><i>0,13</i></div><div class="bar s3" style="height:60%"><i>0,60</i></div><div class="bar s4" style="height:49%"><i>0,49</i></div></div><p>neutral</p></div>
-<div class="grp"><div class="bars"><div class="bar s1" style="height:12%"><i>0,12</i></div><div class="bar s2" style="height:22%"><i>0,22</i></div><div class="bar s3" style="height:69%"><i>0,69</i></div><div class="bar s4" style="height:88%"><i>0,88</i></div></div><p>contra</p></div>
+![w:1130](img/03d_f1.png)
+
+<div class="cols3" style="margin-top:14px">
+<div class="tile"><b>0,76</b><span>LLM · Macro-F1 [0,64; 0,87]</span></div>
+<div class="tile"><b>0,72</b><span>Embeddings · Macro-F1 [0,59; 0,83]</span></div>
+<div class="tile"><b>+0,04</b><span>LLM vor Embeddings – Intervall [−0,10; 0,18] schließt 0 ein</span></div>
 </div>
-<div class="legend"><span><i class="s1"></i>Wortliste</span><span><i class="s2"></i>TF-IDF</span><span><i class="s3"></i>Embeddings</span><span><i class="s4"></i>LLM</span><span style="margin-left:auto">100 Testfenster, ungewichtet <span class="badge">LLM vorläufig</span></span></div>
 
-<!-- Gewichteter Macro-F1 LLM: 0,76 (95 % CI 0,64–0,87). Finale Werte aus #13. -->
+<!-- Gewichtet auf alle Fenster, 100 Testfenster, 95-%-Bootstrap. Wortliste 0,26 und TF-IDF 0,39 verfehlen das Kriterium. Für das Panel nehmen wir das LLM: höherer contra-F1 (0,88 vs. 0,63), keine Trainingsdaten nötig, kein signifikanter Unterschied. -->
 
 ---
 
@@ -206,13 +199,13 @@ style: |
 <div>
 
 - **13 von 23** neutralen Fenstern → als *pro* gelabelt
-- Typisch: Haushalt, Verfahren oder *eine* Maßnahme (Tempolimit, Emissionshandel) – ohne Haltung zum Klimaschutz an sich
+- Häufigster Fehler: Klima wird **nur erwähnt** (8 von 16 Fehlern) – Haushalt, Verfahren oder *eine* Maßnahme ohne Haltung zum Klimaschutz an sich
 - Dieselbe Grenze war auch für uns am schwierigsten: κ neutral = 0,54
 
 </div>
 <div>
-<div class="tile" style="margin-bottom:16px"><b>pro ↔ contra</b><span>verwechselt das Modell fast nie</span></div>
-<div class="tile"><b>13 von 16</b><span>contra-Testfenster sind AfD → contra außerhalb der AfD kaum gemessen</span></div>
+<div class="tile pro" style="margin-bottom:16px"><b>pro ↔ contra</b><span>verwechselt das Modell fast nie</span></div>
+<div class="tile contra"><b>13 von 16</b><span>contra-Testfenster sind AfD → contra außerhalb der AfD kaum gemessen</span></div>
 </div>
 </div>
 
@@ -287,7 +280,7 @@ style: |
 <div class="cols" style="grid-template-columns: 1.1fr 1fr">
 <div><img src="img/10_stance_party.png" style="height:430px"></div>
 <div>
-<div class="tile accent" style="margin-bottom:14px"><b>75 %</b><span>contra bei der AfD – überall sonst unter 6 %</span></div>
+<div class="tile contra" style="margin-bottom:14px"><b>75 %</b><span>contra bei der AfD – überall sonst unter 6 %</span></div>
 <div class="tile" style="margin-bottom:14px"><b>V = 0,50</b><span>Unterschied zwischen Parteien</span></div>
 <div class="tile"><b>V = 0,25 → 0,05</b><span>Regierung vs. Opposition – fast nur Zusammensetzung der Opposition</span></div>
 </div>
@@ -333,7 +326,7 @@ style: |
 <div class="cols3" style="margin-top:24px">
 <div class="tile"><span>Aufmerksamkeit</span><b style="font-size:26px;margin-top:6px">folgt eher der Öffentlichkeit als dem Klima – nach strenger Regel aber nicht gestützt</b></div>
 <div class="tile"><span>Hitze</span><b style="font-size:26px;margin-top:6px">hat keinen stabilen eigenen Effekt – und fällt meist in die Sommerpause</b></div>
-<div class="tile"><span>Haltung</span><b style="font-size:26px;margin-top:6px">ist eine Parteifrage; das lokale LLM ist die beste der drei Methoden</b></div>
+<div class="tile"><span>Haltung</span><b style="font-size:26px;margin-top:6px">ist eine Parteifrage – nur die AfD argumentiert überwiegend contra</b></div>
 </div>
 
 <p class="small muted" style="margin-top:30px">Deployment: reproduzierbare Pipeline, Projektseite mit allen Monatsreihen, Stance-Labels für alle 42.081 Fenster.</p>
@@ -346,3 +339,5 @@ style: |
 ## Fragen?
 
 <p class="muted small">Code, Daten-Log und Ergebnisse: öffentliches Projekt-Repository · Projektseite auf GitHub Pages</p>
+
+<img class="stripes" src="img/07c_warming_stripes.png" alt="Warming Stripes 2004–2026">
