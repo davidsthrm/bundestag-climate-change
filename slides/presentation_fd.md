@@ -103,8 +103,11 @@ style: |
   /* dot plot with intervals */
   .dots { position: absolute; left: 64px; top: 250px; width: 1152px; }
   .drow { position: relative; height: 82px; }
-  .dname { position: absolute; left: 0; top: 18px; width: 260px; font-size: 24px; }
-  .dname small { display: block; font-size: 15px; color: #8a8a8a; }
+  .dname { position: absolute; left: 0; top: 8px; width: 270px; font-size: 24px; }
+  .dname small { display: block; font-size: 16px; line-height: 1.25; color: #5c5c5c; margin-top: 2px; }
+  .gsteps { position: absolute; left: 64px; right: 64px; top: 606px; display: flex; align-items: center; gap: 10px; font-size: 19px; color: #111; border-top: 1px solid #e6e6e6; padding-top: 14px; }
+  .gsteps span { white-space: nowrap; }
+  .gsteps i { font-style: normal; color: #8a8a8a; }
   .dtrack { position: absolute; left: 290px; right: 90px; top: 0; height: 82px; }
   .dci { position: absolute; top: 37px; height: 6px; background: #c9c3ee; }
   .ddot { position: absolute; top: 28px; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; background: #5b4bc4; }
@@ -324,10 +327,11 @@ style: |
 <div class="t wide" style="top:96px">
 <h1>Wir haben 200 Redeausschnitte unabhängig voneinander gelabelt und stimmten mit κ = 0,68 überein</h1>
 </div>
-<div class="voice" style="top:250px"><div class="lab" style="border-color:#2166ac; color:#2166ac">pro<br><small style="font-weight:400;color:#5c5c5c;font-size:16px">123 Ausschnitte</small></div><div class="s">„Die größte Gefahr für Wälder, Arten und Ernten ist der <b>Klimawandel</b> und doch nicht das Windrad am Horizont.“<small>DIE LINKE, 2025</small></div></div>
-<div class="voice" style="top:390px"><div class="lab" style="border-color:#bdbdbd; color:#5c5c5c">neutral<br><small style="font-weight:400;color:#5c5c5c;font-size:16px">45 Ausschnitte</small></div><div class="s">„Vor über 30 Jahren beauftragte Shell eigene Wissenschaftler, um zu klären, ob der <b>Klimawandel</b> real ist.“<small>DIE LINKE, 2024</small></div></div>
-<div class="voice" style="top:530px"><div class="lab" style="border-color:#b2182b; color:#b2182b">contra<br><small style="font-weight:400;color:#5c5c5c;font-size:16px">32 Ausschnitte</small></div><div class="s">„Der Generalangriff auf die wirtschaftliche Freiheit findet im Übrigen auch unter dem Tarnbegriff ‚<b>Klimaschutz</b>‘ statt.“<small>AfD, 2019</small></div></div>
-<div class="credit" style="left:64px">Ein Ausschnitt: Treffer-Satz ± 2 Sätze. Gelabelt wird die Haltung zu Klimaschutzmaßnahmen. Hälfte Training, Hälfte Test.</div>
+<div class="voice" style="top:232px"><div class="lab" style="border-color:#2166ac; color:#2166ac">pro<br><small style="font-weight:400;color:#5c5c5c;font-size:16px">123 Ausschnitte</small></div><div class="s">„Die größte Gefahr für Wälder, Arten und Ernten ist der <b>Klimawandel</b> und doch nicht das Windrad am Horizont.“<small>DIE LINKE, 2025</small></div></div>
+<div class="voice" style="top:352px"><div class="lab" style="border-color:#bdbdbd; color:#5c5c5c">neutral<br><small style="font-weight:400;color:#5c5c5c;font-size:16px">45 Ausschnitte</small></div><div class="s">„Vor über 30 Jahren beauftragte Shell eigene Wissenschaftler, um zu klären, ob der <b>Klimawandel</b> real ist.“<small>DIE LINKE, 2024</small></div></div>
+<div class="voice" style="top:472px"><div class="lab" style="border-color:#b2182b; color:#b2182b">contra<br><small style="font-weight:400;color:#5c5c5c;font-size:16px">32 Ausschnitte</small></div><div class="s">„Der Generalangriff auf die wirtschaftliche Freiheit findet im Übrigen auch unter dem Tarnbegriff ‚<b>Klimaschutz</b>‘ statt.“<small>AfD, 2019</small></div></div>
+<div class="gsteps"><span>42.081 Ausschnitte</span><i>→</i><span>je 32 aus 6 Fraktionen + 8</span><i>→</i><span>200 gezogen</span><i>→</i><span>2 Personen, unabhängig</span><i>→</i><span>κ = 0,68</span><i>→</i><span>100 Training | 100 Test</span></div>
+<div class="credit" style="left:64px">Ein Ausschnitt: Treffer-Satz ± 2 Sätze. Gelabelt wird die Haltung zu Klimaschutzmaßnahmen. Gewichte rechnen die Ziehung auf alle Ausschnitte zurück.</div>
 
 ---
 
@@ -339,7 +343,7 @@ style: |
 <div class="t wide" style="top:96px">
 <h1>Das Sprachmodell und die Embeddings erkennen die Haltung, Wortliste und TF-IDF nicht</h1>
 </div>
-<div class="dots"><div class="drow"><div class="dname">Sprachmodell<small>gpt-oss-120b, ohne Training</small></div><div class="dtrack"><div class="dci" style="left:64.0%;width:23.0%"></div><div class="ddot" style="left:75.7%"></div><div class="dval" style="left:87.0%">0,76</div></div></div><div class="drow"><div class="dname">Embeddings<small>Qwen3 + Klassifikator</small></div><div class="dtrack"><div class="dci" style="left:59.0%;width:24.0%"></div><div class="ddot" style="left:72.2%"></div><div class="dval" style="left:83.0%">0,72</div></div></div><div class="drow" style="opacity:.45"><div class="dname">TF-IDF<small>Wortgewichte + Klassifikator</small></div><div class="dtrack"><div class="dci" style="left:28.0%;width:23.0%"></div><div class="ddot" style="left:39.3%"></div><div class="dval" style="left:28.0%; margin-left:-78px">0,39</div></div></div><div class="drow" style="opacity:.45"><div class="dname">Lexikon<small>Wortliste</small></div><div class="dtrack"><div class="dci" style="left:16.0%;width:19.0%"></div><div class="ddot" style="left:25.5%"></div><div class="dval" style="left:16.0%; margin-left:-78px">0,26</div></div></div><div class="dtrack" style="top:0; height:328px; position:absolute"><div class="dline" style="left:60%; top:0; bottom:0"><span>Kriterium 0,6</span></div></div></div>
+<div class="dots"><div class="drow"><div class="dname">Sprachmodell<small>gpt-oss-120b, liest nur unsere Annotationsregeln, kein Training</small></div><div class="dtrack"><div class="dci" style="left:64.0%;width:23.0%"></div><div class="ddot" style="left:75.7%"></div><div class="dval" style="left:87.0%">0,76</div></div></div><div class="drow"><div class="dname">Embeddings<small>Qwen3: Bedeutung als Vektor, darauf logistische Regression</small></div><div class="dtrack"><div class="dci" style="left:59.0%;width:24.0%"></div><div class="ddot" style="left:72.2%"></div><div class="dval" style="left:83.0%">0,72</div></div></div><div class="drow" style="opacity:.45"><div class="dname">TF-IDF<small>gewichtet typische Wörter, darauf logistische Regression</small></div><div class="dtrack"><div class="dci" style="left:28.0%;width:23.0%"></div><div class="ddot" style="left:39.3%"></div><div class="dval" style="left:28.0%; margin-left:-78px">0,39</div></div></div><div class="drow" style="opacity:.45"><div class="dname">Lexikon<small>Signalwörter wie „Klimahysterie“ oder „mehr Klimaschutz“</small></div><div class="dtrack"><div class="dci" style="left:16.0%;width:19.0%"></div><div class="ddot" style="left:25.5%"></div><div class="dval" style="left:16.0%; margin-left:-78px">0,26</div></div></div><div class="dtrack" style="top:0; height:328px; position:absolute"><div class="dline" style="left:60%; top:0; bottom:0"><span>Kriterium 0,6</span></div></div></div>
 <div class="daxis" style="border-top:1px solid #bdbdbd; padding-top:4px"><span style="left:0%">0</span><span style="left:25%">0,25</span><span style="left:50%">0,5</span><span style="left:75%">0,75</span><span style="left:100%">1</span></div>
 <div class="atitle" style="left:354px; right:154px; top:618px; text-align:center">Makro-F1: Mittel der F1-Werte für pro, neutral und contra (0 = nichts erkannt, 1 = alles richtig)</div>
 <div class="credit" style="left:64px">Makro-F1 auf 100 Test-Ausschnitten, gewichtet nach Ziehungswahrscheinlichkeit, Balken: 95-%-Bootstrap-Intervall</div>
