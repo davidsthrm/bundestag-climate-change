@@ -223,7 +223,7 @@ L 435.040704 49.882139
 L 439.407777 63.448556 
 L 443.679913 60.835765 
 L 447.999518 51.120597 
-" clip-path="url(#p8ffbe4be45)" style="fill: none; stroke: #c8c8c8; stroke-width: 1.1; stroke-linecap: square"/>
+" clip-path="url(#p8ffbe4be45)" style="fill: none; stroke-opacity: 0.35; stroke: #111111; stroke-width: 1.1; stroke-linecap: square"/>
    </g>
    <g id="line2d_18">
     <path d="M 57.953455 47.795653 
@@ -313,7 +313,7 @@ L 435.040704 36.762353
 L 439.407777 40.150588 
 L 443.679913 38.207336 
 L 447.999518 44.290247 
-" clip-path="url(#p8ffbe4be45)" style="fill: none; stroke: #c8c8c8; stroke-width: 1.1; stroke-linecap: square"/>
+" clip-path="url(#p8ffbe4be45)" style="fill: none; stroke-opacity: 0.35; stroke: #e3000f; stroke-width: 1.1; stroke-linecap: square"/>
    </g>
    <g id="line2d_19">
     <path d="M 57.953455 30.404429 
@@ -404,7 +404,7 @@ L 435.040704 27.577289
 L 439.407777 36.026883 
 L 443.679913 34.062935 
 L 447.999518 30.93344 
-" clip-path="url(#p8ffbe4be45)" style="fill: none; stroke: #c8c8c8; stroke-width: 1.1; stroke-linecap: square"/>
+" clip-path="url(#p8ffbe4be45)" style="fill: none; stroke-opacity: 0.35; stroke: #46962b; stroke-width: 1.1; stroke-linecap: square"/>
    </g>
    <g id="line2d_20">
     <path d="M 57.953455 32.296043 
@@ -485,7 +485,7 @@ L 435.040704 32.156471
 L 439.407777 32.480432 
 L 443.679913 37.707149 
 L 447.999518 23.251765 
-" clip-path="url(#p8ffbe4be45)" style="fill: none; stroke: #c8c8c8; stroke-width: 1.1; stroke-linecap: square"/>
+" clip-path="url(#p8ffbe4be45)" style="fill: none; stroke-opacity: 0.35; stroke: #be3075; stroke-width: 1.1; stroke-linecap: square"/>
    </g>
    <g id="line2d_21">
     <path d="M 57.953455 58.965068 
@@ -553,7 +553,7 @@ L 409.028139 45.06124
 L 413.347744 65.974436 
 L 417.714817 55.547128 
 L 422.08189 142.24609 
-" clip-path="url(#p8ffbe4be45)" style="fill: none; stroke: #c8c8c8; stroke-width: 1.1; stroke-linecap: square"/>
+" clip-path="url(#p8ffbe4be45)" style="fill: none; stroke-opacity: 0.35; stroke: #d4b000; stroke-width: 1.1; stroke-linecap: square"/>
    </g>
    <g id="line2d_22">
     <path d="M 300.705745 191.169076 
@@ -591,7 +591,7 @@ L 435.040704 212.882521
 L 439.407777 204.115945 
 L 443.679913 214.330084 
 L 447.999518 205.412477 
-" clip-path="url(#p8ffbe4be45)" style="fill: none; stroke: #b2182b; stroke-width: 1.1; stroke-linecap: square"/>
+" clip-path="url(#p8ffbe4be45)" style="fill: none; stroke: #009ee0; stroke-width: 1.1; stroke-linecap: square"/>
    </g>
    <g id="line2d_23">
     <path d="M 65.168618 60.585483 
@@ -849,7 +849,7 @@ L 447.999518 85.83681
 L 449.471032 85.83681 
 L 450.942545 84.755512 
 L 450.942545 84.755512 
-" clip-path="url(#p8ffbe4be45)" style="fill: none; stroke: #111111; stroke-width: 2.6; stroke-linecap: square"/>
+" clip-path="url(#p8ffbe4be45)" style="fill: none; stroke: #5b4bc4; stroke-width: 2.6; stroke-linecap: square"/>
    </g>
    <g id="line2d_24">
     <path d="M 297.43044 233.28 
@@ -862,18 +862,14 @@ L 470.592 233.28
 " style="fill: none; stroke: #bdbdbd; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_12">
-    <text style="font-size: 11px; font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif; text-anchor: start; fill: #b2182b" x="453.999518" y="208.492477" transform="rotate(-0 453.999518 208.492477)">AfD</text>
+    <text style="font-size: 11px; font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif; text-anchor: start; fill: #009ee0" x="453.999518" y="208.492477" transform="rotate(-0 453.999518 208.492477)">AfD</text>
    </g>
    <g id="text_13">
     <text style="font-size: 11px; font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif; fill: #111111" transform="translate(299.234231 140.777059)">AfD im Bundestag</text>
     <text style="font-size: 11px; font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif; fill: #111111" transform="translate(299.234231 155.077059)">ab Oktober 2017</text>
    </g>
-   <g id="text_14">
-    <text style="font-size: 11px; font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif; fill: #8a8a8a" transform="translate(455.26215 34.657529)">übrige</text>
-    <text style="font-size: 11px; font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif; fill: #8a8a8a" transform="translate(455.26215 48.957529)">Fraktionen</text>
-   </g>
    <g id="text_15">
-    <text style="font-weight: 600; font-size: 11px; font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif; text-anchor: start; fill: #111111" x="455.26215" y="101.100453" transform="rotate(-0 455.26215 101.100453)">alle</text>
+    <text style="font-weight: 600; font-size: 11px; font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif; text-anchor: start; fill: #5b4bc4" x="455.26215" y="101.100453" transform="rotate(-0 455.26215 101.100453)">alle</text>
    </g>
   </g>
  </g>

@@ -11,6 +11,8 @@ The figures in slides/img/ for presentation_ds.md stay unchanged.
 """
 from make_figures import BUNDESTAG, GRID, INK, INK_2, ROOT, stripe_color, yearly_anomaly  # sets Agg and rcParams
 
+import re  # noqa: E402
+
 import matplotlib.dates  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 import matplotlib.ticker  # noqa: E402
@@ -123,9 +125,33 @@ def trends_spike() -> None:
     save(fig, "fig_trends_spike.svg")
 
 
+# Party colours for the pro-share lines; the plot order in make_figures.pro_share() is
+# CDU/CSU, SPD, GRÜNE, DIE LINKE, FDP, AfD (line2d_17 .. line2d_22), then all parties (line2d_23).
+PARTY_LINES = {"line2d_17": "#111111", "line2d_18": "#e3000f", "line2d_19": "#46962b",
+               "line2d_20": "#be3075", "line2d_21": "#d4b000", "line2d_22": "#009ee0"}
+ALL_PARTIES = "#5b4bc4"
+FADED = 0.35  # opacity of the party lines except AfD
+
+
 def pro_share_copy() -> None:
-    src = ROOT / "slides" / "img" / "fig_pro_share.svg"
-    (OUT / "fig_pro_share.svg").write_text(src.read_text(encoding="utf-8").replace(PLEX, FONTS), encoding="utf-8")
+    """Copy of img/fig_pro_share.svg with the font fallback and party colours instead of grey / red;
+    all parties but AfD are faded.
+    The thick line of all parties becomes Bundestag purple, so it does not clash with CDU/CSU black;
+    the label "übrige Fraktionen" is dropped (the slide has a colour legend)."""
+    svg =(ROOT / "slides" / "img" / "fig_pro_share.svg").read_text(encoding="utf-8").replace(PLEX, FONTS)
+    for gid, colour in PARTY_LINES.items():
+        fade = "" if gid == "line2d_22" else f"stroke-opacity: {FADED}; "  # AfD stays strong
+        svg, n = re.subn(rf'(<g id="{gid}">.*?)stroke: #[0-9a-f]{{6}}', rf'\g<1>{fade}stroke: {colour}', svg, count=1, flags=re.S)
+        assert n == 1, gid
+    svg, n = re.subn(r'(<g id="line2d_23">.*?stroke: )#111111', rf'\g<1>{ALL_PARTIES}', svg, count=1, flags=re.S)
+    assert n == 1
+    svg, n = re.subn(r'(<g id="text_12">.*?fill: )#b2182b', r'\g<1>#009ee0', svg, count=1, flags=re.S)  # "AfD"
+    assert n == 1
+    svg, n = re.subn(r'(<g id="text_15">.*?fill: )#111111', rf'\g<1>{ALL_PARTIES}', svg, count=1, flags=re.S)  # "alle"
+    assert n == 1
+    svg, n = re.subn(r'\s*<g id="text_14">.*?</g>', '', svg, count=1, flags=re.S)  # "übrige Fraktionen"
+    assert n == 1
+    (OUT / "fig_pro_share.svg").write_text(svg, encoding="utf-8")
 
 
 def main() -> None:

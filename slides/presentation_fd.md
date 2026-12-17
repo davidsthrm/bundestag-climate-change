@@ -163,7 +163,7 @@ style: |
 
 <!-- _class: c1 -->
 
-<div class="bar" style="--p:8.0%"></div>
+<div class="bar" style="--p:8.3%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t" style="top:96px">
@@ -180,7 +180,7 @@ style: |
 
 <!-- _class: c1 -->
 
-<div class="bar" style="--p:12.0%"></div>
+<div class="bar" style="--p:12.5%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t" style="top:96px">
@@ -203,7 +203,7 @@ style: |
 
 <!-- _class: c1 -->
 
-<div class="bar" style="--p:16.0%"></div>
+<div class="bar" style="--p:16.7%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:96px">
@@ -220,7 +220,7 @@ style: |
 
 <!-- _class: c1 -->
 
-<div class="bar" style="--p:20.0%"></div>
+<div class="bar" style="--p:20.8%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:96px">
@@ -233,7 +233,7 @@ style: |
 
 <!-- _class: c1 -->
 
-<div class="bar" style="--p:24.0%"></div>
+<div class="bar" style="--p:25.0%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:96px">
@@ -249,7 +249,7 @@ style: |
 
 <!-- _class: c1 -->
 
-<div class="bar" style="--p:28.0%"></div>
+<div class="bar" style="--p:29.2%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 <div class="bg right" style="background-image:url(img/photos/plenarsaal_2022.jpg); background-position:100% 50%"></div>
 
@@ -267,24 +267,25 @@ style: |
 
 <!-- _class: c1 -->
 
-<div class="bar" style="--p:32.0%"></div>
+<div class="bar" style="--p:33.3%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:96px">
 <h1>Vier Hypothesen und ihre Kriterien standen fest, bevor wir das erste Ergebnis sahen</h1>
 </div>
-<table class="hyp">
+<table class="hyp" style="top:214px">
 <tr><td>H1</td><td>Der Bundestag folgt kurzfristig eher den Google-Suchen als Temperatur und Katastrophen</td><td>Suchen signifikant und stärker als das physikalische Signal</td></tr>
 <tr><td>H1b</td><td>Auch der Anteil der Pro-Klimaschutz-Passagen folgt diesen Signalen</td><td>explorativ, nur wenn die Haltung messbar ist</td></tr>
 <tr><td>H2</td><td>Deutsche Signale wirken stärker als globale</td><td>DWD gegen weltweite Temperatur, Katastrophen in Deutschland gegen weltweit</td></tr>
 <tr><td>H3</td><td>Die Haltung zum Klimaschutz trennt Parteien sowie Regierung und Opposition</td><td>drei Methoden, die beste mit Makro-F1 ≥ 0,6</td></tr>
 </table>
+<div style="position:absolute; left:64px; top:632px; width:1152px; padding-top:14px; border-top:1px solid #e6e6e6; font-size:20px; color:#5c5c5c">H1 und H2 gelten nur, wenn sie in allen <b style="color:#111">12 Robustheitsprüfungen</b> halten (Liste im Backup).</div>
 
 ---
 
 <!-- _class: c2 -->
 
-<div class="bar" style="--p:36.0%"></div>
+<div class="bar" style="--p:37.5%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:96px">
@@ -299,7 +300,7 @@ style: |
 
 <!-- _class: c2 -->
 
-<div class="bar" style="--p:40.0%"></div>
+<div class="bar" style="--p:41.7%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:96px">
@@ -321,7 +322,7 @@ style: |
 
 <!-- _class: c3 -->
 
-<div class="bar" style="--p:44.0%"></div>
+<div class="bar" style="--p:45.8%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:96px">
@@ -337,7 +338,7 @@ style: |
 
 <!-- _class: c3 -->
 
-<div class="bar" style="--p:48.0%"></div>
+<div class="bar" style="--p:50.0%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:96px">
@@ -352,7 +353,7 @@ style: |
 
 <!-- _class: c3 -->
 
-<div class="bar" style="--p:52.0%"></div>
+<div class="bar" style="--p:54.2%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:96px">
@@ -369,26 +370,7 @@ style: |
 
 <!-- _class: c4 -->
 
-<div class="bar" style="--p:56.0%"></div>
-<div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
-
-<div class="t wide" style="top:92px">
-<h1>Zwölf Prüfungen, eine Regel: Eine Hypothese gilt nur, wenn sie in allen zwölf hält</h1>
-</div>
-<div class="rob"><div class="r h"><span class="i">Nr.</span><span>Variante</span><span class="c">H1</span><span class="c">H2</span></div><div class="r"><span class="i">1</span><span>Hauptmodell</span><span class="n">–</span><span class="y">✓</span></div><div class="r sp"><span class="i">2</span><span>April 2022 interpoliert</span><span class="y">✓</span><span class="n">–</span></div><div class="r sp"><span class="i">3</span><span>Spitzenmonate weggelassen (Apr. 2022, Apr. 2023)</span><span class="y">✓</span><span class="n">–</span></div><div class="r"><span class="i">4</span><span>zweiter Trends-Export</span><span class="n">–</span><span class="y">✓</span></div><div class="r sp"><span class="i">5</span><span>zweiter Trends-Export, Spitze interpoliert</span><span class="y">✓</span><span class="n">–</span></div><div class="r"><span class="i">6</span><span>Trends-Thema „Klima“, mit Bruchmarker 2016</span><span class="n">–</span><span class="y">✓</span></div><div class="r"><span class="i">7</span><span>Trends-Thema „Klimaschutz“</span><span class="n">–</span><span class="y">✓</span></div><div class="r sp"><span class="i">8</span><span>Trends-Thema „Klimaschutz“, Spitze interpoliert</span><span class="y">✓</span><span class="n">–</span></div><div class="r"><span class="i">9</span><span>deutsche Temperatur (H1: statt der weltweiten, H2: allein)</span><span class="n">–</span><span class="n">–</span></div><div class="r"><span class="i">10</span><span>nur Verzögerungen 1–3 Monate, ohne Lag 0</span><span class="n">–</span><span class="y">✓</span></div><div class="r"><span class="i">11</span><span>Katastrophen: Todesopfer statt Anzahl</span><span class="y">✓</span><span class="n">–</span></div><div class="r"><span class="i">12</span><span>Katastrophen: Betroffene statt Anzahl</span><span class="n">–</span><span class="y">✓</span></div><div class="r sum"><span></span><span>gestützt</span><span class="y">5</span><span class="y">6</span></div></div>
-<div style="position:absolute; left:900px; top:236px; width:316px; font-size:20px; line-height:1.45">
-<div style="display:flex; align-items:center; gap:10px; font-size:17px; color:#5c5c5c"><span style="display:inline-block; width:28px; height:18px; background:#efedfa"></span>April-Spitze geglättet oder weggelassen</div>
-<div style="margin-top:26px; font-weight:600">H1 hält fast nur, wenn die April-Spitze behandelt ist.</div>
-<div style="margin-top:14px; font-weight:600">H2 hält fast nur, wenn sie im Modell bleibt.</div>
-<div style="margin-top:14px; color:#5c5c5c">Ein einziger Monat entscheidet über beide Hypothesen.</div>
-</div>
-<div class="credit" style="left:64px">Klima-Anteil der Sätze. ✓ = Effekt signifikant und stärker als das Vergleichssignal (Wald-Test). Regel vor den Ergebnissen festgelegt. Quelle: results/5_evaluation/tables/09_robustness.csv</div>
-
----
-
-<!-- _class: c4 -->
-
-<div class="bar" style="--p:60.0%"></div>
+<div class="bar" style="--p:58.3%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:92px">
@@ -419,7 +401,7 @@ style: |
 
 <!-- _class: c4 -->
 
-<div class="bar" style="--p:68.0%"></div>
+<div class="bar" style="--p:66.7%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:92px">
@@ -437,22 +419,7 @@ style: |
 
 <!-- _class: c4 -->
 
-<div class="bar" style="--p:72.0%"></div>
-<div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
-
-<div class="col" style="left:0; right:auto; width:400px; background-image:url(img/photos/camping_brasilia_2026.jpg); background-position:50% 50%"></div>
-<div class="t" style="left:460px; top:92px; width:756px">
-<h1>H2: Die deutsche Temperatur wirkt stärker als die weltweite, aber nur solange der April 2022 im Modell bleibt</h1>
-</div>
-<div class="fx" style="left:460px; top:300px; width:756px"><div class="fxrow"><div class="fxname">Temperatur<small>DE minus Welt, alle Monate</small></div><div class="fxtrack"><div class="fxci" style="left:32.4%;width:calc(68.3% - 32.4%);background:#8f1d12;opacity:.35"></div><div class="fxdot" style="left:50.4%;background:#8f1d12"></div><div class="fxval" style="left:calc(68.3% + 14px)">0,38 <span style="font-weight:400;color:#8a8a8a;font-size:16px">[0,12;&nbsp;0,64]</span></div></div></div><div class="fxrow"><div class="fxname">Temperatur<small>DE minus Welt, April 2022 geglättet</small></div><div class="fxtrack"><div class="fxci" style="left:22.0%;width:calc(58.6% - 22.0%);background:#8f1d12;opacity:.35"></div><div class="fxdot" style="left:40.7%;background:#8f1d12"></div><div class="fxval" style="left:calc(58.6% + 14px)">0,24 <span style="font-weight:400;color:#8a8a8a;font-size:16px">[−0,03;&nbsp;0,50]</span></div></div></div><div class="fxrow"><div class="fxname">Katastrophen<small>DE minus Rest der Welt</small></div><div class="fxtrack"><div class="fxci" style="left:4.1%;width:calc(43.5% - 4.1%);background:#1b9e77;opacity:.35"></div><div class="fxdot" style="left:23.5%;background:#1b9e77"></div><div class="fxval" style="left:calc(43.5% + 14px)">−0,01 <span style="font-weight:400;color:#8a8a8a;font-size:16px">[−0,29;&nbsp;0,27]</span></div></div></div><div class="fxtrack" style="position:absolute;top:0;height:198px"><div class="zero" style="left:24.1%"></div></div><div class="xaxis" style="left:270px; right:0; top:208px"><span style="left:6.9%">−0,25</span><span style="left:24.1%">0</span><span style="left:41.4%">0,25</span><span style="left:58.6%">0,5</span><span style="left:75.9%">0,75</span></div><div class="atitle" style="left:270px; right:0; top:236px; text-align:center">Differenz der standardisierten Effekte (0 = gleich stark)</div></div>
-<div class="stat" style="position:absolute; left:460px; top:566px"><b style="font-size:48px">6 von 12</b><span>Robustheitsprüfungen stützen H2</span></div>
-<div class="credit" style="left:460px">Differenz der standardisierten Effekte, 95-%-Intervall. Foto: Campingplatz Le Brasilia, Canet-en-Roussillon, Frankreich, nach dem Waldbrand vom 2. Juli 2026. Aurelio Cárdenas, CC BY 4.0</div>
-
----
-
-<!-- _class: c4 -->
-
-<div class="bar" style="--p:76.0%"></div>
+<div class="bar" style="--p:70.8%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="bg" style="background-image:url(img/photos/sitze_neitzel.jpg); background-position:50% 50%"></div>
@@ -461,19 +428,19 @@ style: |
 </div>
 <div style="position:absolute; left:64px; top:290px; width:700px">
 <div class="src" style="margin:0 0 14px; color:#111; font-weight:600">Bundestag, 25. Juni 2026, in der Hitzewoche</div>
-<div class="voice" style="position:relative; left:0; width:700px; grid-template-columns:110px 1fr"><div class="lab" style="border-color:#2166ac; color:#2166ac">CDU/CSU</div><div class="s" style="font-size:24px">„Denn unabhängig davon, welche Meinung man zum Klimawandel hat: Die Hitze ist da, die Gesundheitsfolgen sind da, und die Verantwortung ist auch da.“</div></div>
-<div class="voice" style="position:relative; left:0; width:700px; margin-top:26px; grid-template-columns:110px 1fr"><div class="lab" style="border-color:#b2182b; color:#b2182b">AfD</div><div class="s" style="font-size:24px">„Auch wenn das Wetter aktuell gerade heiß ist, steht das Klima nicht vor den katastrophalen Entwicklungen, die Sie in Horrorszenarien immer an die Wand malen.“</div></div>
+<div class="voice" style="position:relative; left:0; width:700px; grid-template-columns:110px 1fr"><div class="lab" style="border-color:#111; color:#111">CDU/CSU</div><div class="s" style="font-size:24px">„Denn unabhängig davon, welche Meinung man zum Klimawandel hat: Die Hitze ist da, die Gesundheitsfolgen sind da, und die Verantwortung ist auch da.“</div></div>
+<div class="voice" style="position:relative; left:0; width:700px; margin-top:26px; grid-template-columns:110px 1fr"><div class="lab" style="border-color:#009ee0; color:#009ee0">AfD</div><div class="s" style="font-size:24px">„Auch wenn das Wetter aktuell gerade heiß ist, steht das Klima nicht vor den katastrophalen Entwicklungen, die Sie in Horrorszenarien immer an die Wand malen.“</div></div>
 </div>
 <div class="credit" style="left:64px">Hitzewellen nach RKI; je zwei Sitzungswochen vorher und nachher, beschreibend, ohne Test. Oft liegt die Sommerpause dazwischen. Foto: Plenarsaal, 30. September 2019. Ole Neitzel, CC BY-SA 4.0</div>
 
 ---
 <!-- _class: c4 -->
 
-<div class="bar" style="--p:80.0%"></div>
+<div class="bar" style="--p:75.0%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:92px">
-<h1>2026 starben rund 16.000 Menschen in Deutschland an Hitze, siebenmal so viele wie 2025; der Klima-Anteil sank von 2,29 auf 1,84&nbsp;%</h1>
+<h1>2026 starben rund 16.000 Menschen in Deutschland an Hitze, siebenmal so viele wie 2025, doch der Klima-Anteil sank von 2,29 auf 1,84&nbsp;%</h1>
 </div>
 <div style="position:absolute; left:64px; top:262px; width:118px; font-size:17px; line-height:1.35">
 <div style="height:232px; color:#a50f15; font-weight:600">geschätzte Hitzetote pro Jahr</div>
@@ -493,17 +460,33 @@ style: |
 
 <!-- _class: c4 -->
 
-<div class="bar" style="--p:84.0%"></div>
+<div class="bar" style="--p:79.2%"></div>
+<div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
+
+<div class="col" style="left:0; right:auto; width:400px; background-image:url(img/photos/camping_brasilia_2026.jpg); background-position:50% 50%"></div>
+<div class="t" style="left:460px; top:92px; width:756px">
+<h1>H2: Die deutsche Temperatur wirkt stärker als die weltweite, aber nur solange der April 2022 im Modell bleibt</h1>
+</div>
+<div style="position:absolute; left:730px; top:240px; display:flex; gap:24px; font-size:16px; color:#5c5c5c"><span style="display:flex; align-items:center; gap:8px"><span style="display:inline-block; width:16px; height:16px; border-radius:50%; background:#5c5c5c"></span>Hauptmodell</span><span style="display:flex; align-items:center; gap:8px"><span style="display:inline-block; width:12px; height:12px; border-radius:50%; border:2px solid #8a8a8a"></span>April 2022 geglättet</span></div>
+<div class="fx" style="left:460px; top:268px; width:756px"><div class="fxrow"><div class="fxname">Temperatur<small>Deutschland</small></div><div class="fxtrack" style="right:110px"><div class="fxci" style="top:22px;left:41.0%;width:49.0%;background:#8f1d12;opacity:.35"></div><div class="fxdot" style="top:14px;left:65.0%;background:#8f1d12"></div><div class="fxci" style="top:47px;height:4px;left:28.0%;width:42.0%;background:#8f1d12;opacity:.18"></div><div class="fxdot" style="top:42px;width:14px;height:14px;margin-left:-7px;box-sizing:border-box;left:49.0%;background:#fff;border:2px solid #8f1d12"></div></div><div style="position:absolute; right:0; top:8px; width:100px; text-align:right; line-height:1.3"><b style="font-size:20px">0,25</b><br><span style="font-size:16px; color:#8a8a8a">0,09</span></div></div><div class="fxrow"><div class="fxname">Temperatur<small>weltweit</small></div><div class="fxtrack" style="right:110px"><div class="fxci" style="top:22px;left:13.0%;width:29.0%;background:#d7301f;opacity:.35"></div><div class="fxdot" style="top:14px;left:28.0%;background:#d7301f"></div><div class="fxci" style="top:47px;height:4px;left:12.0%;width:27.0%;background:#d7301f;opacity:.18"></div><div class="fxdot" style="top:42px;width:14px;height:14px;margin-left:-7px;box-sizing:border-box;left:26.0%;background:#fff;border:2px solid #d7301f"></div></div><div style="position:absolute; right:0; top:8px; width:100px; text-align:right; line-height:1.3"><b style="font-size:20px">−0,12</b><br><span style="font-size:16px; color:#8a8a8a">−0,14</span></div></div><div class="fxrow"><div class="fxname">Katastrophen<small>Deutschland</small></div><div class="fxtrack" style="right:110px"><div class="fxci" style="top:22px;left:24.0%;width:46.0%;background:#1b9e77;opacity:.35"></div><div class="fxdot" style="top:14px;left:47.0%;background:#1b9e77"></div><div class="fxci" style="top:47px;height:4px;left:31.0%;width:44.0%;background:#1b9e77;opacity:.18"></div><div class="fxdot" style="top:42px;width:14px;height:14px;margin-left:-7px;box-sizing:border-box;left:53.0%;background:#fff;border:2px solid #1b9e77"></div></div><div style="position:absolute; right:0; top:8px; width:100px; text-align:right; line-height:1.3"><b style="font-size:20px">0,07</b><br><span style="font-size:16px; color:#8a8a8a">0,13</span></div></div><div class="fxrow"><div class="fxname">Katastrophen<small>restliche Welt</small></div><div class="fxtrack" style="right:110px"><div class="fxci" style="top:22px;left:29.0%;width:38.0%;background:#1b9e77;opacity:.35"></div><div class="fxdot" style="top:14px;left:48.0%;background:#1b9e77"></div><div class="fxci" style="top:47px;height:4px;left:30.0%;width:35.0%;background:#1b9e77;opacity:.18"></div><div class="fxdot" style="top:42px;width:14px;height:14px;margin-left:-7px;box-sizing:border-box;left:48.0%;background:#fff;border:2px solid #1b9e77"></div></div><div style="position:absolute; right:0; top:8px; width:100px; text-align:right; line-height:1.3"><b style="font-size:20px">0,08</b><br><span style="font-size:16px; color:#8a8a8a">0,08</span></div></div><div class="fxtrack" style="position:absolute;top:0;height:264px;right:110px"><div class="zero" style="left:40%"></div></div><div class="xaxis" style="left:270px; right:110px; top:274px"><span style="left:15%">−0,25</span><span style="left:40%">0</span><span style="left:65%">0,25</span><span style="left:90%">0,5</span></div><div class="atitle" style="left:270px; right:110px; top:302px; text-align:center">standardisierter Effekt auf den Klima-Anteil (0 = kein Effekt)</div></div>
+<div style="position:absolute; left:460px; top:604px; font-size:19px; color:#5c5c5c"><b style="font-size:40px; font-weight:600; letter-spacing:-1px; color:#111">6 von 12</b>&nbsp; Robustheitsprüfungen stützen H2</div>
+<div class="credit" style="left:460px">Standardisierte Effekte auf den Klima-Anteil, Summe der Verzögerungen 0–3 Monate, 95-%-Intervall. Foto: Campingplatz Le Brasilia, Canet-en-Roussillon, Frankreich, nach dem Waldbrand vom 2. Juli 2026. Aurelio Cárdenas, CC BY 4.0</div>
+
+---
+
+<!-- _class: c4 -->
+
+<div class="bar" style="--p:83.3%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:92px">
 <h1>Fünf Fraktionen sprechen in mindestens 80&nbsp;% ihrer Ausschnitte für Klimaschutz, in AfD-Reden fällt das Wort Klimareligion</h1>
 </div>
-<div style="position:absolute; left:64px; top:250px; width:540px; border-top:8px solid #2166ac; padding-top:22px">
+<div style="position:absolute; left:64px; top:250px; width:540px; border-top:8px solid #46962b; padding-top:22px">
 <div class="quote" style="font-size:36px">„Die Klimakrise wird mehr und mehr zur Überlebensfrage dieses Jahrhunderts.“</div>
 <div class="src">GRÜNE, 6. September 2023</div>
 </div>
-<div style="position:absolute; left:676px; top:250px; width:540px; border-top:8px solid #b2182b; padding-top:22px">
+<div style="position:absolute; left:676px; top:250px; width:540px; border-top:8px solid #009ee0; padding-top:22px">
 <div class="quote" style="font-size:36px">„Und im deutschen Interesse wäre es, endlich dieser Klimareligion abzuschwören und die falschen Propheten in die Wüste zu schicken.“</div>
 <div class="src">AfD, 20. Oktober 2022</div>
 </div>
@@ -513,26 +496,27 @@ style: |
 
 <!-- _class: c4 -->
 
-<div class="bar" style="--p:88.0%"></div>
+<div class="bar" style="--p:87.5%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:92px">
-<h1>H3: 75&nbsp;% der AfD-Ausschnitte sind contra, bei allen anderen Fraktionen höchstens 5,4&nbsp;%</h1>
+<h1>H3: Die Haltung trennt vor allem die Parteien, Regierung und Opposition kaum</h1>
 </div>
-<div class="big" style="position:absolute; left:64px; top:236px; margin:0; color:#b2182b">75,4&nbsp;%</div>
-<div class="cap" style="position:absolute; left:64px; top:370px; width:420px">der AfD-Ausschnitte contra,<br><span class="nw">95-%-Intervall 73,9–76,8&nbsp;%</span></div>
+<div style="position:absolute; left:64px; top:250px; width:440px">
+<div style="border-top:4px solid #111; padding-top:10px"><div style="font-size:25px; font-weight:600">Parteien: <span style="color:#5b4bc4">deutlich</span></div><div style="font-size:19px; color:#5c5c5c; line-height:1.45; margin-top:6px">AfD 75&nbsp;% contra, alle anderen höchstens 5&nbsp;%</div></div>
+<div style="border-top:4px solid #111; padding-top:10px; margin-top:36px"><div style="font-size:25px; font-weight:600">Regierung vs. Opposition: <span style="color:#8a8a8a">kaum</span></div><div style="font-size:19px; color:#5c5c5c; line-height:1.45; margin-top:6px">Opposition 18&nbsp;% contra, Regierung 3&nbsp;%, fast nur wegen der AfD.<br>Innerhalb einer Partei: CDU/CSU 4 → 10&nbsp;%,<br>SPD und GRÜNE unverändert.</div></div>
+</div>
 <div style="position:absolute; left:560px; top:248px; width:656px"><div class="sb"><span>GRÜNE</span><div class="track"><div style="width:91.9%;background:#2166ac"></div><div style="width:7.0%;background:#d9d9d9"></div><div style="width:1.1%;background:#b2182b"></div></div><span class="num" style="color:#111">1,1&nbsp;%</span></div><div class="sb"><span>SPD</span><div class="track"><div style="width:86.8%;background:#2166ac"></div><div style="width:11.3%;background:#d9d9d9"></div><div style="width:1.9%;background:#b2182b"></div></div><span class="num" style="color:#111">1,9&nbsp;%</span></div><div class="sb"><span>DIE LINKE</span><div class="track"><div style="width:85.8%;background:#2166ac"></div><div style="width:11.3%;background:#d9d9d9"></div><div style="width:2.9%;background:#b2182b"></div></div><span class="num" style="color:#111">2,9&nbsp;%</span></div><div class="sb"><span>CDU/CSU</span><div class="track"><div style="width:80.1%;background:#2166ac"></div><div style="width:14.5%;background:#d9d9d9"></div><div style="width:5.4%;background:#b2182b"></div></div><span class="num" style="color:#111">5,4&nbsp;%</span></div><div class="sb"><span>FDP</span><div class="track"><div style="width:80.0%;background:#2166ac"></div><div style="width:14.5%;background:#d9d9d9"></div><div style="width:5.4%;background:#b2182b"></div></div><span class="num" style="color:#111">5,4&nbsp;%</span></div><div class="sb"><span>AfD</span><div class="track"><div style="width:12.6%;background:#2166ac"></div><div style="width:12.1%;background:#d9d9d9"></div><div style="width:75.4%;background:#b2182b"></div></div><span class="num" style="color:#b2182b">75,4&nbsp;%</span></div>
 <div class="xaxis" style="position:relative; margin:6px 0 0 136px; width:432px"><span style="left:0%">0</span><span style="left:25%">25</span><span style="left:50%">50</span><span style="left:75%">75</span><span style="left:100%">100&nbsp;%</span></div>
 <div style="margin:8px 0 0 136px; width:432px; text-align:center; font-size:15px; color:#5c5c5c">Anteil an den Ausschnitten der Fraktion</div>
 <div style="font-size:15px; color:#8a8a8a; margin-top:10px"><span style="color:#2166ac; font-weight:600">pro</span>&nbsp;&nbsp;<span style="color:#8a8a8a; font-weight:600">neutral</span>&nbsp;&nbsp;<span style="color:#b2182b; font-weight:600">contra</span>, Zahl: Anteil contra</div>
 </div>
-<div style="position:absolute; left:64px; top:520px; width:440px; font-size:20px; line-height:1.45"><span class="nw">Regierung gegen Opposition: contra</span> <span class="nw">2,7 % gegen 17,7 % (V = 0,25).</span><br><span class="nw">Innerhalb derselben Partei ist der Unterschied</span> <span class="nw">zwischen Regierung und Opposition</span> <span class="nw">klein (V = 0,05).</span></div>
-<div class="credit" style="left:64px">Labels des Sprachmodells für 42.080 Ausschnitte, 2004–2026. Partei gegen Label: Cramérs V = 0,50, Permutationstest p &lt; 0,001</div>
+<div class="credit" style="left:64px">Anteil contra an den Ausschnitten, Labels des Sprachmodells, 42.080 Ausschnitte 2004–2026. Cramérs V: Parteien 0,50 (p &lt; 0,001), Regierung/Opposition 0,25, innerhalb der Partei 0,05 (p = 0,02); Permutationstest über ganze Reden</div>
 
 ---
 <!-- _class: c4 -->
 
-<div class="bar" style="--p:92.0%"></div>
+<div class="bar" style="--p:91.7%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:92px">
@@ -546,13 +530,14 @@ style: |
 <div style="color:#5c5c5c"><span class="nw">Suchen 0,11 [−0,05; 0,27]</span><br><span class="nw">Temperatur 0,03 [−0,09; 0,16]</span><br><span class="nw">Katastrophen −0,06 [−0,23; 0,11]</span></div>
 <div style="color:#5c5c5c; margin-top:18px">Innerhalb jeder Fraktion ändert sich der Pro-Anteil nach 2017 um höchstens 3 Punkte.</div>
 </div>
-<div class="credit" style="left:64px">Schwarz: alle Fraktionen, gleitendes 12-Monats-Mittel; grau und rot: Fraktionen je Quartal (mind. 10 Ausschnitte). Labels des Sprachmodells, explorativ</div>
+<div style="position:absolute; left:900px; top:560px; width:316px; display:grid; grid-template-columns:1fr 1fr; row-gap:6px; font-size:16px; color:#5c5c5c"><span style="grid-column:1 / 3; display:flex; align-items:center; gap:8px; color:#5b4bc4; font-weight:600"><span style="display:inline-block; width:22px; height:5px; background:#5b4bc4"></span>alle Fraktionen</span><span style="display:flex; align-items:center; gap:8px"><span style="display:inline-block; width:22px; height:3px; background:#111111; opacity:0.35"></span>CDU/CSU</span><span style="display:flex; align-items:center; gap:8px"><span style="display:inline-block; width:22px; height:3px; background:#e3000f; opacity:0.35"></span>SPD</span><span style="display:flex; align-items:center; gap:8px"><span style="display:inline-block; width:22px; height:3px; background:#46962b; opacity:0.35"></span>GRÜNE</span><span style="display:flex; align-items:center; gap:8px"><span style="display:inline-block; width:22px; height:3px; background:#be3075; opacity:0.35"></span>DIE LINKE</span><span style="display:flex; align-items:center; gap:8px"><span style="display:inline-block; width:22px; height:3px; background:#d4b000; opacity:0.35"></span>FDP</span><span style="display:flex; align-items:center; gap:8px"><span style="display:inline-block; width:22px; height:3px; background:#009ee0"></span>AfD</span></div>
+<div class="credit" style="left:64px">Lila: alle Fraktionen, gleitendes 12-Monats-Mittel; farbig: Fraktionen je Quartal (mind. 10 Ausschnitte). Labels des Sprachmodells, explorativ</div>
 
 ---
 
 <!-- _class: c5 -->
 
-<div class="bar" style="--p:96.0%"></div>
+<div class="bar" style="--p:95.8%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:92px">
@@ -578,3 +563,38 @@ style: |
 <div style="position:absolute; left:64px; top:236px; width:1152px">
 <div class="vd" style="grid-template-columns:300px 1fr"><b>Regeln vor den Ergebnissen</b><span style="color:#5c5c5c">Mit geglättetem April 2022 hält H1 (0,46 [0,38; 0,55]).<br><span class="nw">Weil wir alle 12 Prüfungen verlangt haben, gilt H1 als nicht gestützt.</span></span></div><div class="vd" style="grid-template-columns:300px 1fr"><b>Sprachmodell ohne Training</b><span style="color:#5c5c5c"><span class="nw">gpt-oss-120b erkennt die Haltung ohne Beispiele am besten (0,76),</span><br><span class="nw">die Wortliste kommt auf 0,26.</span></span></div><div class="vd" style="grid-template-columns:300px 1fr"><b>Grenzen</b><span style="color:#5c5c5c"><span class="nw">Monatsdaten sind grob: Parlament und Öffentlichkeit reagieren oft im selben Monat.</span><br><span class="nw">Das Modell liest Erwähnungen als pro, contra stützt sich vor allem auf die AfD.</span></span></div><div class="vd" style="grid-template-columns:300px 1fr; border-bottom:1px solid #e6e6e6"><b>Nächste Schritte</b><span style="color:#5c5c5c"><span class="nw">Wochendaten und Ereignisdaten wie Klimagipfel oder Fluten;</span><br><span class="nw">die Pipeline auf jedem neuen Plenarprotokoll laufen lassen;</span><br><span class="nw">die Ergebnisseite ausbauen.</span></span></div>
 </div>
+
+---
+
+<!-- _class: title -->
+<!-- _paginate: false -->
+
+<div class="t wide" style="top:150px">
+<div class="title-main" style="font-size:60px; line-height:1.1">Falls noch Fragen offen geblieben sind, stellen Sie diese gerne.</div>
+</div>
+<div class="field-years"><span>1927</span><span>2026</span></div>
+<div class="field"></div>
+
+---
+
+<!-- _class: backup -->
+
+
+<div class="t wide" style="top:56px">
+<div class="kicker">Backup</div>
+<h1 style="margin-top:10px">Die 12 Robustheitsprüfungen: H1 hält fast nur mit geglättetem April 2022, H2 fast nur ohne</h1>
+</div>
+<div class="rob"><div class="r h"><span class="i">Nr.</span><span>Variante</span><span class="c">H1</span><span class="c">H2</span></div><div class="r"><span class="i">1</span><span>Hauptmodell</span><span class="n">–</span><span class="y">✓</span></div><div class="r sp"><span class="i">2</span><span>April 2022 interpoliert</span><span class="y">✓</span><span class="n">–</span></div><div class="r sp"><span class="i">3</span><span>Spitzenmonate weggelassen (Apr. 2022, Apr. 2023)</span><span class="y">✓</span><span class="n">–</span></div><div class="r"><span class="i">4</span><span>zweiter Trends-Export</span><span class="n">–</span><span class="y">✓</span></div><div class="r sp"><span class="i">5</span><span>zweiter Trends-Export, Spitze interpoliert</span><span class="y">✓</span><span class="n">–</span></div><div class="r"><span class="i">6</span><span>Trends-Thema „Klima“, mit Bruchmarker 2016</span><span class="n">–</span><span class="y">✓</span></div><div class="r"><span class="i">7</span><span>Trends-Thema „Klimaschutz“</span><span class="n">–</span><span class="y">✓</span></div><div class="r sp"><span class="i">8</span><span>Trends-Thema „Klimaschutz“, Spitze interpoliert</span><span class="y">✓</span><span class="n">–</span></div><div class="r"><span class="i">9</span><span>deutsche Temperatur (H1: statt der weltweiten, H2: allein)</span><span class="n">–</span><span class="n">–</span></div><div class="r"><span class="i">10</span><span>nur Verzögerungen 1–3 Monate, ohne Lag 0</span><span class="n">–</span><span class="y">✓</span></div><div class="r"><span class="i">11</span><span>Katastrophen: Todesopfer statt Anzahl</span><span class="y">✓</span><span class="n">–</span></div><div class="r"><span class="i">12</span><span>Katastrophen: Betroffene statt Anzahl</span><span class="n">–</span><span class="y">✓</span></div><div class="r sum"><span></span><span>gestützt</span><span class="y">5</span><span class="y">6</span></div></div>
+<div style="position:absolute; left:900px; top:236px; width:316px; display:flex; align-items:center; gap:10px; font-size:17px; color:#5c5c5c"><span style="display:inline-block; flex:0 0 28px; height:18px; background:#efedfa"></span>April-Spitze geglättet oder weggelassen</div>
+<div class="credit" style="left:64px">Klima-Anteil der Sätze. ✓ = Effekt signifikant und stärker als das Vergleichssignal (Wald-Test). Quelle: results/5_evaluation/tables/09_robustness.csv</div>
+
+---
+
+<!-- _class: backup -->
+
+<div class="t wide" style="top:40px">
+<div class="kicker">Backup</div>
+<h1 style="margin-top:8px">Die 12 Robustheitsprüfungen als Effekte mit Intervall</h1>
+</div>
+<img src="img/09_robustness.png" style="position:absolute; left:176px; top:136px; height:552px">
+<div class="credit" style="left:64px">Links H1: Effekt der Google-Suchen; rechts H2: Effekt der deutschen Temperatur. Standardisiert, 95-%-Intervall; gefüllt = Regel erfüllt, hohl = nicht erfüllt. (a) Klima-Sätze, (b) Hauptthema-Reden.</div>
