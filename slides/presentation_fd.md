@@ -374,12 +374,13 @@ style: |
 <!-- _class: c4 -->
 <!-- _paginate: false -->
 
-<div style="position:absolute; inset:0; background:#000 url(img/photos/doodle_earth_day_2022.png) center / contain no-repeat"></div>
-<div style="position:absolute; left:0; right:0; bottom:0; padding:18px 64px 20px; background:rgba(0,0,0,.75); color:#fff">
-<div style="font-size:30px; font-weight:600">Mögliche Erklärung: das Google-Doodle zum Earth Day, 22. April 2022</div>
-<div style="font-size:18px; color:#d9d9d9; margin-top:6px">Die Suchspitze liegt in der Woche vom 17. bis 24. April 2022. Das Doodle zeigte auf der Google-Startseite Zeitraffer-Aufnahmen der Folgen des Klimawandels.</div>
-<div style="font-size:11px; color:#a3a3a3; margin-top:8px">Bild: Google Doodle „Earth Day 2022“, Google</div>
+<div class="t wide" style="top:56px">
+<div class="kicker">Mögliche Erklärung für den April 2022</div>
+<h1 style="margin-top:10px">Am 22. April 2022 zeigte die Google-Startseite den Klimawandel im Zeitraffer</h1>
 </div>
+<img src="img/photos/doodle_earth_day_2022.png" style="position:absolute; left:32px; top:226px; width:1216px">
+<div style="position:absolute; left:64px; top:516px; width:1152px; font-size:22px; line-height:1.4; color:#5c5c5c">Kilimandscharo 1986 und 2020. Das Doodle zum Earth Day zeigte außerdem Gletscher in Grönland, die Korallenbleiche am Great Barrier Reef und das Waldsterben im Harz. Die Suchspitze „Klimawandel“ liegt in derselben Woche, 17. bis 24. April 2022.</div>
+<div class="credit" style="left:64px">Bild: Google Doodle „Earth Day 2022“ (doodles.google), Google Earth Timelapse. Ob ein Klick auf das Doodle zur Suche „Klimawandel“ führte, haben wir nicht geprüft.</div>
 
 ---
 
@@ -411,7 +412,7 @@ style: |
 <h1>H2: Die deutsche Temperatur wirkt stärker als die weltweite, aber nur solange der April 2022 im Modell bleibt</h1>
 </div>
 <div class="fx" style="left:460px; top:300px; width:756px"><div class="fxrow"><div class="fxname">Temperatur<small>DE minus Welt, alle Monate</small></div><div class="fxtrack"><div class="fxci" style="left:32.4%;width:calc(68.3% - 32.4%);background:#8f1d12;opacity:.35"></div><div class="fxdot" style="left:50.4%;background:#8f1d12"></div><div class="fxval" style="left:calc(68.3% + 14px)">0,38 <span style="font-weight:400;color:#8a8a8a;font-size:16px">[0,12;&nbsp;0,64]</span></div></div></div><div class="fxrow"><div class="fxname">Temperatur<small>DE minus Welt, April 2022 geglättet</small></div><div class="fxtrack"><div class="fxci" style="left:22.0%;width:calc(58.6% - 22.0%);background:#8f1d12;opacity:.35"></div><div class="fxdot" style="left:40.7%;background:#8f1d12"></div><div class="fxval" style="left:calc(58.6% + 14px)">0,24 <span style="font-weight:400;color:#8a8a8a;font-size:16px">[−0,03;&nbsp;0,50]</span></div></div></div><div class="fxrow"><div class="fxname">Katastrophen<small>DE minus Rest der Welt</small></div><div class="fxtrack"><div class="fxci" style="left:4.1%;width:calc(43.5% - 4.1%);background:#1b9e77;opacity:.35"></div><div class="fxdot" style="left:23.5%;background:#1b9e77"></div><div class="fxval" style="left:calc(43.5% + 14px)">−0,01 <span style="font-weight:400;color:#8a8a8a;font-size:16px">[−0,29;&nbsp;0,27]</span></div></div></div><div class="fxtrack" style="position:absolute;top:0;height:198px"><div class="zero" style="left:24.1%"></div></div><div class="xaxis" style="left:270px; right:0; top:208px"><span style="left:6.9%">−0,25</span><span style="left:24.1%">0</span><span style="left:41.4%">0,25</span><span style="left:58.6%">0,5</span><span style="left:75.9%">0,75</span></div><div class="atitle" style="left:270px; right:0; top:236px; text-align:center">Differenz der standardisierten Effekte (0 = gleich stark)</div></div>
-<div class="stat" style="position:absolute; left:460px; top:588px"><b style="font-size:48px">6 von 12</b><span>Robustheitsprüfungen stützen H2</span></div>
+<div class="stat" style="position:absolute; left:460px; top:566px"><b style="font-size:48px">6 von 12</b><span>Robustheitsprüfungen stützen H2</span></div>
 <div class="credit" style="left:460px">Differenz der standardisierten Effekte, 95-%-Intervall. Foto: Campingplatz Le Brasilia, Canet-en-Roussillon, Frankreich, nach dem Waldbrand vom 2. Juli 2026. Aurelio Cárdenas, CC BY 4.0</div>
 
 ---
@@ -505,6 +506,8 @@ style: |
 <h1>H1b: Der Pro-Anteil sank von 85 auf 75&nbsp;%, als die AfD 2017 in den Bundestag kam; in den anderen Fraktionen blieb er fast gleich</h1>
 </div>
 <img src="img/fd/fig_pro_share.svg" style="position:absolute; left:52px; top:250px; width:820px">
+<div class="atitle" style="left:34px; top:430px; transform:translate(-50%, -50%) rotate(-90deg); white-space:nowrap; font-size:15px">Ausschnitte mit Haltung pro</div>
+<div class="atitle" style="left:433px; top:626px; transform:translateX(-50%); font-size:15px">Jahr</div>
 <div style="position:absolute; left:900px; top:270px; width:316px; font-size:20px; line-height:1.45">
 <div style="font-weight:600; margin-bottom:6px">Kein Signal bewegt <span class="nw">den Pro-Anteil</span></div>
 <div style="color:#5c5c5c"><span class="nw">Suchen 0,11 [−0,05; 0,27]</span><br><span class="nw">Temperatur 0,03 [−0,09; 0,16]</span><br><span class="nw">Katastrophen −0,06 [−0,23; 0,11]</span></div>

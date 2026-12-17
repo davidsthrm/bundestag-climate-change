@@ -13,4 +13,6 @@ All photos come from Wikimedia Commons and are used under the licence named ther
 | `camping_brasilia_2026.jpg` | [Camping Le Brasilia incendie](https://commons.wikimedia.org/wiki/File:Camping_Le_Brasilia_incendie.jpg) | Aurelio Cárdenas | CC BY 4.0 | 2026-07-04 |
 | `sitze_neitzel.jpg` | [190930 Plenarsaal Sitze Reichstags-blue](https://commons.wikimedia.org/wiki/File:190930_Plenarsaal_Sitze_Reichstags-blue.jpg) | Ole Neitzel | CC BY-SA 4.0 | 2019-09-30 |
 
+Not from Commons, only in `slides/presentation_fd.md`: `doodle_earth_day_2022.png` is frame 6 of 39 (Kilimanjaro 1986 / 2020, cropped to the image area) of Google's Earth Day 2022 Doodle, [doodles.google/doodle/earth-day-2022](https://doodles.google/doodle/earth-day-2022/), GIF `earth-day-2022-6753651837109391.2-2xa.gif` (SHA-256 `ba2a786b…d6dc55`), downloaded 2026-12-17. © Google, imagery Google Earth Timelapse; shown with source credit in the talk only.
+
 Photos are downscaled to at most 1920 px. The DHBW logo (`slides/img/dhbw_ravensburg.png`) is the university's own mark.
