@@ -65,6 +65,16 @@ style: |
   .atitle { position: absolute; font-size: 16px; color: #5c5c5c; }
   .gl { position: absolute; border-top: 1px solid #e6e6e6; }
   .yl { position: absolute; text-align: right; font-size: 15px; color: #8a8a8a; }
+  /* robustness: one row per variant, check marks for H1 / H2 */
+  .rob { position: absolute; left: 64px; top: 222px; width: 780px; font-size: 17px; }
+  .rob .r { display: grid; grid-template-columns: 34px 1fr 64px 64px; height: 30px; align-items: center; border-top: 1px solid #e6e6e6; }
+  .rob .r.h { border-top: 0; font-size: 15px; color: #8a8a8a; }
+  .rob .r.sp { background: #efedfa; }
+  .rob .r.sum { border-top: 2px solid #111; font-weight: 600; }
+  .rob .i { color: #8a8a8a; font-size: 15px; padding-left: 6px; }
+  .rob .c { text-align: center; }
+  .rob .y { text-align: center; color: #5b4bc4; font-weight: 600; }
+  .rob .n { text-align: center; color: #bdbdbd; }
   /* stacked stance bars per party */
   .sb { display: grid; grid-template-columns: 120px 1fr 72px; column-gap: 16px; align-items: center; height: 40px; font-size: 19px; }
   .sb .track { display: flex; height: 24px; }
@@ -150,7 +160,7 @@ style: |
 
 <!-- _class: c1 -->
 
-<div class="bar" style="--p:8.3%"></div>
+<div class="bar" style="--p:8.0%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t" style="top:96px">
@@ -167,7 +177,7 @@ style: |
 
 <!-- _class: c1 -->
 
-<div class="bar" style="--p:12.5%"></div>
+<div class="bar" style="--p:12.0%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t" style="top:96px">
@@ -190,7 +200,7 @@ style: |
 
 <!-- _class: c1 -->
 
-<div class="bar" style="--p:16.7%"></div>
+<div class="bar" style="--p:16.0%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:96px">
@@ -207,7 +217,7 @@ style: |
 
 <!-- _class: c1 -->
 
-<div class="bar" style="--p:20.8%"></div>
+<div class="bar" style="--p:20.0%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:96px">
@@ -220,7 +230,7 @@ style: |
 
 <!-- _class: c1 -->
 
-<div class="bar" style="--p:25.0%"></div>
+<div class="bar" style="--p:24.0%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:96px">
@@ -236,7 +246,7 @@ style: |
 
 <!-- _class: c1 -->
 
-<div class="bar" style="--p:29.2%"></div>
+<div class="bar" style="--p:28.0%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 <div class="bg right" style="background-image:url(img/photos/plenarsaal_2022.jpg); background-position:100% 50%"></div>
 
@@ -254,7 +264,7 @@ style: |
 
 <!-- _class: c1 -->
 
-<div class="bar" style="--p:33.3%"></div>
+<div class="bar" style="--p:32.0%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:96px">
@@ -271,7 +281,7 @@ style: |
 
 <!-- _class: c2 -->
 
-<div class="bar" style="--p:37.5%"></div>
+<div class="bar" style="--p:36.0%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:96px">
@@ -286,7 +296,7 @@ style: |
 
 <!-- _class: c2 -->
 
-<div class="bar" style="--p:41.7%"></div>
+<div class="bar" style="--p:40.0%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:96px">
@@ -308,7 +318,7 @@ style: |
 
 <!-- _class: c3 -->
 
-<div class="bar" style="--p:45.8%"></div>
+<div class="bar" style="--p:44.0%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:96px">
@@ -323,7 +333,7 @@ style: |
 
 <!-- _class: c3 -->
 
-<div class="bar" style="--p:50.0%"></div>
+<div class="bar" style="--p:48.0%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:96px">
@@ -338,7 +348,7 @@ style: |
 
 <!-- _class: c3 -->
 
-<div class="bar" style="--p:54.2%"></div>
+<div class="bar" style="--p:52.0%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:96px">
@@ -355,7 +365,26 @@ style: |
 
 <!-- _class: c4 -->
 
-<div class="bar" style="--p:58.3%"></div>
+<div class="bar" style="--p:56.0%"></div>
+<div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
+
+<div class="t wide" style="top:92px">
+<h1>Zwölf Prüfungen, eine Regel: Eine Hypothese gilt nur, wenn sie in allen zwölf hält</h1>
+</div>
+<div class="rob"><div class="r h"><span class="i">Nr.</span><span>Variante</span><span class="c">H1</span><span class="c">H2</span></div><div class="r"><span class="i">1</span><span>Hauptmodell</span><span class="n">–</span><span class="y">✓</span></div><div class="r sp"><span class="i">2</span><span>April 2022 interpoliert</span><span class="y">✓</span><span class="n">–</span></div><div class="r sp"><span class="i">3</span><span>Spitzenmonate weggelassen (Apr. 2022, Apr. 2023)</span><span class="y">✓</span><span class="n">–</span></div><div class="r"><span class="i">4</span><span>zweiter Trends-Export</span><span class="n">–</span><span class="y">✓</span></div><div class="r sp"><span class="i">5</span><span>zweiter Trends-Export, Spitze interpoliert</span><span class="y">✓</span><span class="n">–</span></div><div class="r"><span class="i">6</span><span>Trends-Thema „Klima“, mit Bruchmarker 2016</span><span class="n">–</span><span class="y">✓</span></div><div class="r"><span class="i">7</span><span>Trends-Thema „Klimaschutz“</span><span class="n">–</span><span class="y">✓</span></div><div class="r sp"><span class="i">8</span><span>Trends-Thema „Klimaschutz“, Spitze interpoliert</span><span class="y">✓</span><span class="n">–</span></div><div class="r"><span class="i">9</span><span>deutsche Temperatur (H1: statt der weltweiten, H2: allein)</span><span class="n">–</span><span class="n">–</span></div><div class="r"><span class="i">10</span><span>nur Verzögerungen 1–3 Monate, ohne Lag 0</span><span class="n">–</span><span class="y">✓</span></div><div class="r"><span class="i">11</span><span>Katastrophen: Todesopfer statt Anzahl</span><span class="y">✓</span><span class="n">–</span></div><div class="r"><span class="i">12</span><span>Katastrophen: Betroffene statt Anzahl</span><span class="n">–</span><span class="y">✓</span></div><div class="r sum"><span></span><span>gestützt</span><span class="y">5</span><span class="y">6</span></div></div>
+<div style="position:absolute; left:900px; top:236px; width:316px; font-size:20px; line-height:1.45">
+<div style="display:flex; align-items:center; gap:10px; font-size:17px; color:#5c5c5c"><span style="display:inline-block; width:28px; height:18px; background:#efedfa"></span>April-Spitze geglättet oder weggelassen</div>
+<div style="margin-top:26px; font-weight:600">H1 hält fast nur, wenn die April-Spitze behandelt ist.</div>
+<div style="margin-top:14px; font-weight:600">H2 hält fast nur, wenn sie im Modell bleibt.</div>
+<div style="margin-top:14px; color:#5c5c5c">Ein einziger Monat entscheidet über beide Hypothesen.</div>
+</div>
+<div class="credit" style="left:64px">Klima-Anteil der Sätze. ✓ = Effekt signifikant und stärker als das Vergleichssignal (Wald-Test). Regel vor den Ergebnissen festgelegt. Quelle: results/5_evaluation/tables/09_robustness.csv</div>
+
+---
+
+<!-- _class: c4 -->
+
+<div class="bar" style="--p:60.0%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:92px">
@@ -386,7 +415,7 @@ style: |
 
 <!-- _class: c4 -->
 
-<div class="bar" style="--p:66.7%"></div>
+<div class="bar" style="--p:68.0%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:92px">
@@ -404,7 +433,7 @@ style: |
 
 <!-- _class: c4 -->
 
-<div class="bar" style="--p:70.8%"></div>
+<div class="bar" style="--p:72.0%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="col" style="left:0; right:auto; width:400px; background-image:url(img/photos/camping_brasilia_2026.jpg); background-position:50% 50%"></div>
@@ -419,7 +448,7 @@ style: |
 
 <!-- _class: c4 -->
 
-<div class="bar" style="--p:75.0%"></div>
+<div class="bar" style="--p:76.0%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="bg" style="background-image:url(img/photos/sitze_neitzel.jpg); background-position:50% 50%"></div>
@@ -436,7 +465,7 @@ style: |
 ---
 <!-- _class: c4 -->
 
-<div class="bar" style="--p:79.2%"></div>
+<div class="bar" style="--p:80.0%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:92px">
@@ -460,7 +489,7 @@ style: |
 
 <!-- _class: c4 -->
 
-<div class="bar" style="--p:83.3%"></div>
+<div class="bar" style="--p:84.0%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:92px">
@@ -480,7 +509,7 @@ style: |
 
 <!-- _class: c4 -->
 
-<div class="bar" style="--p:87.5%"></div>
+<div class="bar" style="--p:88.0%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:92px">
@@ -499,7 +528,7 @@ style: |
 ---
 <!-- _class: c4 -->
 
-<div class="bar" style="--p:91.7%"></div>
+<div class="bar" style="--p:92.0%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:92px">
@@ -519,7 +548,7 @@ style: |
 
 <!-- _class: c5 -->
 
-<div class="bar" style="--p:95.8%"></div>
+<div class="bar" style="--p:96.0%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:92px">
