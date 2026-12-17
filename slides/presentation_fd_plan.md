@@ -37,6 +37,15 @@ figures in `slides/img/` stay unchanged.
     smoothed or dropped are shaded.
   - Backup slide 27: the robustness figure `img/09_robustness.png` (H1 Trends effect and H2 German temperature effect
     per variant, 95 % intervals, hollow = rule not met). Its labels are in English.
+  - Backup slide 28: model formula of the effect on slides 14, 16 and 19 (OLS on detrended, deseasonalised
+    z-scores, lags 0–3, effect = sum of the lag coefficients, Newey-West; H1 and H2 predictor sets), from
+    `src/08_timeseries.py`.
+  - Headings shortened to at most two lines, no semicolons.
+  - Doodle as a popup: slide 15 is slide 14 with a dimmed backdrop and the Doodle card on top, slide 16 is slide 14
+    again; both use `_paginate: hold`, so the arrow keys show and hide the popup while the page number stays 14.
+    Visible page numbers after that are two lower than the slide index (H2 is page 17).
+  - Limitations (slide 24) and outlook (slide 25), three points each; page number moved to bottom right;
+    progress bar counts visible pages (23).
   - Progress bar recomputed (the closing and backup slides have none).
   - Last render check: slide 8 spacing, slides 17, 20 (quotes), 25 and 26 seen; slides 19 (new H2 chart), 22
     (recolouring) and backup 27 not yet seen rendered.

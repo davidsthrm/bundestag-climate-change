@@ -13,7 +13,7 @@ style: |
     font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif; font-variant-numeric: tabular-nums;
     background: #fff; color: #111; padding: 0; font-size: 24px; line-height: 1.35;
   }
-  section::after { content: attr(data-marpit-pagination); position: absolute; right: 24px; top: 18px; bottom: auto; left: auto; padding: 0; font-size: 15px; color: #111; font-weight: 600; }
+  section::after { content: attr(data-marpit-pagination); position: absolute; right: 20px; bottom: 18px; top: auto; left: auto; padding: 2px 6px; border-radius: 3px; background: rgba(255,255,255,.85); font-size: 14px; color: #5c5c5c; font-weight: 600; }
   .t { position: absolute; left: 64px; top: 100px; width: 740px; }
   .t.wide { width: 1152px; }
   h1, .quote, .cap, .question, .s { text-wrap: balance; }
@@ -163,11 +163,11 @@ style: |
 
 <!-- _class: c1 -->
 
-<div class="bar" style="--p:8.3%"></div>
+<div class="bar" style="--p:8.7%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t" style="top:96px">
-<h1>Im zweitwärmsten Juni seit 2004 sprach der Bundestag nur gut halb so oft über das Klima wie im Mai</h1>
+<h1>Zweitwärmster Juni seit 2004, aber nur halb so viel Klima im Bundestag wie im Mai</h1>
 <div class="big">+3,0&nbsp;°C</div>
 <div class="cap">Juni 2026 in Deutschland, gegenüber dem Mittel 1991–2020 (DWD)</div>
 <div class="pair"><b>2,22&nbsp;%</b><span class="arrow">→</span><b class="accent">1,22&nbsp;%</b></div>
@@ -180,11 +180,11 @@ style: |
 
 <!-- _class: c1 -->
 
-<div class="bar" style="--p:12.5%"></div>
+<div class="bar" style="--p:13.0%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t" style="top:96px">
-<h1>2026 gab es in Deutschland 24,4 heiße Tage, so viele wie nie seit 1951</h1>
+<h1>2026 gab es in Deutschland 24,4 heiße Tage</h1>
 </div>
 <div class="atitle" style="left:64px; top:208px">Heiße Tage pro Jahr</div>
 <div class="gl" style="left:110px; width:654px; top:257px"></div><div class="yl" style="left:64px; width:38px; top:247px">25</div>
@@ -203,11 +203,11 @@ style: |
 
 <!-- _class: c1 -->
 
-<div class="bar" style="--p:16.7%"></div>
+<div class="bar" style="--p:17.4%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:96px">
-<h1>Seit 2022 waren 49 von 57 Monaten in Deutschland wärmer als normal, 2004 bis 2008 waren es 27 von 60</h1>
+<h1>Seit 2022 waren 49 von 57 Monaten wärmer als normal</h1>
 </div>
 <div class="tiles" style="left:64px; top:215px"><span class="yr">Jahr</span><div class="mh"><span>Jan</span><span>Feb</span><span>Mär</span><span>Apr</span><span>Mai</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Okt</span><span>Nov</span><span>Dez</span></div><span class="yr">2004</span><img src="img/months_2004.svg"><span class="yr">2005</span><span class="yr">2006</span><span class="yr">2007</span><span class="yr">2008</span></div>
 <div class="tiles" style="left:700px; top:215px"><span class="yr">Jahr</span><div class="mh"><span>Jan</span><span>Feb</span><span>Mär</span><span>Apr</span><span>Mai</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Okt</span><span>Nov</span><span>Dez</span></div><span class="yr">2022</span><img src="img/months_2022.svg"><span class="yr">2023</span><span class="yr">2024</span><span class="yr">2025</span><span class="yr">2026</span></div>
@@ -220,11 +220,11 @@ style: |
 
 <!-- _class: c1 -->
 
-<div class="bar" style="--p:20.8%"></div>
+<div class="bar" style="--p:21.7%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:96px">
-<h1>Der Klima-Anteil im Bundestag springt 2007 und 2019 nach oben und fällt danach wieder</h1>
+<h1>Der Klima-Anteil springt 2007 und 2019 hoch und fällt wieder</h1>
 </div>
 <img class="fig" style="top:196px; width:1200px" src="img/fd/fig_share_years.svg">
 <div class="credit" style="left:64px">Klima-Sätze je Jahr an allen Sätzen im Plenum, 2026 bis September. Farbband: globale Temperaturabweichung je Jahr (GISTEMP), Warming Stripes nach Ed Hawkins</div>
@@ -233,11 +233,11 @@ style: |
 
 <!-- _class: c1 -->
 
-<div class="bar" style="--p:25.0%"></div>
+<div class="bar" style="--p:26.1%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:96px">
-<h1>Forschungsfrage: Folgt die Aufmerksamkeit des Bundestags eher dem physikalischen Klimasignal oder der öffentlichen Aufmerksamkeit?</h1>
+<h1>Forschungsfrage: Folgt der Bundestag dem Klimasignal oder der öffentlichen Aufmerksamkeit?</h1>
 </div>
 <div class="half" style="left:64px; background-image:url(img/photos/gredos_2026.jpg); background-position:50% 50%"></div>
 <div class="half" style="left:648px; background-image:url(img/photos/fff_reichstag_2019.jpg); background-position:50% 20%"></div>
@@ -249,12 +249,12 @@ style: |
 
 <!-- _class: c1 -->
 
-<div class="bar" style="--p:29.2%"></div>
+<div class="bar" style="--p:30.4%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 <div class="bg right" style="background-image:url(img/photos/plenarsaal_2022.jpg); background-position:100% 50%"></div>
 
 <div class="t" style="top:150px; width:640px">
-<h1>Erweiterung: Wie unterscheiden sich die Parteien, auch in ihrer Haltung zum Klimaschutz?</h1>
+<h1>Erweiterung: Wie unterscheiden sich die Parteien in ihrer Haltung?</h1>
 <div style="margin-top:56px; font-size:26px; line-height:1.7">
 <div><b style="color:#2166ac">pro</b> <span style="color:#5c5c5c">für Klimaschutzmaßnahmen</span></div>
 <div><b style="color:#5c5c5c">neutral</b> <span style="color:#5c5c5c">erwähnt, ohne Position</span></div>
@@ -267,11 +267,11 @@ style: |
 
 <!-- _class: c1 -->
 
-<div class="bar" style="--p:33.3%"></div>
+<div class="bar" style="--p:34.8%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:96px">
-<h1>Vier Hypothesen und ihre Kriterien standen fest, bevor wir das erste Ergebnis sahen</h1>
+<h1>Vier Hypothesen, festgelegt vor dem ersten Ergebnis</h1>
 </div>
 <table class="hyp" style="top:214px">
 <tr><td>H1</td><td>Der Bundestag folgt kurzfristig eher den Google-Suchen als Temperatur und Katastrophen</td><td>Suchen signifikant und stärker als das physikalische Signal</td></tr>
@@ -285,11 +285,11 @@ style: |
 
 <!-- _class: c2 -->
 
-<div class="bar" style="--p:37.5%"></div>
+<div class="bar" style="--p:39.1%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:96px">
-<h1>Für 273 Monate legen wir 206.915 Reden neben Suchen, Temperatur und Katastrophen</h1>
+<h1>206.915 Reden aus 273 Monaten neben Suchen, Temperatur und Katastrophen</h1>
 </div>
 <img class="fig" style="left:52px; top:196px; width:780px" src="img/fd/fig_series.svg">
 <div class="inset" style="left:876px; top:214px; width:340px; height:420px; background-image:url(img/photos/altenahr_2021.jpg); background-position:50% 50%"></div>
@@ -300,11 +300,11 @@ style: |
 
 <!-- _class: c2 -->
 
-<div class="bar" style="--p:41.7%"></div>
+<div class="bar" style="--p:43.5%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:96px">
-<h1>Ein Wortfilter findet 64.891 Klima-Sätze; in einer Stichprobe handeln 98,6&nbsp;% davon vom Klima</h1>
+<h1>Ein Wortfilter findet 64.891 Klima-Sätze, 98,6&nbsp;% davon sind Treffer</h1>
 </div>
 <div style="position:absolute; left:64px; top:250px; width:740px">
 <div class="terms"><span style="display:inline-block; margin-right:22px; white-space:nowrap">klimawandel</span><span style="display:inline-block; margin-right:22px; white-space:nowrap">klimaschutz</span><span style="display:inline-block; margin-right:22px; white-space:nowrap">erderwärmung</span><span style="display:inline-block; margin-right:22px; white-space:nowrap">treibhausgas</span><span style="display:inline-block; margin-right:22px; white-space:nowrap">co2</span><span style="display:inline-block; margin-right:22px; white-space:nowrap">pariser abkommen</span><span style="display:inline-block; margin-right:22px; white-space:nowrap">kyoto</span><span style="display:inline-block; margin-right:22px; white-space:nowrap">ipcc</span><span style="display:inline-block; margin-right:22px; white-space:nowrap">1,5 grad</span><span style="display:inline-block; margin-right:22px; white-space:nowrap">emissionshandel</span><span style="display:inline-block; margin-right:22px; white-space:nowrap">extremwetter</span><span style="display:inline-block; margin-right:22px; white-space:nowrap">fridays for future</span></div>
@@ -322,11 +322,11 @@ style: |
 
 <!-- _class: c3 -->
 
-<div class="bar" style="--p:45.8%"></div>
+<div class="bar" style="--p:47.8%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:96px">
-<h1>Wir haben 200 Redeausschnitte unabhängig voneinander gelabelt und stimmten mit κ = 0,68 überein</h1>
+<h1>200 Ausschnitte, unabhängig doppelt gelabelt: κ = 0,68</h1>
 </div>
 <div class="voice" style="top:232px"><div class="lab" style="border-color:#2166ac; color:#2166ac">pro<br><small style="font-weight:400;color:#5c5c5c;font-size:16px">123 Ausschnitte</small></div><div class="s">„Die größte Gefahr für Wälder, Arten und Ernten ist der <b>Klimawandel</b> und doch nicht das Windrad am Horizont.“<small>DIE LINKE, 2025</small></div></div>
 <div class="voice" style="top:352px"><div class="lab" style="border-color:#bdbdbd; color:#5c5c5c">neutral<br><small style="font-weight:400;color:#5c5c5c;font-size:16px">45 Ausschnitte</small></div><div class="s">„Vor über 30 Jahren beauftragte Shell eigene Wissenschaftler, um zu klären, ob der <b>Klimawandel</b> real ist.“<small>DIE LINKE, 2024</small></div></div>
@@ -338,11 +338,11 @@ style: |
 
 <!-- _class: c3 -->
 
-<div class="bar" style="--p:50.0%"></div>
+<div class="bar" style="--p:52.2%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:96px">
-<h1>Das Sprachmodell und die Embeddings erkennen die Haltung, Wortliste und TF-IDF nicht</h1>
+<h1>Sprachmodell und Embeddings erkennen die Haltung, Wortliste und TF-IDF nicht</h1>
 </div>
 <div class="dots"><div class="drow"><div class="dname">Sprachmodell<small>gpt-oss-120b, liest nur unsere Annotationsregeln, kein Training</small></div><div class="dtrack"><div class="dci" style="left:64.0%;width:23.0%"></div><div class="ddot" style="left:75.7%"></div><div class="dval" style="left:87.0%">0,76</div></div></div><div class="drow"><div class="dname">Embeddings<small>Qwen3: Bedeutung als Vektor, darauf logistische Regression</small></div><div class="dtrack"><div class="dci" style="left:59.0%;width:24.0%"></div><div class="ddot" style="left:72.2%"></div><div class="dval" style="left:83.0%">0,72</div></div></div><div class="drow" style="opacity:.45"><div class="dname">TF-IDF<small>gewichtet typische Wörter, darauf logistische Regression</small></div><div class="dtrack"><div class="dci" style="left:28.0%;width:23.0%"></div><div class="ddot" style="left:39.3%"></div><div class="dval" style="left:28.0%; margin-left:-78px">0,39</div></div></div><div class="drow" style="opacity:.45"><div class="dname">Lexikon<small>Signalwörter wie „Klimahysterie“ oder „mehr Klimaschutz“</small></div><div class="dtrack"><div class="dci" style="left:16.0%;width:19.0%"></div><div class="ddot" style="left:25.5%"></div><div class="dval" style="left:16.0%; margin-left:-78px">0,26</div></div></div><div class="dtrack" style="top:0; height:328px; position:absolute"><div class="dline" style="left:60%; top:0; bottom:0"><span>Kriterium 0,6</span></div></div></div>
 <div class="daxis" style="border-top:1px solid #bdbdbd; padding-top:4px"><span style="left:0%">0</span><span style="left:25%">0,25</span><span style="left:50%">0,5</span><span style="left:75%">0,75</span><span style="left:100%">1</span></div>
@@ -353,11 +353,11 @@ style: |
 
 <!-- _class: c3 -->
 
-<div class="bar" style="--p:54.2%"></div>
+<div class="bar" style="--p:56.5%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:96px">
-<h1>Sein häufigster Fehler: Das Sprachmodell liest eine bloße Erwähnung als Zustimmung</h1>
+<h1>Häufigster Fehler: Eine bloße Erwähnung gilt als Zustimmung</h1>
 </div>
 <div style="position:absolute; left:64px; top:260px; width:1060px">
 <div class="quote" style="font-size:38px">„Die Zeitungen sind doch jeden Tag voll davon: <mark>Klimawandel</mark>, alternde Gesellschaft, anwachsende Verkehrslawinen, Krankheiten wie Alzheimer oder Krebs.“</div>
@@ -370,11 +370,11 @@ style: |
 
 <!-- _class: c4 -->
 
-<div class="bar" style="--p:58.3%"></div>
+<div class="bar" style="--p:60.9%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:92px">
-<h1>H1: Die Google-Suchen wirken nur, wenn man einen einzigen Monat glättet, April 2022</h1>
+<h1>H1: Die Google-Suchen wirken nur mit geglättetem April 2022</h1>
 </div>
 <div style="position:absolute; left:64px; top:250px; width:400px">
 <img src="img/fd/fig_trends_spike.svg" style="width:400px">
@@ -387,25 +387,43 @@ style: |
 ---
 
 <!-- _class: c4 -->
-<!-- _paginate: false -->
+<!-- _paginate: hold -->
 
-<div class="t wide" style="top:56px">
+<div class="bar" style="--p:60.9%"></div>
+<div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
+
+<div class="t wide" style="top:92px">
+<h1>H1: Die Google-Suchen wirken nur mit geglättetem April 2022</h1>
+</div>
+<div style="position:absolute; left:64px; top:250px; width:400px">
+<img src="img/fd/fig_trends_spike.svg" style="width:400px">
+<div class="cap" style="font-size:16px">Google-Suchen „Klimawandel“ je Monat</div>
+<div class="stat" style="margin-top:28px"><b style="font-size:48px">5 von 12</b><span>Robustheitsprüfungen stützen H1,<br>die Regel verlangt alle</span></div>
+</div>
+<div class="fx" style="left:500px; top:262px; width:716px"><div class="fxrow"><div class="fxname">Google-Suchen<small>alle Monate</small></div><div class="fxtrack"><div class="fxci" style="left:12.7%;width:calc(65.3% - 12.7%);background:#d99a00;opacity:.35"></div><div class="fxdot" style="left:38.9%;background:#d99a00"></div><div class="fxval" style="left:calc(65.3% + 14px)">0,44 <span style="font-weight:400;color:#8a8a8a;font-size:16px">[−0,06;&nbsp;0,94]</span></div></div></div><div class="fxrow"><div class="fxname">Google-Suchen<small>April 2022 geglättet</small></div><div class="fxtrack"><div class="fxci" style="left:35.8%;width:calc(44.7% - 35.8%);background:#d99a00;opacity:.35"></div><div class="fxdot" style="left:40.5%;background:#d99a00"></div><div class="fxval" style="left:calc(44.7% + 14px)">0,46 <span style="font-weight:400;color:#8a8a8a;font-size:16px">[0,38;&nbsp;0,55]</span></div></div></div><div class="fxrow"><div class="fxname">Temperatur weltweit<small></small></div><div class="fxtrack"><div class="fxci" style="left:4.2%;width:calc(22.1% - 4.2%);background:#d7301f;opacity:.35"></div><div class="fxdot" style="left:12.7%;background:#d7301f"></div><div class="fxval" style="left:calc(22.1% + 14px)">−0,05 <span style="font-weight:400;color:#8a8a8a;font-size:16px">[−0,22;&nbsp;0,11]</span></div></div></div><div class="fxrow"><div class="fxname">Katastrophen weltweit<small></small></div><div class="fxtrack"><div class="fxci" style="left:6.8%;width:calc(27.4% - 6.8%);background:#1b9e77;opacity:.35"></div><div class="fxdot" style="left:17.4%;background:#1b9e77"></div><div class="fxval" style="left:calc(27.4% + 14px)">0,03 <span style="font-weight:400;color:#8a8a8a;font-size:16px">[−0,17;&nbsp;0,22]</span></div></div></div><div class="fxtrack" style="position:absolute;top:0;height:264px"><div class="zero" style="left:15.8%"></div></div><div class="xaxis" style="left:270px; right:0; top:274px"><span style="left:2.7%">−0,25</span><span style="left:15.9%">0</span><span style="left:29.0%">0,25</span><span style="left:42.2%">0,5</span><span style="left:55.3%">0,75</span><span style="left:68.5%">1</span></div><div class="atitle" style="left:270px; right:0; top:302px; text-align:center">standardisierter Effekt auf den Klima-Anteil (0 = kein Effekt)</div></div>
+<div class="credit" style="left:64px">Standardisierte Effekte auf den Klima-Anteil, Summe der Verzögerungen 0–3 Monate, trend- und saisonbereinigt, 95-%-Intervall (Newey-West)</div>
+
+<div style="position:absolute; inset:0; background:rgba(17,17,17,.6)"></div>
+<div style="position:absolute; left:48px; top:72px; width:1184px; height:600px; background:#fff; border-radius:10px; box-shadow:0 12px 40px rgba(0,0,0,.35)">
+<div style="position:absolute; left:48px; top:36px; width:1088px">
 <div class="kicker">Mögliche Erklärung für den April 2022</div>
-<h1 style="margin-top:10px">Am 22. April 2022 zeigte die Google-Startseite den Klimawandel im Zeitraffer</h1>
+<h1 style="margin-top:8px; font-size:34px">Am 22. April 2022 zeigte die Google-Startseite den Klimawandel im Zeitraffer</h1>
 </div>
-<img src="img/photos/doodle_earth_day_2022.png" style="position:absolute; left:32px; top:226px; width:1216px">
-<div style="position:absolute; left:64px; top:516px; width:1152px; font-size:22px; line-height:1.4; color:#5c5c5c">Kilimandscharo 1986 und 2020. Das Doodle zum Earth Day zeigte außerdem Gletscher in Grönland, die Korallenbleiche am Great Barrier Reef und das Waldsterben im Harz. Die Suchspitze „Klimawandel“ liegt in derselben Woche, 17. bis 24. April 2022.</div>
-<div class="credit" style="left:64px">Bild: Google Doodle „Earth Day 2022“ (doodles.google), Google Earth Timelapse. Ob ein Klick auf das Doodle zur Suche „Klimawandel“ führte, haben wir nicht geprüft.</div>
+<img src="img/photos/doodle_earth_day_2022.png" style="position:absolute; left:48px; top:176px; width:1088px">
+<div style="position:absolute; left:48px; top:428px; width:1088px; font-size:20px; line-height:1.4; color:#5c5c5c">Kilimandscharo 1986 und 2020. Das Doodle zum Earth Day zeigte außerdem Gletscher in Grönland, die Korallenbleiche am Great Barrier Reef und das Waldsterben im Harz. Die Suchspitze „Klimawandel“ liegt in derselben Woche, 17. bis 24. April 2022.</div>
+<div style="position:absolute; left:48px; bottom:20px; font-size:11px; color:#8a8a8a">Bild: Google Doodle „Earth Day 2022“ (doodles.google), Google Earth Timelapse. Ob ein Klick auf das Doodle zur Suche „Klimawandel“ führte, haben wir nicht geprüft.</div>
+</div>
 
 ---
 
 <!-- _class: c4 -->
+<!-- _paginate: hold -->
 
-<div class="bar" style="--p:66.7%"></div>
+<div class="bar" style="--p:60.9%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:92px">
-<h1>H1: Die Google-Suchen wirken nur, wenn man einen einzigen Monat glättet, April 2022</h1>
+<h1>H1: Die Google-Suchen wirken nur mit geglättetem April 2022</h1>
 </div>
 <div style="position:absolute; left:64px; top:250px; width:400px">
 <img src="img/fd/fig_trends_spike.svg" style="width:400px">
@@ -419,12 +437,12 @@ style: |
 
 <!-- _class: c4 -->
 
-<div class="bar" style="--p:70.8%"></div>
+<div class="bar" style="--p:65.2%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="bg" style="background-image:url(img/photos/sitze_neitzel.jpg); background-position:50% 50%"></div>
 <div class="t" style="top:92px; width:760px">
-<h1>Nach 23 von 30 Hitzewellen seit 2016 sprach der Bundestag in den Sitzungswochen danach mehr über das Klima</h1>
+<h1>Nach 23 von 30 Hitzewellen sprach der Bundestag mehr über Klima</h1>
 </div>
 <div style="position:absolute; left:64px; top:290px; width:700px">
 <div class="src" style="margin:0 0 14px; color:#111; font-weight:600">Bundestag, 25. Juni 2026, in der Hitzewoche</div>
@@ -436,11 +454,11 @@ style: |
 ---
 <!-- _class: c4 -->
 
-<div class="bar" style="--p:75.0%"></div>
+<div class="bar" style="--p:69.6%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:92px">
-<h1>2026 starben rund 16.000 Menschen in Deutschland an Hitze, siebenmal so viele wie 2025, doch der Klima-Anteil sank von 2,29 auf 1,84&nbsp;%</h1>
+<h1>2026: siebenmal so viele Hitzetote wie 2025, aber weniger Klima im Bundestag</h1>
 </div>
 <div style="position:absolute; left:64px; top:262px; width:118px; font-size:17px; line-height:1.35">
 <div style="height:232px; color:#a50f15; font-weight:600">geschätzte Hitzetote pro Jahr</div>
@@ -460,12 +478,12 @@ style: |
 
 <!-- _class: c4 -->
 
-<div class="bar" style="--p:79.2%"></div>
+<div class="bar" style="--p:73.9%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="col" style="left:0; right:auto; width:400px; background-image:url(img/photos/camping_brasilia_2026.jpg); background-position:50% 50%"></div>
 <div class="t" style="left:460px; top:92px; width:756px">
-<h1>H2: Die deutsche Temperatur wirkt stärker als die weltweite, aber nur solange der April 2022 im Modell bleibt</h1>
+<h1>H2: Deutsche Temperatur wirkt stärker als weltweite, aber nur mit April 2022</h1>
 </div>
 <div style="position:absolute; left:730px; top:240px; display:flex; gap:24px; font-size:16px; color:#5c5c5c"><span style="display:flex; align-items:center; gap:8px"><span style="display:inline-block; width:16px; height:16px; border-radius:50%; background:#5c5c5c"></span>Hauptmodell</span><span style="display:flex; align-items:center; gap:8px"><span style="display:inline-block; width:12px; height:12px; border-radius:50%; border:2px solid #8a8a8a"></span>April 2022 geglättet</span></div>
 <div class="fx" style="left:460px; top:268px; width:756px"><div class="fxrow"><div class="fxname">Temperatur<small>Deutschland</small></div><div class="fxtrack" style="right:110px"><div class="fxci" style="top:22px;left:41.0%;width:49.0%;background:#8f1d12;opacity:.35"></div><div class="fxdot" style="top:14px;left:65.0%;background:#8f1d12"></div><div class="fxci" style="top:47px;height:4px;left:28.0%;width:42.0%;background:#8f1d12;opacity:.18"></div><div class="fxdot" style="top:42px;width:14px;height:14px;margin-left:-7px;box-sizing:border-box;left:49.0%;background:#fff;border:2px solid #8f1d12"></div></div><div style="position:absolute; right:0; top:8px; width:100px; text-align:right; line-height:1.3"><b style="font-size:20px">0,25</b><br><span style="font-size:16px; color:#8a8a8a">0,09</span></div></div><div class="fxrow"><div class="fxname">Temperatur<small>weltweit</small></div><div class="fxtrack" style="right:110px"><div class="fxci" style="top:22px;left:13.0%;width:29.0%;background:#d7301f;opacity:.35"></div><div class="fxdot" style="top:14px;left:28.0%;background:#d7301f"></div><div class="fxci" style="top:47px;height:4px;left:12.0%;width:27.0%;background:#d7301f;opacity:.18"></div><div class="fxdot" style="top:42px;width:14px;height:14px;margin-left:-7px;box-sizing:border-box;left:26.0%;background:#fff;border:2px solid #d7301f"></div></div><div style="position:absolute; right:0; top:8px; width:100px; text-align:right; line-height:1.3"><b style="font-size:20px">−0,12</b><br><span style="font-size:16px; color:#8a8a8a">−0,14</span></div></div><div class="fxrow"><div class="fxname">Katastrophen<small>Deutschland</small></div><div class="fxtrack" style="right:110px"><div class="fxci" style="top:22px;left:24.0%;width:46.0%;background:#1b9e77;opacity:.35"></div><div class="fxdot" style="top:14px;left:47.0%;background:#1b9e77"></div><div class="fxci" style="top:47px;height:4px;left:31.0%;width:44.0%;background:#1b9e77;opacity:.18"></div><div class="fxdot" style="top:42px;width:14px;height:14px;margin-left:-7px;box-sizing:border-box;left:53.0%;background:#fff;border:2px solid #1b9e77"></div></div><div style="position:absolute; right:0; top:8px; width:100px; text-align:right; line-height:1.3"><b style="font-size:20px">0,07</b><br><span style="font-size:16px; color:#8a8a8a">0,13</span></div></div><div class="fxrow"><div class="fxname">Katastrophen<small>restliche Welt</small></div><div class="fxtrack" style="right:110px"><div class="fxci" style="top:22px;left:29.0%;width:38.0%;background:#1b9e77;opacity:.35"></div><div class="fxdot" style="top:14px;left:48.0%;background:#1b9e77"></div><div class="fxci" style="top:47px;height:4px;left:30.0%;width:35.0%;background:#1b9e77;opacity:.18"></div><div class="fxdot" style="top:42px;width:14px;height:14px;margin-left:-7px;box-sizing:border-box;left:48.0%;background:#fff;border:2px solid #1b9e77"></div></div><div style="position:absolute; right:0; top:8px; width:100px; text-align:right; line-height:1.3"><b style="font-size:20px">0,08</b><br><span style="font-size:16px; color:#8a8a8a">0,08</span></div></div><div class="fxtrack" style="position:absolute;top:0;height:264px;right:110px"><div class="zero" style="left:40%"></div></div><div class="xaxis" style="left:270px; right:110px; top:274px"><span style="left:15%">−0,25</span><span style="left:40%">0</span><span style="left:65%">0,25</span><span style="left:90%">0,5</span></div><div class="atitle" style="left:270px; right:110px; top:302px; text-align:center">standardisierter Effekt auf den Klima-Anteil (0 = kein Effekt)</div></div>
@@ -476,11 +494,11 @@ style: |
 
 <!-- _class: c4 -->
 
-<div class="bar" style="--p:83.3%"></div>
+<div class="bar" style="--p:78.3%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:92px">
-<h1>Fünf Fraktionen sprechen in mindestens 80&nbsp;% ihrer Ausschnitte für Klimaschutz, in AfD-Reden fällt das Wort Klimareligion</h1>
+<h1>Fünf Fraktionen zu 80&nbsp;% pro Klimaschutz, die AfD spricht von Klimareligion</h1>
 </div>
 <div style="position:absolute; left:64px; top:250px; width:540px; border-top:8px solid #46962b; padding-top:22px">
 <div class="quote" style="font-size:36px">„Die Klimakrise wird mehr und mehr zur Überlebensfrage dieses Jahrhunderts.“</div>
@@ -496,11 +514,11 @@ style: |
 
 <!-- _class: c4 -->
 
-<div class="bar" style="--p:87.5%"></div>
+<div class="bar" style="--p:82.6%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:92px">
-<h1>H3: Die Haltung trennt vor allem die Parteien, Regierung und Opposition kaum</h1>
+<h1>H3: Die Haltung trennt die Parteien, Regierung und Opposition kaum</h1>
 </div>
 <div style="position:absolute; left:64px; top:250px; width:440px">
 <div style="border-top:4px solid #111; padding-top:10px"><div style="font-size:25px; font-weight:600">Parteien: <span style="color:#5b4bc4">deutlich</span></div><div style="font-size:19px; color:#5c5c5c; line-height:1.45; margin-top:6px">AfD 75&nbsp;% contra, alle anderen höchstens 5&nbsp;%</div></div>
@@ -516,11 +534,11 @@ style: |
 ---
 <!-- _class: c4 -->
 
-<div class="bar" style="--p:91.7%"></div>
+<div class="bar" style="--p:87.0%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:92px">
-<h1>H1b: Der Pro-Anteil sank von 85 auf 75&nbsp;%, als die AfD 2017 in den Bundestag kam; in den anderen Fraktionen blieb er fast gleich</h1>
+<h1>H1b: Mit der AfD 2017 sank der Pro-Anteil von 85 auf 75&nbsp;%</h1>
 </div>
 <img src="img/fd/fig_pro_share.svg" style="position:absolute; left:52px; top:250px; width:820px">
 <div class="atitle" style="left:34px; top:430px; transform:translate(-50%, -50%) rotate(-90deg); white-space:nowrap; font-size:15px">Ausschnitte mit Haltung pro</div>
@@ -537,11 +555,11 @@ style: |
 
 <!-- _class: c5 -->
 
-<div class="bar" style="--p:95.8%"></div>
+<div class="bar" style="--p:91.3%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:92px">
-<h1>Wie der Bundestag über das Klima spricht, entscheidet die Partei; wann er darüber spricht, erklären weder Hitze noch Suchen verlässlich</h1>
+<h1>Die Partei bestimmt, wie über Klima gesprochen wird. Wann, erklärt kein Signal verlässlich</h1>
 </div>
 <div style="position:absolute; left:64px; top:262px; width:1152px">
 <div class="vd"><b>H1</b><span>nicht gestützt</span><span style="color:#5c5c5c">Suchen wirken nur ohne den Ausreißer April 2022, 5 von 12 Prüfungen</span></div>
@@ -554,15 +572,24 @@ style: |
 ---
 <!-- _class: c5 -->
 
+<div class="bar" style="--p:95.7%"></div>
+<div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
+
+<div class="t wide" style="top:92px">
+<h1>Limitationen: Ein Ausreißer, grobe Monatsdaten und eine unsichere Haltung</h1>
+</div>
+<div style="position:absolute; left:64px; top:300px; width:1152px; display:grid; grid-template-columns:1fr 1fr 1fr; gap:48px"><div style="border-top:4px solid #8a8a8a; padding-top:16px"><div style="font-size:30px; font-weight:600">Ein Monat entscheidet</div><div style="font-size:23px; color:#5c5c5c; line-height:1.45; margin-top:10px">Der April 2022 trägt H1 allein. Google Trends ist ein relativer Index und anfällig für Ausreißer.</div></div><div style="border-top:4px solid #8a8a8a; padding-top:16px"><div style="font-size:30px; font-weight:600">Monate sind zu grob</div><div style="font-size:23px; color:#5c5c5c; line-height:1.45; margin-top:10px">Auf Hitzewellen reagiert der Bundestag in wenigen Sitzungswochen, im Monatsmittel geht das unter.</div></div><div style="border-top:4px solid #8a8a8a; padding-top:16px"><div style="font-size:30px; font-weight:600">Haltung ungenau</div><div style="font-size:23px; color:#5c5c5c; line-height:1.45; margin-top:10px">Das Sprachmodell hält Erwähnungen für Zustimmung. Das Goldset hat nur 200 Ausschnitte, wir selbst stimmen mit κ = 0,68 überein.</div></div></div>
+
+---
+<!-- _class: c5 -->
+
 <div class="bar" style="--p:100.0%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:92px">
-<h1>Gelernt: Ohne vorab festgelegte Regeln hätte ein einziger Monat H1 bestätigt</h1>
+<h1>Ausblick: Wochen und Ereignisse statt Monate</h1>
 </div>
-<div style="position:absolute; left:64px; top:236px; width:1152px">
-<div class="vd" style="grid-template-columns:300px 1fr"><b>Regeln vor den Ergebnissen</b><span style="color:#5c5c5c">Mit geglättetem April 2022 hält H1 (0,46 [0,38; 0,55]).<br><span class="nw">Weil wir alle 12 Prüfungen verlangt haben, gilt H1 als nicht gestützt.</span></span></div><div class="vd" style="grid-template-columns:300px 1fr"><b>Sprachmodell ohne Training</b><span style="color:#5c5c5c"><span class="nw">gpt-oss-120b erkennt die Haltung ohne Beispiele am besten (0,76),</span><br><span class="nw">die Wortliste kommt auf 0,26.</span></span></div><div class="vd" style="grid-template-columns:300px 1fr"><b>Grenzen</b><span style="color:#5c5c5c"><span class="nw">Monatsdaten sind grob: Parlament und Öffentlichkeit reagieren oft im selben Monat.</span><br><span class="nw">Das Modell liest Erwähnungen als pro, contra stützt sich vor allem auf die AfD.</span></span></div><div class="vd" style="grid-template-columns:300px 1fr; border-bottom:1px solid #e6e6e6"><b>Nächste Schritte</b><span style="color:#5c5c5c"><span class="nw">Wochendaten und Ereignisdaten wie Klimagipfel oder Fluten;</span><br><span class="nw">die Pipeline auf jedem neuen Plenarprotokoll laufen lassen;</span><br><span class="nw">die Ergebnisseite ausbauen.</span></span></div>
-</div>
+<div style="position:absolute; left:64px; top:300px; width:1152px; display:grid; grid-template-columns:1fr 1fr 1fr; gap:48px"><div style="border-top:4px solid #5b4bc4; padding-top:16px"><div style="font-size:30px; font-weight:600">Wochendaten</div><div style="font-size:23px; color:#5c5c5c; line-height:1.45; margin-top:10px">nach Sitzungswochen, wie bei den Hitzewellen</div></div><div style="border-top:4px solid #5b4bc4; padding-top:16px"><div style="font-size:30px; font-weight:600">Ereignisdaten</div><div style="font-size:23px; color:#5c5c5c; line-height:1.45; margin-top:10px">Klimagipfel, Fluten, Gerichtsurteile</div></div><div style="border-top:4px solid #5b4bc4; padding-top:16px"><div style="font-size:30px; font-weight:600">Größeres Goldset</div><div style="font-size:23px; color:#5c5c5c; line-height:1.45; margin-top:10px">vor allem mehr contra außerhalb der AfD</div></div></div>
 
 ---
 
@@ -582,7 +609,7 @@ style: |
 
 <div class="t wide" style="top:56px">
 <div class="kicker">Backup</div>
-<h1 style="margin-top:10px">Die 12 Robustheitsprüfungen: H1 hält fast nur mit geglättetem April 2022, H2 fast nur ohne</h1>
+<h1 style="margin-top:10px">12 Robustheitsprüfungen: H1 hält meist nur mit geglättetem April 2022, H2 meist nur ohne</h1>
 </div>
 <div class="rob"><div class="r h"><span class="i">Nr.</span><span>Variante</span><span class="c">H1</span><span class="c">H2</span></div><div class="r"><span class="i">1</span><span>Hauptmodell</span><span class="n">–</span><span class="y">✓</span></div><div class="r sp"><span class="i">2</span><span>April 2022 interpoliert</span><span class="y">✓</span><span class="n">–</span></div><div class="r sp"><span class="i">3</span><span>Spitzenmonate weggelassen (Apr. 2022, Apr. 2023)</span><span class="y">✓</span><span class="n">–</span></div><div class="r"><span class="i">4</span><span>zweiter Trends-Export</span><span class="n">–</span><span class="y">✓</span></div><div class="r sp"><span class="i">5</span><span>zweiter Trends-Export, Spitze interpoliert</span><span class="y">✓</span><span class="n">–</span></div><div class="r"><span class="i">6</span><span>Trends-Thema „Klima“, mit Bruchmarker 2016</span><span class="n">–</span><span class="y">✓</span></div><div class="r"><span class="i">7</span><span>Trends-Thema „Klimaschutz“</span><span class="n">–</span><span class="y">✓</span></div><div class="r sp"><span class="i">8</span><span>Trends-Thema „Klimaschutz“, Spitze interpoliert</span><span class="y">✓</span><span class="n">–</span></div><div class="r"><span class="i">9</span><span>deutsche Temperatur (H1: statt der weltweiten, H2: allein)</span><span class="n">–</span><span class="n">–</span></div><div class="r"><span class="i">10</span><span>nur Verzögerungen 1–3 Monate, ohne Lag 0</span><span class="n">–</span><span class="y">✓</span></div><div class="r"><span class="i">11</span><span>Katastrophen: Todesopfer statt Anzahl</span><span class="y">✓</span><span class="n">–</span></div><div class="r"><span class="i">12</span><span>Katastrophen: Betroffene statt Anzahl</span><span class="n">–</span><span class="y">✓</span></div><div class="r sum"><span></span><span>gestützt</span><span class="y">5</span><span class="y">6</span></div></div>
 <div style="position:absolute; left:900px; top:236px; width:316px; display:flex; align-items:center; gap:10px; font-size:17px; color:#5c5c5c"><span style="display:inline-block; flex:0 0 28px; height:18px; background:#efedfa"></span>April-Spitze geglättet oder weggelassen</div>
@@ -598,3 +625,32 @@ style: |
 </div>
 <img src="img/09_robustness.png" style="position:absolute; left:176px; top:136px; height:552px">
 <div class="credit" style="left:64px">Links H1: Effekt der Google-Suchen; rechts H2: Effekt der deutschen Temperatur. Standardisiert, 95-%-Intervall; gefüllt = Regel erfüllt, hohl = nicht erfüllt. (a) Klima-Sätze, (b) Hauptthema-Reden.</div>
+
+---
+
+<!-- _class: backup -->
+
+<div class="t wide" style="top:40px">
+<div class="kicker">Backup</div>
+<h1 style="margin-top:8px">So entsteht der Effekt auf Folie 14 und 17</h1>
+</div>
+<div style="position:absolute; left:64px; top:160px; width:1152px; font-size:30px; line-height:1.9; font-family:'Cambria Math','STIX Two Math','Latin Modern Math',serif">
+<div><i>y</i><sub>t</sub> = α + <span style="font-size:40px">Σ</span><sub><i>j</i></sub> <span style="font-size:40px">Σ</span><sub><i>k</i>=0…3</sub> β<sub><i>j,k</i></sub> · <i>x</i><sub><i>j</i>, <i>t</i>−<i>k</i></sub> + ε<sub>t</sub></div>
+<div>Effekt<sub><i>j</i></sub> = β<sub><i>j</i>,0</sub> + β<sub><i>j</i>,1</sub> + β<sub><i>j</i>,2</sub> + β<sub><i>j</i>,3</sub></div>
+</div>
+<div style="position:absolute; left:64px; top:330px; width:560px; font-size:19px; line-height:1.45; color:#333">
+<div style="font-weight:600; margin-bottom:6px">Die Größen</div>
+<b><i>y</i><sub>t</sub></b>: Klima-Anteil der Sätze im Monat <i>t</i><br>
+<b><i>x</i><sub><i>j</i></sub></b>: ein Signal (Suchen, Temperatur, Katastrophen), <i>k</i> = 0–3 Monate verzögert<br>
+<b>Vorher</b> bei jeder Reihe: Trend und Kalendermonat herausgerechnet, dann standardisiert (Mittel 0, Standardabweichung 1)<br>
+<b>Schätzung</b>: OLS mit Newey-West-Fehlern (6 Lags), daraus das 95-%-Intervall
+</div>
+<div style="position:absolute; left:676px; top:330px; width:540px; font-size:19px; line-height:1.45; color:#333">
+<div style="font-weight:600; margin-bottom:6px">Lesart</div>
+Effekt 0,25: Liegt ein Signal vier Monate lang eine Standardabweichung über seinem Normalwert, liegt der Klima-Anteil um 0,25 Standardabweichungen höher. 0 = kein Effekt.
+<div style="font-weight:600; margin:16px 0 6px">Zwei Modelle</div>
+<b>H1</b> (Folie 14): Suchen, Temperatur weltweit, Katastrophen weltweit<br>
+<b>H2</b> (Folie 17): Suchen, Temperatur Deutschland und weltweit, Katastrophen Deutschland und restliche Welt<br>
+Vergleich zweier Effekte: Wald-Test auf die Differenz
+</div>
+<div class="credit" style="left:64px">Code: src/08_timeseries.py; Einstellungen: config/settings.yaml (ts_lags, ts_trend_df = 6, ts_hac_lags = 6)</div>
