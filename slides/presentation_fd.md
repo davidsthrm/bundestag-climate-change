@@ -150,7 +150,7 @@ style: |
 
 <!-- _class: c1 -->
 
-<div class="bar" style="--p:9.1%"></div>
+<div class="bar" style="--p:8.3%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t" style="top:96px">
@@ -167,7 +167,7 @@ style: |
 
 <!-- _class: c1 -->
 
-<div class="bar" style="--p:13.6%"></div>
+<div class="bar" style="--p:12.5%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t" style="top:96px">
@@ -180,7 +180,7 @@ style: |
 <div class="gl" style="left:110px; width:654px; top:490px"></div><div class="yl" style="left:64px; width:38px; top:480px">10</div>
 <div class="gl" style="left:110px; width:654px; top:568px"></div><div class="yl" style="left:64px; width:38px; top:558px">5</div>
 <div class="gl" style="left:110px; width:654px; top:646px; border-color:#bdbdbd"></div><div class="yl" style="left:64px; width:38px; top:636px">0</div>
-<div class="atitle" style="left:772px; top:653px; font-size:15px">Jahr</div>
+<div class="atitle" style="left:804px; top:653px; font-size:15px">Jahr</div>
 <div class="hd" style="left:110px; width:654px"><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:47px;background:#fcdcd0"></div><div class="hd-yr">1951</div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:123px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:79px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:39px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:14px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:9px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:107px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:25px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:88px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:20px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:62px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:36px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:70px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:155px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:18px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:41px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:62px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:37px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:103px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:31px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:110px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:73px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:90px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:43px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:103px;background:#fcdcd0"></div><div class="hd-yr">1975</div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:159px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:19px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:29px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:36px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:23px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:34px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:102px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:155px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:51px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:41px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:67px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:26px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:33px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:73px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:92px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:82px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:150px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:29px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:253px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:164px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:47px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:80px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:110px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:80px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:88px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:115px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:97px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:296px;background:#fcdcd0"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:73px;background:#fc9272"></div><div class="hd-yr">2004</div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:118px;background:#fc9272"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:223px;background:#fc9272"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:75px;background:#fc9272"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:113px;background:#fc9272"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:71px;background:#fc9272"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:166px;background:#fc9272"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:66px;background:#fc9272"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:119px;background:#fc9272"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:163px;background:#fc9272"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:96px;background:#fc9272"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:274px;background:#fc9272"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:143px;background:#fc9272"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:106px;background:#fc9272"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:317px;background:#fc9272"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:264px;background:#fc9272"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:177px;background:#fc9272"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:71px;background:#fc9272"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:269px;background:#fc9272"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:179px;background:#fc9272"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:195px;background:#fc9272"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val"></div><div class="hd-bar" style="height:173px;background:#fc9272"></div><div class="hd-yr"></div></div><div class="hd-col"><div class="hd-val">24,4</div><div class="hd-bar" style="height:380px;background:#a50f15"></div><div class="hd-yr">2026</div></div></div>
 <div class="col" style="background-image:url(img/photos/berlin_hitze_2026.jpg); background-position:38% 50%"></div>
 <div class="credit" style="left:64px">Heiße Tage: Höchsttemperatur ab 30&nbsp;°C, Mittel über die Fläche Deutschlands (DWD, über Umweltbundesamt, Stand 26.11.2026)</div>
@@ -190,7 +190,7 @@ style: |
 
 <!-- _class: c1 -->
 
-<div class="bar" style="--p:18.2%"></div>
+<div class="bar" style="--p:16.7%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:96px">
@@ -207,7 +207,7 @@ style: |
 
 <!-- _class: c1 -->
 
-<div class="bar" style="--p:22.7%"></div>
+<div class="bar" style="--p:20.8%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:96px">
@@ -220,7 +220,7 @@ style: |
 
 <!-- _class: c1 -->
 
-<div class="bar" style="--p:27.3%"></div>
+<div class="bar" style="--p:25.0%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:96px">
@@ -236,7 +236,7 @@ style: |
 
 <!-- _class: c1 -->
 
-<div class="bar" style="--p:31.8%"></div>
+<div class="bar" style="--p:29.2%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 <div class="bg right" style="background-image:url(img/photos/plenarsaal_2022.jpg); background-position:100% 50%"></div>
 
@@ -254,7 +254,7 @@ style: |
 
 <!-- _class: c1 -->
 
-<div class="bar" style="--p:36.4%"></div>
+<div class="bar" style="--p:33.3%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:96px">
@@ -271,7 +271,7 @@ style: |
 
 <!-- _class: c2 -->
 
-<div class="bar" style="--p:40.9%"></div>
+<div class="bar" style="--p:37.5%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:96px">
@@ -286,7 +286,7 @@ style: |
 
 <!-- _class: c2 -->
 
-<div class="bar" style="--p:45.5%"></div>
+<div class="bar" style="--p:41.7%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:96px">
@@ -308,7 +308,7 @@ style: |
 
 <!-- _class: c3 -->
 
-<div class="bar" style="--p:50.0%"></div>
+<div class="bar" style="--p:45.8%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:96px">
@@ -323,7 +323,7 @@ style: |
 
 <!-- _class: c3 -->
 
-<div class="bar" style="--p:54.5%"></div>
+<div class="bar" style="--p:50.0%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:96px">
@@ -338,7 +338,7 @@ style: |
 
 <!-- _class: c3 -->
 
-<div class="bar" style="--p:59.1%"></div>
+<div class="bar" style="--p:54.2%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:96px">
@@ -355,7 +355,7 @@ style: |
 
 <!-- _class: c4 -->
 
-<div class="bar" style="--p:63.6%"></div>
+<div class="bar" style="--p:58.3%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:92px">
@@ -385,7 +385,7 @@ style: |
 
 <!-- _class: c4 -->
 
-<div class="bar" style="--p:63.6%"></div>
+<div class="bar" style="--p:66.7%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:92px">
@@ -403,7 +403,7 @@ style: |
 
 <!-- _class: c4 -->
 
-<div class="bar" style="--p:68.2%"></div>
+<div class="bar" style="--p:70.8%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="col" style="left:0; right:auto; width:400px; background-image:url(img/photos/camping_brasilia_2026.jpg); background-position:50% 50%"></div>
@@ -418,7 +418,7 @@ style: |
 
 <!-- _class: c4 -->
 
-<div class="bar" style="--p:72.7%"></div>
+<div class="bar" style="--p:75.0%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="bg" style="background-image:url(img/photos/sitze_neitzel.jpg); background-position:50% 50%"></div>
@@ -435,7 +435,7 @@ style: |
 ---
 <!-- _class: c4 -->
 
-<div class="bar" style="--p:77.3%"></div>
+<div class="bar" style="--p:79.2%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:92px">
@@ -459,7 +459,7 @@ style: |
 
 <!-- _class: c4 -->
 
-<div class="bar" style="--p:81.8%"></div>
+<div class="bar" style="--p:83.3%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:92px">
@@ -479,7 +479,7 @@ style: |
 
 <!-- _class: c4 -->
 
-<div class="bar" style="--p:86.4%"></div>
+<div class="bar" style="--p:87.5%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:92px">
@@ -498,7 +498,7 @@ style: |
 ---
 <!-- _class: c4 -->
 
-<div class="bar" style="--p:90.9%"></div>
+<div class="bar" style="--p:91.7%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:92px">
@@ -516,7 +516,7 @@ style: |
 
 <!-- _class: c5 -->
 
-<div class="bar" style="--p:95.5%"></div>
+<div class="bar" style="--p:95.8%"></div>
 <div class="chapters"><span>1 frage</span><span>2 daten</span><span>3 haltung messen</span><span>4 ergebnisse</span><span>5 fazit</span></div>
 
 <div class="t wide" style="top:92px">
