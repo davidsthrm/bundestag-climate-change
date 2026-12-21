@@ -15,7 +15,7 @@
   --hit-ink: #5c4400;
   /* s1 Bundestag, s2 Google Trends, s3 temperature DE, s4 disasters, s5 pro, s6 contra, s7 Bundestag (b), s8 temperature global */
   --s1: #5b4bc4; --s2: #d99a00; --s3: #8f1d12; --s4: #1b9e77;
-  --s5: #2166ac; --s6: #b2182b; --s7: #2e2370; --s8: #d7301f;
+  --s5: #2166ac; --s6: #b2182b; --s7: #d0459a; --s8: #d7301f;
   --party-union: #3a3a3a; --party-spd: #d7262e; --party-gruene: #2e9e3e; --party-fdp: #c9a000;
   --party-linke: #b8296d; --party-afd: #0a8fd0; --party-bsw: #792d8a; --party-other: #8a8a8a;
   --good: #0aac23; --warn: #fbb315; --crit: #dc3c3d;
@@ -31,7 +31,7 @@
     --accent: #8f80ec; --accent-wash: rgba(143, 128, 236, 0.16);
     --hit: #4a3b0c; --hit-ink: #ffe39a;
     --s1: #8f80ec; --s2: #c9910c; --s3: #f29a8a; --s4: #24a882;
-    --s5: #5b9bd5; --s6: #e0505a; --s7: #c4bbf6; --s8: #e8503a;
+    --s5: #5b9bd5; --s6: #e0505a; --s7: #de5fa8; --s8: #e8503a;
     --party-union: #b9b9b9; --party-spd: #ef5b5b; --party-gruene: #45b956; --party-fdp: #e8c400;
     --party-linke: #e0619c; --party-afd: #37aee6; --party-bsw: #b07ac0; --party-other: #7a7a7a;
   }
@@ -44,7 +44,7 @@
   --accent: #8f80ec; --accent-wash: rgba(143, 128, 236, 0.16);
   --hit: #4a3b0c; --hit-ink: #ffe39a;
   --s1: #8f80ec; --s2: #c9910c; --s3: #f29a8a; --s4: #24a882;
-  --s5: #5b9bd5; --s6: #e0505a; --s7: #c4bbf6; --s8: #e8503a;
+  --s5: #5b9bd5; --s6: #e0505a; --s7: #de5fa8; --s8: #e8503a;
   --party-union: #b9b9b9; --party-spd: #ef5b5b; --party-gruene: #45b956; --party-fdp: #e8c400;
   --party-linke: #e0619c; --party-afd: #37aee6; --party-bsw: #b07ac0; --party-other: #7a7a7a;
 }

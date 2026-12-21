@@ -33,7 +33,7 @@ dark:
 # data concepts (light / dark)
 series:
   bundestag:   ["#5b4bc4", "#8f80ec"]   # attention measure (a), climate sentences
-  bundestag_2: ["#2e2370", "#c4bbf6"]   # attention measure (b), main-topic speeches
+  bundestag_2: ["#d0459a", "#de5fa8"]   # attention measure (b), main-topic speeches; magenta so (a) and (b) differ in hue
   trends:      ["#d99a00", "#c9910c"]   # Google Trends
   temperature: ["#d7301f", "#e8503a"]   # temperature, global
   temperature_de: ["#8f1d12", "#f29a8a"] # temperature, Germany (also drawn dashed)
