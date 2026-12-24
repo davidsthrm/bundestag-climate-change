@@ -3,121 +3,269 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Project Hub</title>
+<title>Heat Without Debate? Climate change in the German Bundestag, 2004–2026</title>
+<meta name="description" content="Does the German Bundestag talk about climate change when the climate changes, or when the public cares? A month-by-month study of 5.1 million parliamentary sentences, 2004–2026.">
+<meta property="og:title" content="Heat Without Debate?">
+<meta property="og:description" content="Climate change in the German Bundestag, 2004–2026: attention, stance, temperature and Google searches, month by month.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 <script src="common.js"></script>
+<!-- The numbers on this page come from the README of each results/ phase; update them together. -->
 <style>
-  .hero { display: grid; gap: 8px; margin-bottom: 20px; }
-  .hero p { margin: 0; max-width: 760px; }
-  .links { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin: 20px 0; }
-  .link { display: block; color: var(--ink); transition: border-color .15s; }
-  .link:hover { text-decoration: none; border-color: var(--accent); }
-  .link .k { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); }
-  .link h2 { margin: 4px 0 6px; }
-  .link p { margin: 0; color: var(--ink-2); font-size: 14px; }
-  .two { grid-template-columns: 2fr 1fr; }
-  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
-  .files li { list-style: none; display: flex; gap: 8px; align-items: center; padding: 3px 0; font-size: 13px; }
-  .files ul { padding: 0; margin: 0; }
-  .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  main.story { padding-top: 0; }
+  .story section { margin-top: clamp(64px, 9vw, 104px); }
+  .story section > header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+    gap: 8px 16px; border-top: 1px solid var(--border); padding-top: 22px; margin-bottom: 28px; }
+  .story h2 { font-size: clamp(28px, 3.5vw, 40px); font-weight: 400; letter-spacing: -0.015em; margin: 0; }
+  .story h3 { font-size: clamp(20px, 2.2vw, 24px); font-weight: 450; letter-spacing: -0.01em; margin: 0 0 10px; }
+  .story p { max-width: 64ch; }
+  .lede { font-size: clamp(18px, 1.8vw, 21px); line-height: 1.55; color: var(--ink-2); max-width: 46ch; margin: 18px 0 0; }
+  .eyebrow { font-size: 14px; color: var(--ink-3); margin: 0 0 14px; }
+  .kicker { font-size: 14px; color: var(--ink-3); }
+
+  .hero { padding-top: clamp(24px, 6vw, 64px); }
+  .hero h1 { font-size: clamp(44px, 7.5vw, 88px); line-height: 1.0; letter-spacing: -0.03em; margin: 0; font-weight: 400; }
+  .stripes { margin: clamp(36px, 5vw, 56px) 0 0; }
+  .stripes img { display: block; width: 100%; height: clamp(44px, 7vw, 84px); object-fit: fill; border-radius: var(--radius); }
+  .stripes figcaption { margin-top: 8px; }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 24px 32px; margin-top: 40px; }
+  .stat b { display: block; font-size: clamp(30px, 3.6vw, 42px); font-weight: 400; letter-spacing: -0.02em; line-height: 1.1;
+    font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--ink-2); font-size: 15px; }
+
+  .findings { list-style: none; padding: 0; margin: 0; display: grid; gap: 40px 48px; counter-reset: f; }
+  @media (min-width: 52em) { .findings { grid-template-columns: repeat(3, 1fr); } }
+  .findings li { counter-increment: f; }
+  .findings li::before { content: "0" counter(f); display: block; font-size: 14px; color: var(--accent); margin-bottom: 10px;
+    font-variant-numeric: tabular-nums; }
+  .findings p { color: var(--ink-2); margin: 0; }
+  .verdict { display: inline-block; font-size: 13px; padding: 1px 9px; border-radius: 999px; border: 1px solid var(--border);
+    color: var(--ink-2); margin-top: 12px; }
+
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 36px 48px; }
+  @media (min-width: 46em) { .steps { grid-template-columns: 1fr 1fr; } }
+  .steps p { color: var(--ink-2); margin: 0; }
+  .steps .kicker { display: block; margin-bottom: 6px; }
+
+  .result { display: grid; gap: 24px; padding-block: 44px; border-top: 1px solid var(--border); }
+  .result:first-of-type { border-top: 0; padding-top: 0; }
+  .result > div:first-child { display: grid; gap: 0 56px; }
+  @media (min-width: 60em) { .result > div:first-child { grid-template-columns: 1fr 1fr; }
+    .result > div:first-child h3 { grid-column: 1 / -1; } }
+  .result p { color: var(--ink-2); margin: 0 0 12px; }
+  .plate { margin: 0; background: #fff; border-radius: var(--radius); padding: clamp(10px, 1.6vw, 20px); }
+  .plate img { display: block; width: 100%; height: auto; }
+  .plate figcaption { color: #5c5c5c; font-size: 13px; margin-top: 10px; line-height: 1.45; }
+  .pair { display: grid; gap: 20px; align-items: start; }
+  @media (min-width: 60em) { .pair { grid-template-columns: 0.85fr 1.15fr; } }
+
+  .limits { list-style: none; padding: 0; margin: 0; display: grid; gap: 18px 48px; }
+  @media (min-width: 46em) { .limits { grid-template-columns: 1fr 1fr; } }
+  .limits li { color: var(--ink-2); border-left: 2px solid var(--border); padding-left: 16px; }
+  .limits b { color: var(--ink); font-weight: 550; }
+
+  .more { list-style: none; padding: 0; margin: 0; display: grid; gap: 0 48px; }
+  @media (min-width: 46em) { .more { grid-template-columns: 1fr 1fr; } }
+  .more a { display: grid; gap: 4px; padding: 20px 0; border-top: 1px solid var(--border); text-decoration: none; }
+  .more a span { font-size: clamp(20px, 2.2vw, 24px); letter-spacing: -0.01em; transition: color .2s var(--ease); }
+  .more a span::after { content: " →"; color: var(--ink-3); }
+  .more a small { color: var(--ink-2); font-size: 15px; }
+  .more a:hover span { color: var(--accent); }
 </style>
 </head>
 <body>
-<main>
-  <section class="hero">
-    <div class="muted small">University NLP module · student project · 2004 – today</div>
-    <h1>Heat Without Debate?</h1>
-    <p>Parliamentary attention to climate change in the German Bundestag, month by month, next to the physical
-      climate signal and public attention. Research question and hypotheses: <a id="readme" href="/repo/README.md">README</a>.</p>
+<main class="story">
+
+  <section class="hero" style="margin-top:0">
+    <p class="eyebrow">University NLP project · 2026 · team of two</p>
+    <h1>Heat without debate?</h1>
+    <p class="lede">Does the German Bundestag talk about climate change when the climate changes, or when the public
+      cares? We read every sentence of every Bundestag speech from 2004 to 2026 and compared it, month by month, with
+      temperature, climate disasters and Google searches.</p>
+    <figure class="stripes">
+      <img data-repo="results/2_data_understanding/figures/07c_warming_stripes.svg"
+        alt="Warming stripes: global temperature anomaly per year, 2004 to 2026, from blue (cooler) to red (warmer).">
+      <figcaption class="kicker">Global temperature, 2004–2026, one stripe per year. Warming stripes after Ed Hawkins.</figcaption>
+    </figure>
+    <div class="stats">
+      <div class="stat"><b>206,915</b><span>speeches</span></div>
+      <div class="stat"><b>5.1 million</b><span>sentences</span></div>
+      <div class="stat"><b>64,891</b><span>of them about climate</span></div>
+      <div class="stat"><b>273</b><span>months, Jan 2004 to Sep 2026</span></div>
+    </div>
   </section>
 
-  <div id="status"></div>
-  <div class="tiles" id="tiles"></div>
+  <section aria-labelledby="t-short">
+    <header><h2 id="t-short">In short</h2></header>
+    <ol class="findings">
+      <li>
+        <h3>Parliament follows the public more than the climate.</h3>
+        <p>In months with more Google searches for “Klimawandel”, the Bundestag talks more about climate. Temperature and
+          disasters show no effect. But one extreme month, April 2022, decides whether the effect is significant.</p>
+        <span class="verdict">H1 · not supported under our strict rule</span>
+      </li>
+      <li>
+        <h3>German heat has no stable effect of its own.</h3>
+        <p>German temperature seems to matter more than global temperature, but only while April 2022 stays in the data.
+          Most heat waves also fall into the summer recess, when parliament does not meet.</p>
+        <span class="verdict">H2 · not supported</span>
+      </li>
+      <li>
+        <h3>The stance on climate action is a matter of party.</h3>
+        <p>Three in four AfD passages argue against climate action. In every other group it is at most 5.4&nbsp;%.
+          The overall pro share dropped in 2017 because the AfD entered parliament, not because other parties changed.</p>
+        <span class="verdict">H3 · supported (Cramér's V 0.50)</span>
+      </li>
+    </ol>
+  </section>
 
-  <div class="grid links">
-    <a class="card link" id="viz-card" href="viz/"><div class="k">Explore</div><h2>Climate explorer</h2>
-      <p>Bundestag attention next to temperature and Google Trends: trends, correlations, parties, keywords.</p></a>
-    <a class="card link" id="explorer-card" href="explorer.html"><div class="k">Explore · local only</div><h2>Data &amp; speeches</h2>
-      <p>Monthly signals, party breakdown, and every speech with its climate sentences highlighted. Full-text search.</p></a>
-    <a class="card link" href="results.html"><div class="k">Numbers</div><h2>Results</h2>
-      <p>Key numbers per CRISP-DM phase and all generated tables and figures in <code>results/</code>.</p></a>
-    <a class="card link" href="board.html"><div class="k">Work</div><h2>Board</h2>
-      <p>GitHub issues as a kanban board: backlog, in progress, in review, done; linked pull requests.</p></a>
-    <a class="card link" id="slides-card" href="slides.html"><div class="k">Talk · local only</div><h2>Slides</h2>
-      <p>The Marp presentation in <code>slides/</code>, rendered live from the Markdown.</p></a>
-  </div>
+  <section aria-labelledby="t-how">
+    <header><h2 id="t-how">How we did it</h2><span class="kicker">CRISP-DM, from raw text to time series</span></header>
+    <ol class="steps">
+      <li>
+        <span class="kicker">01 · Find climate sentences</span>
+        <h3>A keyword filter, checked by hand</h3>
+        <p>Every word starting with “klima”, plus 50 hand-picked terms. Checked on random samples: 98.6&nbsp;% of the
+          flagged sentences are really about climate, and we miss an estimated 3&nbsp;% (at worst 16&nbsp;%).</p>
+      </li>
+      <li>
+        <span class="kicker">02 · Build a gold standard</span>
+        <h3>200 passages, labelled twice</h3>
+        <p>A passage is a climate sentence with two sentences before and after. Both of us labelled 200 passages as pro
+          climate action, neutral or contra, each on our own and without looking up the party (agreement κ&nbsp;=&nbsp;0.68).</p>
+      </li>
+      <li>
+        <span class="kicker">03 · Compare three methods</span>
+        <h3>From word lists to a local language model</h3>
+        <p>A word list and TF-IDF, sentence embeddings (Qwen3-Embedding-4B) and a local LLM (gpt-oss-120b, no examples,
+          our labelling guidelines as the prompt). The best method then labelled all 42,081 passages.</p>
+      </li>
+      <li>
+        <span class="kicker">04 · Model the time series</span>
+        <h3>Remove the trend, then compare</h3>
+        <p>All series rise over 22 years, so we first remove the long-term trend and the season. Then we ask which signal
+          moves climate talk in the following months, and repeat everything in 12 robustness variants.</p>
+      </li>
+    </ol>
+  </section>
 
-  <div class="grid two">
-    <div class="card">
-      <div class="chart-head"><h3>Bundestag: share of climate-relevant sentences</h3>
-        <span class="muted small">12-month average · monthly in grey</span></div>
-      <div id="spark"></div>
+  <section aria-labelledby="t-results">
+    <header><h2 id="t-results">What we found</h2><span class="kicker">effects with 95&nbsp;% confidence intervals</span></header>
+
+    <div class="result">
+      <div>
+        <h3>Searches, not temperature</h3>
+        <p>Each line is the effect of one signal on climate talk, after removing trend and season. Google searches have
+          the largest effect (0.44), temperature and disasters none. The interval of the search effect still crosses
+          zero, because of a single month.</p>
+        <p>In April 2022, searches for “Klimawandel” hit 100 on Google’s scale. In no other month did they go above 24.</p>
+      </div>
+      <figure class="plate">
+        <img data-repo="results/4_modeling/figures/08_effects.png" loading="lazy"
+          alt="Effects of Google Trends, temperature and disasters on two attention measures, with confidence intervals. Only Google Trends is clearly above zero, but its interval crosses zero.">
+        <figcaption>Standardized effects (sum of lags 0–3 months) on the share of climate sentences (a) and of speeches
+          with climate as the main topic (b).</figcaption>
+      </figure>
     </div>
-    <div class="card files" id="files-card">
-      <h3>Pipeline outputs</h3>
-      <ul id="files"></ul>
-      <p class="muted small" id="git"></p>
+
+    <div class="result">
+      <div>
+        <h3>One month decides</h3>
+        <p>We fitted every model again with one change at a time. Once April 2022 is smoothed out, the search effect is
+          clearly significant (0.46). The German temperature effect does the opposite: it only holds while that month
+          stays in.</p>
+        <p>We agreed before the analysis that a hypothesis only counts if it holds in every check. Neither H1 nor H2
+          does.</p>
+      </div>
+      <figure class="plate">
+        <img data-repo="results/5_evaluation/figures/09_robustness.png" loading="lazy"
+          alt="Key effect of H1 and H2 in 12 robustness variants. Filled markers where the rule holds: H1 mainly when the April 2022 spike is handled, H2 mainly when it is not.">
+        <figcaption>Key effect per robustness variant. Filled = the rule of the hypothesis holds.</figcaption>
+      </figure>
     </div>
-  </div>
+
+    <div class="result">
+      <div>
+        <h3>Heat waves meet an empty house</h3>
+        <p>We also looked week by week at 30 heat waves recorded by the Robert Koch Institute. After 23 of them, the
+          climate share in the next sitting weeks was higher than before. We read this only as a description: most heat
+          weeks (red) fall into the summer recess.</p>
+      </div>
+      <figure class="plate">
+        <img data-repo="results/4_modeling/figures/08b_heat_weekly.png" loading="lazy"
+          alt="Climate share of Bundestag sentences per sitting week from 2016 to 2026, with heat weeks marked in red; most heat weeks fall into gaps without sittings.">
+        <figcaption>Climate share per sitting week (dots) and heat weeks of the RKI (red), 2016–2026.</figcaption>
+      </figure>
+    </div>
+
+    <div class="result">
+      <div>
+        <h3>Who speaks matters more than when</h3>
+        <p>75&nbsp;% of AfD passages argue against climate action. In all other parliamentary groups it is between 1 and
+          5.4&nbsp;%. The difference between government and opposition almost disappears within each party.</p>
+        <p>The pro share of all passages fell from 0.85 to 0.75 in late 2017, when the AfD entered the Bundestag. Within
+          each of the other parties it barely moved.</p>
+      </div>
+      <div class="pair">
+        <figure class="plate">
+          <img data-repo="results/4_modeling/figures/10_stance_party.png" loading="lazy"
+            alt="Stacked bars of pro, neutral and contra passages per party. Most parties are above 80 percent pro; the AfD is about 75 percent contra.">
+          <figcaption>Stance per party, all 42,080 passages labelled by the LLM.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img data-repo="results/4_modeling/figures/08c_pro_share.png" loading="lazy"
+            alt="Share of pro passages over time, overall monthly and per party quarterly; the overall share drops after 2017 while each party stays flat.">
+          <figcaption>Share of pro passages over time, overall and per party.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="result">
+      <div>
+        <h3>The language model reads stance best</h3>
+        <p>On 100 test passages, the LLM reached a macro-F1 of 0.76 and the embeddings 0.72. The difference between the
+          two is not significant. Word lists and TF-IDF fail, mostly on neutral and contra.</p>
+        <p>The most common LLM error: a passage that only mentions climate in passing is read as support.</p>
+      </div>
+      <figure class="plate">
+        <img data-repo="results/5_evaluation/figures/03d_f1.png" loading="lazy"
+          alt="F1 per method and class with confidence intervals: LLM and embeddings above the 0.6 criterion, word list and TF-IDF below.">
+        <figcaption>F1 per method and class on the gold test set, weighted to all passages. Dashed lines: success
+          criteria fixed in advance.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-limits">
+    <header><h2 id="t-limits">What we cannot say</h2></header>
+    <ul class="limits">
+      <li><b>Months are coarse.</b> Most events last days, so parliament and the public often react to the same event in
+        the same month.</li>
+      <li><b>Order is not cause.</b> The tests show which series moves first, not what drives what. Searches and speeches
+        predict each other in both directions.</li>
+      <li><b>Contra rests on one party.</b> 13 of the 16 contra test passages come from the AfD, so we know little about
+        contra elsewhere.</li>
+      <li><b>The LLM is a bit too positive.</b> It reads 13 of 23 neutral passages as pro, so the pro share is probably
+        slightly too high.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="t-more">
+    <header><h2 id="t-more">Explore further</h2></header>
+    <ul class="more">
+      <li><a id="viz-link" href="viz/"><span>Climate explorer</span><small>All monthly series, correlations, parties and keywords, interactive.</small></a></li>
+      <li><a href="results.html"><span>Results in detail</span><small>Every key number and every table and figure the scripts produced.</small></a></li>
+      <li><a id="code-link" href="#"><span>Source code</span><small>The full pipeline in Python, from raw speeches to every figure.</small></a></li>
+      <li><a href="board.html"><span>Project board</span><small>How the work was planned and reviewed, issue by issue.</small></a></li>
+    </ul>
+  </section>
+
 </main>
 <script>
-document.getElementById("readme").href = repoUrl("README.md");
-document.getElementById("viz-card").href = VIZ_URL;
-const tiles = (rows, first, last, nMonths) => document.getElementById("tiles").innerHTML = rows.concat(
-  [[nMonths, `months, ${first} to ${last}`]]
-).map(([v, l]) => `<div class="tile"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
-
-// static site: tiles and chart from the committed table of src/07_dashboard_tables.py
-async function staticOverview() {
-  document.getElementById("explorer-card").remove();
-  document.getElementById("slides-card").remove();
-  document.getElementById("files-card").innerHTML = `<h3>This page</h3><p class="muted small">Static build of the
-    project hub. The speech explorer and the pipeline status need the local server: <code>python web/server.py</code>.</p>`;
-  const { columns, rows } = await api("csv", { path: "results/2_data_understanding/tables/07_monthly.csv" });
-  const m = rows.map(r => Object.fromEntries(columns.map((c, i) => [c, r[i]])));
-  const sum = k => m.reduce((a, r) => a + (r[k] ?? 0), 0);
-  const sess = m.filter(r => r.sentences != null);
-  tiles([
-    [fmt.int(sum("speeches")), "speeches"],
-    [(sum("sentences") / 1e6).toFixed(2) + " M", "speech sentences"],
-    [fmt.int(sum("climate")), `climate-relevant sentences (${fmt.pct(sum("climate") / sum("sentences"))})`],
-    [fmt.int(sum("main_topic")), "speeches with climate as main topic"],
-  ], sess[0].month, sess[sess.length - 1].month, m.length);
-  const share = m.map(r => r.share);
-  lineChart(document.getElementById("spark"), {
-    x: m.map(r => r.month), height: 200, yFmt: v => (v * 100).toFixed(1) + "%", tipFmt: v => fmt.pct(v),
-    series: [{ name: "monthly", values: share, color: "var(--axis)", width: 1.5 },
-             { name: "12-month average", values: m.map(r => r.share_12m), color: "var(--s1)" }],
-  });
-}
-
-(STATIC ? staticOverview() : (async () => {
-  const st = document.getElementById("status");
-  const ov = await api("overview");
-  document.getElementById("files").innerHTML = Object.entries(ov.files).map(([f, ok]) =>
-    `<li><span class="dot" style="background:${ok ? "var(--good)" : "var(--axis)"}"></span>
-     <code>${esc(f.replace("data/", ""))}</code><span class="muted">${ok ? "" : "not built yet"}</span></li>`).join("");
-  document.getElementById("git").textContent = `Branch ${ov.branch} · ${ov.commit}`;
-  if (!ov.ready) st.innerHTML = `<div class="banner ${ov.error ? "err" : ""}">${ov.error ? esc(ov.error) :
-    "Loading the corpus (first start writes a text cache, about 1–2 min) …"}</div><br>`;
-  const d = await api("monthly", {}, () => {});
-  st.innerHTML = "";
-  const o = await api("overview");
-  tiles([
-    [fmt.int(o.speeches), "speeches"],
-    [(o.sentences / 1e6).toFixed(2) + " M", "speech sentences"],
-    [fmt.int(o.relevant), `climate-relevant sentences (${fmt.pct(o.relevant / o.sentences)})`],
-    [fmt.int(o.main_topic), "speeches with climate as main topic"],
-  ], o.first_month, o.last_month, d.monthly.length);
-  const x = d.monthly.map(r => r.month), share = d.monthly.map(r => r.share);
-  lineChart(document.getElementById("spark"), {
-    x, height: 200, yFmt: v => (v * 100).toFixed(1) + "%", tipFmt: v => fmt.pct(v),
-    series: [{ name: "monthly", values: share, color: "var(--axis)", width: 1.5 },
-             { name: "12-month average", values: rolling(share), color: "var(--s1)" }],
-    onClick: m => location.href = `explorer.html?month=${m}&climate=relevant#speeches`,
-  });
-})()).catch(e => document.getElementById("status").innerHTML = `<div class="banner err">${esc(e.message)}</div>`);
+  for (const img of document.querySelectorAll("img[data-repo]")) img.src = repoUrl(img.dataset.repo);
+  document.getElementById("viz-link").href = VIZ_URL;
+  document.getElementById("code-link").href = REPO_URL;
 </script>
 </body>
 </html>

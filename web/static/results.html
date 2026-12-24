@@ -19,9 +19,10 @@
 <body>
 <main class="stack">
   <div>
-    <h1>Results</h1>
-    <p class="muted" style="margin:0">Key numbers from <code>results/&lt;phase&gt;/README.md</code> and every generated table and figure.
-      Files are written by the scripts, never by hand. Click a file to open it.</p>
+    <h1>Results in detail</h1>
+    <p class="muted" style="margin:0;max-width:70ch">Every key number of the project, phase by phase, with the script that
+      produced it, and every table and figure the scripts wrote. Click a file to open it. For the short story, see the
+      <a href="index.html">overview</a>.</p>
   </div>
   <div id="out" class="stack"></div>
 </main>
@@ -61,9 +62,11 @@ function fileBlock(title, files) {
     const sec = document.createElement("section");
     sec.className = "card phase stack";
     const tables = ph.tables.map(t => {
+      const drop = t.header.indexOf("Commit");  // internal bookkeeping, not useful to readers
+      if (drop >= 0) t = { ...t, header: t.header.filter((_, i) => i !== drop), rows: t.rows.map(r => r.filter((_, i) => i !== drop)) };
       const body = t.rows.length ? t.rows.map(r => `<tr>${r.map(c => `<td>${md(c)}</td>`).join("")}</tr>`).join("")
         : `<tr><td colspan="${t.header.length}" class="muted">No key numbers yet.</td></tr>`;
-      return `<h3>${esc(t.heading)}</h3><div class="tbl-wrap"><table><thead><tr>${t.header.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>`;
+      return `<h3>${esc(t.heading.replace(/ for the paper$/, ""))}</h3><div class="tbl-wrap"><table><thead><tr>${t.header.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>`;
     }).join("");
     sec.innerHTML = `<h2><span class="no">${no}</span>${esc(rest.join(" ").replace(/^./, c => c.toUpperCase()))}</h2>
       <p class="muted small" style="margin:0">${md(ph.intro.replace(/^What belongs here:\s*/, ""))}</p>${tables}`;
