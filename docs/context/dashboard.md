@@ -6,7 +6,8 @@ not the deployment chapter (see [decisions.md](decisions.md)).
 ## What runs where
 | Part | Local (`python web/server.py`, http://localhost:8000) | Project page (GitHub Pages) |
 |---|---|---|
-| Hub, results (`web/static/`) | yes, files via `/repo/...` | yes, files copied next to the pages |
+| Overview (`index.html`: the project for readers who do not know it), results, board (`web/static/`) | yes, files via `/repo/...` | yes, files copied next to the pages |
+| Hub (`hub.html`: pipeline status, tiles) | yes | no (a working tool) |
 | Slides (`slides.html`, `slides/`) | yes | no (the talk stays off the public page) |
 | Board | `gh` CLI on the server, shows GitHub usernames | GitHub REST API from the browser, no usernames, 60 requests per hour per IP |
 | Climate explorer (`viz/`) | `npm run dev` in `viz/` | `/viz/` |
@@ -15,6 +16,12 @@ not the deployment chapter (see [decisions.md](decisions.md)).
 
 `const SITE = null;` in `web/static/common.js` switches the pages: `web/build_site.py` replaces it
 with the repo and commit, which turns on static mode.
+
+## Style
+Page chrome (font, background, text colours, top bar, footer) follows the portfolio style of one of the
+authors: Figtree (self-hosted, OFL in `web/static/figtree-OFL.txt`), paper and olive. Data colours stay the
+Streifen tokens of `config/design.yaml`, so pages and figures match. The numbers in the overview text
+(`web/static/index.html`) are copied from the `results/` READMEs; update them together.
 
 ## Data
 The explorer and the hub tiles read only the committed tables `results/2_data_understanding/tables/07_*.csv`

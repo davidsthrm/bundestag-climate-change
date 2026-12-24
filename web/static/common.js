@@ -8,13 +8,13 @@ const VIZ_URL = STATIC ? "viz/" : "http://localhost:4321/bundestag-climate-chang
 // repository files: served under /repo/ by web/server.py, copied next to the pages on the static site
 const repoUrl = p => (STATIC ? "" : "/repo/") + p;
 
+const REPO_URL = "https://github.com/" + (STATIC ? SITE.repo : "davidsthrm/bundestag-climate-change");
 const PAGES = [
   ["index.html", "Overview"],
-  ...(STATIC ? [] : [["explorer.html", "Data & speeches"]]),
   [VIZ_URL, "Climate explorer"],
   ["results.html", "Results"],
   ["board.html", "Board"],
-  ...(STATIC ? [] : [["slides.html", "Slides"]]),  // the talk stays off the public site
+  ...(STATIC ? [] : [["hub.html", "Hub"], ["explorer.html", "Data & speeches"], ["slides.html", "Slides"]]),
 ];
 
 function topbar() {
@@ -23,8 +23,9 @@ function topbar() {
   bar.className = "topbar";
   bar.innerHTML = `<div class="in">
     <a class="brand" href="index.html">Heat Without Debate?</a>
-    <nav>${PAGES.map(([h, t]) => `<a href="${h}" class="${h === here ? "on" : ""}">${t}</a>`).join("")}</nav>
-    <button class="btn" id="theme-btn" title="Toggle light / dark">◐</button></div>`;
+    <nav aria-label="Main">${PAGES.map(([h, t]) => `<a href="${h}" class="${h === here ? "on" : ""}"${h === here ? ' aria-current="page"' : ""}>${t}</a>`).join("")}
+      <a href="${REPO_URL}">Code</a>
+      <button class="theme" id="theme-btn" title="Toggle light / dark">Light / dark</button></nav></div>`;
   document.body.prepend(bar);
   bar.querySelector("#theme-btn").onclick = () => {
     const dark = document.documentElement.dataset.theme
@@ -39,11 +40,14 @@ function topbar() {
 function footer() {
   const f = document.createElement("footer");
   f.className = "site-foot";
-  f.innerHTML = `<div class="in">Sources: speeches from PoliCorp-GermaParl2-PLUS
+  f.innerHTML = `<div class="in"><div class="rule">
+    <span class="src">Speeches from PoliCorp-GermaParl2-PLUS
     (<a href="https://doi.org/10.5281/zenodo.21295610">Zenodo</a>, CC BY 4.0) and Deutscher Bundestag Open Data;
-    temperature from Deutscher Wetterdienst (CC BY 4.0) and NASA GISTEMP v4; search interest from Google Trends.
-    Aggregates computed by this project; all numbers are provisional.
-    ${STATIC ? `Built from <a href="https://github.com/${esc(SITE.repo)}/commit/${esc(SITE.commit)}">${esc(SITE.commit)}</a> on ${esc(SITE.built)}.` : ""}</div>`;
+    temperature from Deutscher Wetterdienst (CC BY 4.0) and NASA GISTEMP v4; disasters from EM-DAT (CRED / UCLouvain, monthly counts only);
+    search interest from Google Trends. Warming stripes after Ed Hawkins (CC BY 4.0).</span>
+    <span>Student project, university NLP module, 2026 · <a href="${REPO_URL}">Source code</a>
+    ${STATIC ? ` · built from <a href="${REPO_URL}/commit/${esc(SITE.commit)}">${esc(SITE.commit)}</a>` : ""}</span>
+  </div></div>`;
   document.body.append(f);
 }
 try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}

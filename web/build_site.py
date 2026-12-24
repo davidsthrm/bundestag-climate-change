@@ -1,9 +1,9 @@
-"""Build the static project page for GitHub Pages (#31): hub, board, results and the climate explorer.
+"""Build the static project page for GitHub Pages (#31): overview, board, results and the climate explorer.
 
-The hub pages in web/static/ switch to static mode (const SITE in common.js), repository files are copied
+The pages in web/static/ switch to static mode (const SITE in common.js), repository files are copied
 next to them (the SERVABLE list of web/server.py without annotation/), and the server API answers that
-pages need are written as api/<name>.json. The speech explorer needs data/ and the slides are for the talk;
-both stay local.
+pages need are written as api/<name>.json. The speech explorer needs data/, the slides are for the talk and
+the hub shows the local pipeline; these three stay local.
 
 Run from the repository root, after `npm run build` in viz/:
     python web/build_site.py --out _site --viz viz/dist
@@ -29,7 +29,8 @@ sys.path.insert(0, str(WEB))
 import server  # noqa: E402  (ROOT, SERVABLE, api_results, api_slides; importing loads no data)
 
 ROOT = server.ROOT
-LOCAL_ONLY_PAGES = {"explorer.html", "slides.html"}  # speech texts need data/interim; the talk stays off the page
+LOCAL_ONLY_PAGES = {"explorer.html", "slides.html", "hub.html"}  # speech texts need data/interim; the talk stays off
+# the page; the hub (pipeline status) is a working tool, the public start page is index.html
 LOCAL_ONLY_FILES = ("annotation/", "slides/")  # speech sentences (the page shows aggregates only); the talk
 MARKER = ".site-build"                        # --out is only wiped if it holds this file
 

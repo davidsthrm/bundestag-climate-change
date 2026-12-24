@@ -1,13 +1,20 @@
+@font-face {
+  font-family: "Figtree Variable"; font-style: normal; font-display: swap; font-weight: 300 900;
+  src: url("../figtree-latin-wght-normal.woff2") format("woff2-variations");  /* served next to the project pages */
+}
+
 :root {
   color-scheme: light;
-  --page: #ffffff;
+  /* page chrome: the authors' portfolio style (web/static/style.css); data colours: config/design.yaml */
+  --page: #f7f7f3;
   --surface: #ffffff;
-  --text-primary: #111111;
-  --text-secondary: #5c5c5c;
-  --text-muted: #8a8a8a;
-  --grid: #e6e6e6;
-  --baseline: #bdbdbd;
-  --border: rgba(17, 17, 17, 0.1);
+  --text-primary: #1c1d19;
+  --text-secondary: #4f5249;
+  --text-muted: #80837a;
+  --grid: #e6e6df;
+  --baseline: #c4c6bb;
+  --border: #dcddd4;
+  --accent: #3f4b1c;
   --series-1: #5b4bc4; /* Bundestag (config/design.yaml) */
   --series-2: #d99a00; /* Google Trends */
   --series-3: #8f1d12; /* temperature DE */
@@ -31,14 +38,15 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --page: #111111;
-    --surface: #1a1a1a;
-    --text-primary: #f2f2f2;
-    --text-secondary: #a8a8a8;
-    --text-muted: #7a7a7a;
-    --grid: #2c2c2c;
-    --baseline: #474747;
-    --border: rgba(255, 255, 255, 0.1);
+    --page: #141512;
+    --surface: #1c1d19;
+    --text-primary: #e9eae3;
+    --text-secondary: #b0b2a8;
+    --text-muted: #7c7f75;
+    --grid: #2a2c26;
+    --baseline: #45483f;
+    --border: #2f312b;
+    --accent: #a3ad86;
     --series-1: #8f80ec;
     --series-2: #c9910c;
     --series-3: #f29a8a;
@@ -92,25 +100,26 @@ body {
   margin: 0;
   background: var(--page);
   color: var(--text-primary);
-  font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "Figtree Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-variant-numeric: tabular-nums;
   line-height: 1.5;
 }
 
-main { max-width: 1120px; margin: 0 auto; padding: 32px 16px 80px; }
+main { max-width: 76rem; margin: 0 auto; padding: 24px clamp(1.25rem, 5vw, 3rem) 80px; }
 
-/* top bar, same as the project hub (web/static/style.css) */
-.topbar { position: sticky; top: 0; z-index: 20; font-size: 15px; background: var(--surface); border-bottom: 1px solid var(--border); }
-.topbar .in { max-width: 1400px; margin: 0 auto; padding: 0 16px; display: flex; align-items: center; gap: 4px; height: 52px; }
-.topbar .brand { font-weight: 650; color: var(--text-primary); margin-right: 16px; white-space: nowrap; text-decoration: none; }
-.topbar nav { display: flex; gap: 2px; overflow-x: auto; flex: 1; }
-.topbar nav a { color: var(--text-secondary); padding: 6px 10px; border-radius: 4px; white-space: nowrap; text-decoration: none; }
-.topbar nav a:hover { background: var(--grid); color: var(--text-primary); }
-.topbar nav a.on { color: var(--text-primary); background: color-mix(in oklab, var(--series-1) 12%, transparent); }
+/* top bar, same as the project pages (web/static/style.css) */
+.topbar { font-size: 15px; background: var(--page); }
+.topbar .in { max-width: 76rem; margin: 0 auto; padding: 22px clamp(1.25rem, 5vw, 3rem); display: flex; flex-wrap: wrap;
+  align-items: baseline; justify-content: space-between; gap: 8px 24px; }
+.topbar .brand { font-size: 19px; color: var(--text-primary); white-space: nowrap; text-decoration: none; letter-spacing: -0.01em; }
+.topbar .brand:hover { color: var(--accent); }
+.topbar nav { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px clamp(14px, 2.4vw, 26px); }
+.topbar nav a { color: var(--text-secondary); white-space: nowrap; text-decoration: none; }
+.topbar nav a:hover, .topbar nav a.on { color: var(--accent); }
 
 header.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
-h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); margin: 0 0 4px; letter-spacing: -0.01em; }
-h2 { font-size: 1.3rem; margin: 0 0 4px; }
+h1 { font-size: clamp(2rem, 4.5vw, 2.8rem); font-weight: 400; margin: 0 0 8px; letter-spacing: -0.015em; }
+h2 { font-size: 1.45rem; font-weight: 450; margin: 0 0 4px; letter-spacing: -0.01em; }
 h3 { font-size: 0.95rem; margin: 0 0 4px; font-weight: 600; }
 .lede { color: var(--text-secondary); max-width: 70ch; margin: 0; }
 .sub { color: var(--text-secondary); max-width: 75ch; margin: 0 0 16px; font-size: 0.95rem; }
@@ -121,8 +130,8 @@ nav.toc a { color: var(--text-secondary); text-decoration: none; border-bottom: 
 nav.toc a:hover { color: var(--text-primary); }
 
 button.theme {
-  border: 1px solid var(--border); background: var(--surface); color: var(--text-secondary);
-  border-radius: 4px; padding: 6px 10px; font: inherit; font-size: 0.85rem; cursor: pointer; white-space: nowrap;
+  border: 0; background: none; color: var(--text-muted);
+  padding: 0; font: inherit; font-size: 15px; cursor: pointer; white-space: nowrap;
 }
 
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 24px 0; }
