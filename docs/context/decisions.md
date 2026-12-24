@@ -190,6 +190,6 @@ Details: [methods.md, "Time series"](methods.md#time-series-8-12-14).
 - Project page and climate explorer: page chrome in the portfolio style of one author (Figtree, paper and
   olive) instead of Streifen and IBM Plex, data colours unchanged; the start page is an overview for
   readers who do not know the project, the hub moves to the local-only `hub.html`; no page scrolls
-  sideways at 375 px (#58, PR #?).
+  sideways at 375 px (#58, PR #59).
 - Warming stripes 2004–2026 from GISTEMP (`src/07c_warming_stripes.py`) as the README and app header,
   credited to Ed Hawkins (CC BY 4.0) (PR #54).
