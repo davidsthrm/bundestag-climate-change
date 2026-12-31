@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speech Analyzer</title>
+<meta name="description" content="Climate attention and stance in Bundestag speeches since 2004, by period and party, with the reason for every label.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script src="common.js"></script>
+<script src="analyzer_static.js"></script>
+<style>
+  :root { --page-max: 120rem; --pro: var(--s5); --neutral: #b9bab2; --contra: var(--s6); }
+  @media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) { --neutral: #62645b; } }
+  :root[data-theme="dark"] { --neutral: #62645b; }
+  section { margin-top: 48px; }
+  .tabs { display: flex; gap: 24px; margin-top: 32px; border-bottom: 1px solid var(--border); }
+  .tabs button { background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; padding: 8px 0; font-size: 18px; color: var(--ink-2); cursor: pointer; }
+  .tabs button:hover { color: var(--accent); } .tabs button[aria-selected="true"] { color: var(--ink); border-color: var(--accent); }
+  [role=tabpanel] { margin-top: 16px; } [role=tabpanel] > .filters { gap: 8px; }
+  @media (max-width: 420px) { .tabs { justify-content: space-between; gap: 8px; } .tabs button { font-size: 16px; } }
+  main { padding-bottom: 0; } .site-foot { margin-top: 32px; }
+  main select, main .seg, #speaker { height: 36px; }
+  .lead { max-width: 68ch; margin: 0; }
+
+  /* explanations: a question mark that opens a small panel */
+  .help { display: inline-block; position: relative; font: 400 14px/1.5 var(--font); letter-spacing: 0; vertical-align: middle; }
+  .help > summary { list-style: none; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--axis); color: var(--ink-2);
+                    font-size: 12px; line-height: 18px; text-align: center; cursor: pointer; }
+  .help > summary::-webkit-details-marker { display: none; }
+  .help > summary:hover, .help[open] > summary { background: var(--accent); border-color: var(--accent); color: var(--page); }
+  .help > div { position: absolute; z-index: 10; top: 28px; left: 0; width: min(22rem, 80vw); padding: 12px 14px; background: var(--surface); color: var(--ink);
+                border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 4px 16px rgba(0,0,0,.12); }
+  .help > div p { margin: 0; } .help > div p + p { margin-top: 8px; }
+  h2 .help { margin-left: 6px; }
+  .hits { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; font-size: 13px; color: var(--ink-2); margin-top: 12px; }
+
+  .setup { display: grid; grid-template: "a b by m" "a b p p" / auto auto auto auto; justify-content: space-between; gap: 16px 32px;
+           margin-top: 24px; padding: 18px 0; border-block: 1px solid var(--border); }
+  .setup h2 { font-size: 15px; font-weight: 600; letter-spacing: 0; margin: 0 0 6px; }
+  .period { display: grid; gap: 8px; justify-items: start; }
+  .dates { display: flex; gap: 8px; align-items: center; }
+  @media (max-width: 1350px) { .setup { grid-template: "a b" "by m" "p p" / minmax(0, 1fr) minmax(0, 1fr); justify-content: stretch; } }
+  @media (max-width: 760px) { .setup { grid-template: "a" "b" "by" "m" "p" / minmax(0, 1fr); } }
+
+  /* period comparison: one block per group, periods A and B under each other */
+  .cmp { display: grid; grid-template-columns: 9.5rem minmax(0, 2fr) minmax(0, 3fr); gap: 0 24px; margin-top: 16px; }
+  .cmp > .h { font-size: 13px; color: var(--ink-2); padding-bottom: 6px; }
+  .cmp > .g, .cmp > .c { border-top: 1px solid var(--grid); padding: 10px 0; }
+  .cmp > .g { font-weight: 600; }
+  .bar-row { display: grid; align-items: center; gap: 8px; min-height: 24px; font-size: 13px; }
+  .bar-row + .bar-row { margin-top: 4px; }
+  .bar-row.att { grid-template-columns: 1.9rem minmax(0, 1fr) 4rem; }
+  .bar-row.sta { grid-template-columns: 1.9rem minmax(0, 1fr) 9.5rem; }
+  .bar-row .p { color: var(--ink-2); }
+  .bar { height: 12px; background: var(--c, var(--s1)); border-radius: 0 3px 3px 0; min-width: 1px; }
+  .stack-bar { display: flex; gap: 2px; height: 20px; }
+  .seg-btn { border: 0; padding: 0; min-width: 5px; cursor: pointer; background: var(--c); font-size: 12px; overflow: hidden; }
+  .seg-btn:hover, .seg-btn.on { box-shadow: inset 0 -4px 0 var(--ink); }
+  .seg-btn.pro, .seg-btn.contra { color: var(--surface); }
+  .link { background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--axis); text-underline-offset: .2em; }
+  .link:hover { color: var(--accent); }
+  .key { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--ink-2); }
+  .lab { white-space: nowrap; }
+  .lab::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--c); margin-right: 6px; }
+  @media (max-width: 760px) {
+    .cmp { grid-template-columns: minmax(0, 1fr); }
+    .cmp > .h { display: none; }
+    .cmp > .c { border-top: 0; padding: 0 0 10px; }
+    .cmp > .g { padding-bottom: 4px; }
+  }
+
+  .words { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 12px 40px; margin-top: 16px; }
+  .word { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 0 12px; align-items: center; font-size: 14px; }
+  .word .bar-row { min-height: 18px; } .word .bar-row + .bar-row { margin-top: 0; }
+  .word > span { overflow-wrap: anywhere; }
+
+  .reader-wrap { display: grid; grid-template-columns: minmax(18rem, 1fr) minmax(0, 3fr); gap: 32px; align-items: start; margin-top: 16px; min-height: 80vh; }
+  .list { max-height: 80vh; overflow: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); position: sticky; top: 16px; }
+  .item { display: block; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--grid); padding: 10px 14px; cursor: pointer; }
+  .item:hover { background: var(--surface-2); } .item.on { background: var(--accent-wash); }
+  .item .t { display: flex; gap: 4px 8px; align-items: center; flex-wrap: wrap; font-size: 13px; }
+  .item .s { font-size: 13px; color: var(--ink-2); margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .item .m { font-size: 12px; margin-top: 6px; display: flex; gap: 2px 12px; flex-wrap: wrap; }
+  /* speaker search and the speeches of one speaker: a column per speech, a square per passage */
+  .find { position: relative; } #speaker { width: 15rem; }
+  .find ul { position: absolute; z-index: 10; top: 40px; left: 0; width: min(24rem, 88vw); margin: 0; padding: 4px; list-style: none; background: var(--surface);
+             border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 4px 16px rgba(0,0,0,.12); }
+  .find li { display: flex; gap: 8px; align-items: center; padding: 6px 10px; border-radius: 4px; cursor: pointer; }
+  .find li[aria-selected="true"], .find li:hover { background: var(--accent-wash); }
+  .find li .num { margin-left: auto; font-size: 13px; }
+  #person { margin-top: 20px; padding: 16px 0; border-block: 1px solid var(--border); }
+  .years { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0; margin-top: 12px; }
+  .years > div { flex: none; min-width: 30px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .years .cols { display: flex; align-items: flex-end; gap: 2px; border-bottom: 1px solid var(--axis); min-height: 40px; }
+  .years .y { font-size: 12px; color: var(--ink-2); padding-top: 2px; }
+  .sp { border: 0; padding: 0; background: none; cursor: pointer; display: flex; flex-direction: column-reverse; justify-content: flex-start; gap: 1px; align-self: stretch; }
+  .sp i { display: block; width: var(--w); height: var(--h); background: var(--c); border-radius: 1px; } .sp i.dim { opacity: .2; }
+  .sp:hover, .sp.on { box-shadow: 0 3px 0 var(--ink); }
+  .readout { font-size: 13px; color: var(--ink-2); min-height: 1.5em; margin: 6px 0 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .steps { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font-size: 13px; margin-top: 12px; }
+  .steps button { min-width: 26px; height: 26px; padding: 0 4px; background: var(--surface); border: 1px solid var(--border); border-bottom: 4px solid var(--c); border-radius: 4px; cursor: pointer; }
+  .steps button.on { background: var(--accent-wash); border-color: var(--ink-2); border-bottom-color: var(--c); font-weight: 600; }
+  .passage { font-size: 17px; max-width: 68ch; margin: 14px 0; }
+  #detail { container-type: inline-size; }
+  .split { display: grid; gap: 8px 40px; align-items: start; }
+  @container (min-width: 62rem) { .split { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+  .passage mark { background: var(--hit); color: var(--hit-ink); border-radius: 3px; padding: 0 2px; }
+  /* one row per method, details on demand */
+  .why { border-top: 1px solid var(--border); } .why:last-child { border-bottom: 1px solid var(--border); }
+  .why > summary { display: grid; grid-template-columns: 1rem 6.5rem 5rem minmax(0, 1fr); gap: 0 12px; padding: 12px 0; list-style: none; align-items: baseline; }
+  .why > summary::-webkit-details-marker { display: none; }
+  .why > summary::before { content: "+"; color: var(--ink-2); } .why[open] > summary::before { content: "–"; }
+  .why > summary:hover { color: var(--accent); }
+  .why > summary .r { color: var(--ink-2); font-size: 14px; }
+  .why > div { padding: 0 0 16px calc(1rem + 12px); }
+  .why p { margin: 0 0 8px; max-width: 68ch; }
+  .why .heat { line-height: 1.9; font-size: 14px; max-width: 72ch; }
+  .why .heat span { border-radius: 3px; padding: 1px 2px; }
+  .proba { display: grid; grid-template-columns: 4.5rem minmax(0, 14rem) 3rem; gap: 2px 10px; font-size: 13px; align-items: center; margin: 4px 0 12px; }
+  .ex { font-size: 14px; margin: 0 0 10px; padding-left: 12px; border-left: 3px solid var(--c); }
+  .ex summary { cursor: pointer; } .ex p { margin: 6px 0 0; }
+  details > summary { cursor: pointer; }
+  pre { white-space: pre-wrap; font: 13px/1.5 var(--font); background: var(--surface-2); padding: 12px; border-radius: var(--radius); max-height: 24rem; overflow: auto; }
+  @media (max-width: 900px) {
+    .reader-wrap { grid-template-columns: minmax(0, 1fr); }
+    .list { position: static; max-height: 45vh; }
+  }
+  @media (max-width: 560px) { .why > summary { grid-template-columns: 1rem 6rem minmax(0, 1fr); } .why > summary .r { grid-column: 2 / -1; } .why > div { padding-left: 0; } }
+  #methods-table td:first-child { font-weight: 600; } #methods-table td { min-width: 7rem; }
+  #methods-table th { cursor: default; }
+  #methods-table .tbl-wrap { max-height: none; overflow-x: auto; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Speech analyzer</h1>
+  <p class="muted lead">Who talked about climate in the Bundestag, how much, and with which stance.</p>
+  <div id="status" aria-live="polite"></div>
+
+  <div id="page" hidden>
+    <div class="setup">
+      <div style="grid-area:a"><h2>Period A</h2><div class="period" id="pa"></div></div>
+      <div style="grid-area:b"><h2>Period B</h2><div class="period" id="pb"></div></div>
+      <div style="grid-area:by"><h2>Break down by</h2><div class="seg" id="by"><button data-v="all">Nothing</button><button data-v="party">Party</button><button data-v="gov">Government or opposition</button></div></div>
+      <div style="grid-area:m"><h2>Stance labels from</h2><div class="seg" id="method"></div></div>
+      <div style="grid-area:p"><h2>Parties</h2><div class="chips" id="parties"></div></div>
+    </div>
+
+    <section>
+      <div class="chart-head"><h2><span id="chart-title"></span> <details class="help"><summary aria-label="What the chart shows">?</summary><div id="chart-sub"></div></details></h2>
+        <div class="filters">
+          <div class="seg" id="measure"><button data-v="att">Climate sentences</button><button data-v="main">Climate speeches</button><button data-v="pro">Pro</button><button data-v="contra">Contra</button></div>
+          <div class="seg" id="span"><button data-v="12">12 months</button><button data-v="1">Monthly</button></div>
+        </div></div>
+      <div id="chart"></div>
+      <div class="key" id="chart-key" style="margin-top:8px"></div>
+    </section>
+
+    <div class="tabs" id="tabs" role="tablist" aria-label="Details"><button role="tab" id="t-periods" data-v="periods" aria-controls="v-periods">Periods</button><button role="tab" id="t-speeches" data-v="speeches" aria-controls="v-speeches">Speeches</button><button role="tab" id="t-keywords" data-v="keywords" aria-controls="v-keywords">Keywords</button><button role="tab" id="t-methods" data-v="methods" aria-controls="v-methods">Methods</button></div>
+
+    <section id="v-periods" role="tabpanel" aria-labelledby="t-periods">
+      <div class="chart-head"><div class="key" style="align-items:center"><span class="lab" style="--c:var(--pro)">pro climate action</span><span class="lab" style="--c:var(--neutral)">neutral</span><span class="lab" style="--c:var(--contra)">contra</span><details class="help"><summary aria-label="How to read the comparison">?</summary><div><p>Left: climate sentences as a share of all sentences. Right: climate passages by stance.</p><p>Click a bar to read its passages. Shares need at least 10 passages.</p></div></details></div>
+        <div class="seg" id="cmpmode"><button data-v="ab">Period A and B</button><button data-v="terms">All Bundestag terms</button></div></div>
+      <div class="cmp" id="cmp"></div>
+      <div class="hits" id="trust"></div>
+    </section>
+
+    <section id="v-keywords" role="tabpanel" aria-labelledby="t-keywords">
+      <div class="key">Share of the climate sentences that contain the keyword</div>
+      <div class="words" id="words"></div>
+    </section>
+
+    <section id="v-speeches" role="tabpanel" aria-labelledby="t-speeches">
+      <div class="filters">
+        <div class="find"><input type="search" id="speaker" placeholder="Search for a speaker" autocomplete="off" role="combobox" aria-label="Speaker" aria-expanded="false" aria-controls="found" aria-autocomplete="list"><ul id="found" role="listbox" aria-label="Speakers" hidden></ul></div>
+        <div class="seg" id="period"><button data-v="a">Period A</button><button data-v="b">Period B</button><button data-v="all">All years</button></div>
+        <select id="label" aria-label="Label"><option value="">any label</option><option value="pro">pro</option><option value="neutral">neutral</option><option value="contra">contra</option></select>
+        <select id="only" aria-label="Agreement"><option value="">all passages</option><option value="disagree">LLM and embeddings disagree</option><option value="gold">labelled by hand</option></select>
+        <select id="sort" aria-label="Order"><option value="">newest first</option><option value="old">oldest first</option><option value="most">most passages first</option></select>
+        <details class="help"><summary aria-label="What a passage is">?</summary><div><p>A passage is a climate sentence with up to two sentences before and after it.</p><p>Open a method to see how it got to its label.</p><p id="no-names" hidden>The labels come from models and can be wrong, so names are left out. The protocol link leads to the full debate.</p></div></details>
+        <span id="pill"></span>
+      </div>
+      <div id="person" hidden></div>
+      <div class="reader-wrap"><div class="list" id="list"></div><article id="detail"></article></div>
+    </section>
+
+    <section id="v-methods" role="tabpanel" aria-labelledby="t-methods">
+      <div class="key" style="align-items:center;margin-bottom:12px">Scores against our hand labels <details class="help"><summary aria-label="Where the scores come from">?</summary><div id="methods-note"></div></details></div>
+      <div id="methods-table"></div>
+    </section>
+  </div>
+</main>
+<script>
+const call = STATIC ? (name, params) => ANALYZER_API[name](params) : api;   // project page: files instead of the server
+const $ = id => document.getElementById(id);
+const LABELS = ["pro", "neutral", "contra"];
+const NAMES = { lexicon: "Lexicon", tfidf: "TF-IDF", embeddings: "Embeddings", llm: "LLM" };
+const MAIN = PARTY_ORDER.slice(0, 7);
+const GOV = [[1, "Government parties", "var(--s1)"], [0, "Opposition", "var(--s7)"]];
+const lab = l => `<span class="lab" style="--c:var(--${l || "axis"})">${l || "no label"}</span>`;
+const nth = n => n + (n === 21 ? "st" : n === 22 ? "nd" : n === 23 ? "rd" : "th");
+const pct = (v, d = 1) => (v * 100).toFixed(d) + " %";
+const U = new URLSearchParams(location.search);
+const st = { by: U.get("by") || "party", method: U.get("method") || "llm", measure: U.get("measure") || "att", span: 12, cmp: U.get("cmp") || "ab", own: null,
+             off: new Set((U.get("off") || "").split("|").filter(Boolean)), period: "b", label: U.get("label") || "", only: U.get("only") || "", sort: U.get("sort") || "", month: U.get("month") || "", pick: null,
+             person: +U.get("person") || null, offset: 0, id: U.get("id"), a: null, b: null };
+let C, T, people, info, months, terms, chart;
+
+// ------------------------------------------------------------ data: rows as objects, sums over a filter
+const objects = t => t.rows.map(r => Object.fromEntries(t.columns.map((c, i) => [c, r[i]])));
+const group = p => MAIN.includes(p) ? p : "others";
+const partyOn = p => !st.off.has(group(p));
+const inPeriod = (r, p) => r.month >= p.from && r.month <= p.to && (!p.lp || !r.lp || r.lp === p.lp);
+function sum(rows, keep) {
+  const s = { sentences: 0, relevant: 0, speeches: 0, main: 0, pro: 0, neutral: 0, contra: 0 };
+  for (const r of rows) {
+    if (!keep(r)) continue;
+    s.sentences += r.sentences; s.relevant += r.relevant; s.speeches += r.speeches; s.main += r.main;
+    for (const l of LABELS) s[l] += r[`${st.method}_${l}`];
+  }
+  s.n = s.pro + s.neutral + s.contra;
+  return s;
+}
+function groups() {
+  const all = { key: "all", name: "All selected", color: "var(--s1)", keep: () => true };
+  if (st.by === "party") return [all, ...[...MAIN, "others"].filter(p => !st.off.has(p)).map(p =>
+    ({ key: p, name: p === "others" ? "Others" : p, color: p === "others" ? "var(--party-other)" : partyColor(p), keep: r => group(r.party) === p }))];
+  if (st.by === "gov") return [all, ...GOV.map(([g, name, color]) => ({ key: "gov" + g, gov: g, name, color, keep: r => r.gov === g }))];
+  return [all];
+}
+
+// ------------------------------------------------------------ tabs
+const VIEWS = ["periods", "speeches", "keywords", "methods"];
+function show(v, scroll) {
+  st.view = v;
+  for (const x of VIEWS) { $("v-" + x).hidden = x !== v; $("t-" + x).setAttribute("aria-selected", x === v); $("t-" + x).tabIndex = x === v ? 0 : -1; }
+  if (scroll) $("tabs").scrollIntoView({ behavior: "smooth" });
+  save();
+}
+$("tabs").onclick = ev => { const b = ev.target.closest("button"); if (b) show(b.dataset.v); };
+$("tabs").onkeydown = ev => {
+  const d = { ArrowRight: 1, ArrowLeft: 3 }[ev.key]; if (!d) return;
+  show(VIEWS[(VIEWS.indexOf(st.view) + d) % 4]); $("t-" + st.view).focus();
+};
+
+// ------------------------------------------------------------ controls
+function seg(id, get, set) {
+  const paint = () => $(id).querySelectorAll("button").forEach(b => { const on = b.dataset.v === String(get()); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+  $(id).onclick = ev => { const b = ev.target.closest("button"); if (b) { set(b.dataset.v); paint(); } };
+  paint(); return paint;
+}
+function periodControl(el, k) {
+  const year = [...new Set(months.map(m => m.slice(0, 4)))];
+  const month = (cls, name) => `<select class="${cls}" aria-label="Period ${k.toUpperCase()} ${name}">${year.map(y => `<optgroup label="${y}">${months.filter(m => m.startsWith(y)).map(m => `<option value="${m}">${fmt.month(m)}</option>`).join("")}</optgroup>`).join("")}</select>`;
+  el.innerHTML = `<select aria-label="Period ${k.toUpperCase()}"><optgroup label="Bundestag term">${terms.map(t => `<option value="lp${t.lp}">${nth(t.lp)} term, ${t.from.slice(0, 4)} to ${t.to.slice(0, 4)}</option>`).join("")}</optgroup>
+      <optgroup label="Year">${year.map(y => `<option value="y${y}">${y}</option>`).join("")}</optgroup><option value="own">own dates</option></select>
+    <span class="dates">${month("f", "from")} to ${month("t", "to")}</span>`;
+  const [sel, f, t] = ["select", ".f", ".t"].map(q => el.querySelector(q));
+  const show = () => { const p = st[k]; sel.value = p.preset; f.value = p.from < months[0] ? months[0] : p.from; t.value = p.to > months.at(-1) ? months.at(-1) : p.to; };
+  sel.onchange = () => { st[k] = preset(sel.value) || { ...st[k], preset: "own", lp: null }; show(); refresh(); };
+  f.onchange = t.onchange = () => {
+    const [from, to] = [f.value, t.value].sort();
+    st[k] = { preset: "own", from, to }; show(); refresh();
+  };
+  show();
+}
+function preset(v) {
+  if (/^lp\d+$/.test(v)) { const t = terms.find(x => x.lp === +v.slice(2)); return t && { preset: v, ...t }; }
+  if (/^y\d{4}$/.test(v)) return { preset: v, from: v.slice(1) + "-01", to: v.slice(1) + "-12" };
+  if (/^\d{4}-\d\d_\d{4}-\d\d$/.test(v)) { const [from, to] = v.split("_"); return { preset: "own", from, to }; }
+}
+const periodName = p => p.lp ? `${nth(p.lp)} term` : p.preset[0] === "y" ? p.preset.slice(1) : `${fmt.month(p.from)} to ${fmt.month(p.to)}`;
+function drawParties() {
+  $("parties").innerHTML = [...MAIN, "others"].map(p => `<button class="chip ${st.off.has(p) ? "off" : ""}" aria-pressed="${!st.off.has(p)}" data-p="${esc(p)}" style="--c:${p === "others" ? "var(--party-other)" : partyColor(p)}"><span class="sw"></span>${p === "others" ? "Others" : esc(p)}</button>`).join("")
+    + `<button class="link small" data-p="">all</button>`;
+}
+$("parties").onclick = ev => {
+  const b = ev.target.closest("button"); if (!b) return;
+  const p = b.dataset.p;
+  if (!p) st.off.clear();
+  else if (!st.off.size) [...MAIN, "others"].forEach(x => x !== p && st.off.add(x));   // first click: only this party
+  else { st.off.has(p) ? st.off.delete(p) : st.off.add(p); if (st.off.size === MAIN.length + 1) st.off.clear(); }
+  drawParties(); refresh();
+};
+
+// ------------------------------------------------------------ chart
+const MEASURES = {
+  att: ["Climate sentences over time", "Share of all speech sentences", (s) => s.sentences >= (st.span > 1 ? 2000 : 300) ? s.relevant / s.sentences : null],
+  main: ["Climate speeches over time", "Share of speeches with climate as a main topic (at least 20 % and 2 climate sentences)", (s) => s.speeches >= (st.span > 1 ? 50 : 10) ? s.main / s.speeches : null],
+  pro: ["Pro share over time", "Share of climate passages labelled pro", (s) => s.n >= info.min_windows ? s.pro / s.n : null],
+  contra: ["Contra share over time", "Share of climate passages labelled contra", (s) => s.n >= info.min_windows ? s.contra / s.n : null],
+};
+function drawChart() {
+  const [title, sub, value] = MEASURES[st.measure], rows = C.filter(r => partyOn(r.party));
+  const stance = st.measure === "pro" || st.measure === "contra";
+  $("chart-title").textContent = title;
+  $("chart-sub").textContent = `${sub}${stance ? ` by ${NAMES[st.method]}` : ""}. ${st.span > 1 ? "Each point covers the last 12 months." : "Gaps are months without enough speeches."} Click a month to read its passages.`;
+  const gs = groups().filter(g => st.by === "all" || g.key !== "all");
+  const series = gs.map(g => {
+    const by = Map.groupBy(rows.filter(g.keep), r => r.month);
+    const m = months.map(x => sum(by.get(x) || [], () => true));
+    return { name: g.name, color: g.color, values: months.map((_, i) => m.slice(Math.max(0, i - (st.span > 1 ? 3 : 0)), i + 1).some(s => s.sentences) ? value(sum2(m.slice(Math.max(0, i - st.span + 1), i + 1))) : null) };
+  });
+  const o = { x: months, series, height: 320, yFmt: v => +(v * 100).toFixed(1) + "%", tipFmt: v => pct(v),
+              bands: ["a", "b"].map(k => ({ ...st[k], label: k.toUpperCase() })),
+              onClick: m => { st.month = m; st.pick = null; st.label = ""; $("label").value = ""; pickPerson(null); show("speeches", true); } };
+  if (chart) chart.update(o); else chart = lineChart($("chart"), o);
+  $("chart-key").innerHTML = series.length > 1 ? series.map(s => `<span class="lab" style="--c:${s.color}">${esc(s.name)}</span>`).join("") : "";
+}
+const sum2 = list => list.reduce((a, s) => { for (const k in s) a[k] = (a[k] || 0) + s[k]; return a; }, {});
+
+// ------------------------------------------------------------ comparison
+function drawCompare() {
+  const rows = C.filter(r => partyOn(r.party));
+  const ps = st.cmp === "terms" ? terms.map(t => ({ tag: nth(t.lp), p: { preset: "lp" + t.lp, ...t } })) : ["a", "b"].map(k => ({ tag: k.toUpperCase(), p: st[k], k }));
+  const gs = groups().map(g => ({ ...g, s: ps.map(({ p }) => sum(rows, r => g.keep(r) && inPeriod(r, p))) })).filter(g => g.s.some(s => s.sentences));
+  const max = Math.max(...gs.flatMap(g => g.s.map(s => s.sentences ? s.relevant / s.sentences : 0)), 1e-9);
+  const head = st.cmp === "terms" ? `Terms ${terms[0].from.slice(0, 4)}<br>to ${terms.at(-1).to.slice(0, 4)}` : ps.map(x => `${x.tag}: ${esc(periodName(x.p))}`).join("<br>");
+  $("cmp").innerHTML = `<div class="h">${head}</div><div class="h">Climate sentences<br>share of all sentences</div><div class="h">Stance by ${NAMES[st.method]}<br>share of climate passages</div>` + gs.map((g, gi) =>
+    `<div class="g">${esc(g.name)}</div><div class="c">${g.s.map((s, i) => `<div class="bar-row att"><span class="p">${ps[i].tag}</span>${s.sentences
+        ? `<span><span class="bar" style="display:block;--c:${g.color};width:${s.relevant / s.sentences / max * 100}%"></span></span><span class="num">${pct(s.relevant / s.sentences, 2)}</span>`
+        : `<span class="muted">no speeches</span><span></span>`}</div>`).join("")}</div>
+     <div class="c">${g.s.map((s, i) => `<div class="bar-row sta"><span class="p">${ps[i].tag}</span>${s.n >= info.min_windows
+        ? `<span class="stack-bar">${LABELS.filter(l => s[l]).map(l => `<button class="seg-btn ${l}" style="--c:var(--${l});flex:${s[l]}" data-g="${gi}" data-i="${i}" data-l="${l}"
+             title="${l}: ${fmt.int(s[l])} of ${fmt.int(s.n)} passages" aria-label="${esc(g.name)}, ${esc(periodName(ps[i].p))}, ${l}: ${fmt.int(s[l])} passages">${s[l] / s.n > 0.12 ? pct(s[l] / s.n, 0) : ""}</button>`).join("")}</span>
+           <span class="num">${s.contra ? `<button class="link" data-g="${gi}" data-i="${i}" data-l="contra">${pct(s.contra / s.n)} contra</button>` : "0 contra"} <span class="muted">of ${fmt.int(s.n)}</span></span>`
+        : `<span class="muted">${s.n ? `${s.n} passages, too few for shares` : "no passages"}</span><span></span>`}</div>`).join("")}</div>`).join("");
+  $("cmp").onclick = ev => {
+    const b = ev.target.closest("button[data-g]"); if (!b) return;
+    const g = gs[+b.dataset.g];
+    const x = ps[+b.dataset.i];
+    st.pick = g.key === "all" ? null : g; st.period = x.k || "own"; st.own = x.p; st.label = b.dataset.l; st.month = ""; st.only = "";
+    $("label").value = st.label; $("only").value = ""; paintPeriod(); pickPerson(null);
+    show("speeches", true);
+  };
+  const t = info.methods[st.method].test, c = t.contra;
+  $("trust").innerHTML = `<span>${NAMES[st.method]} in the test, labels that were right:</span>${LABELS.map(l => `<span class="lab" style="--c:var(--${l})">${t[l].right} of ${t[l].n}</span>`).join("")}
+    <details class="help"><summary aria-label="How far to trust the labels">?</summary><div>
+      <p>We labelled ${info.n_test} passages by hand and compared.</p>
+      <p>${c.n > c.n_afd ? `Outside the AfD only ${c.right - c.right_afd} of ${c.n - c.n_afd} contra labels were right.` : "It gave no contra label outside the AfD, so that case is untested."} Read those passages before you quote a number.</p>
+      <p>Small differences between periods can come from wrong labels.</p></div></details>`;
+}
+
+// ------------------------------------------------------------ keywords
+function drawWords() {
+  const base = ["a", "b"].map(k => sum(C, r => partyOn(r.party) && inPeriod(r, st[k])).relevant);
+  const n = {};
+  for (const r of T) if (partyOn(r.party)) ["a", "b"].forEach((k, i) => { if (inPeriod(r, st[k])) (n[r.term] ||= [0, 0])[i] += r.n; });
+  const list = Object.entries(n).map(([w, v]) => [w, v.map((x, i) => base[i] ? x / base[i] : 0)]).sort((x, y) => Math.max(...y[1]) - Math.max(...x[1])).slice(0, 14);
+  const max = Math.max(...list.flatMap(x => x[1]), 1e-9);
+  $("words").innerHTML = list.map(([w, v]) => `<div class="word"><span>${esc(w)}</span><div>${v.map((x, i) =>
+    `<div class="bar-row att"><span class="p">${"AB"[i]}</span><span><span class="bar" style="display:block;height:8px;width:${x / max * 100}%"></span></span><span class="num">${pct(x)}</span></div>`).join("")}</div></div>`).join("") || `<p class="muted">No climate sentences in these periods.</p>`;
+}
+
+// ------------------------------------------------------------ one speaker: search, all speeches as a graphic
+const plain = s => s.normalize("NFD").replace(/\p{M}/gu, "").replace(/ß/g, "ss").toLowerCase();
+const counts = ps => LABELS.map(l => [l, ps.filter(p => p.labels[st.method] === l).length]).filter(x => x[1]);
+let hits = [], cursor = 0;
+function suggest() {
+  const q = plain($("speaker").value).split(/[\s-]+/).filter(Boolean);
+  hits = q.length ? people.filter(p => q.every(w => p.words.some(n => n.startsWith(w)))).slice(0, 8) : [];
+  cursor = 0; drawFound(q.length > 0);
+}
+function drawFound(show) {
+  $("found").hidden = !show; $("speaker").setAttribute("aria-expanded", show);
+  $("found").innerHTML = hits.map((p, i) => `<li role="option" id="hit${i}" aria-selected="${i === cursor}" data-i="${i}"><span>${esc(p.name)}</span>${partyTag(p.party)}<span class="muted num">${p.first === p.last ? p.first : `${p.first} to ${p.last}`}</span></li>`).join("")
+    || `<li class="muted" style="cursor:default">No speaker with a climate passage has this name.</li>`;
+  if (show && hits.length) $("speaker").setAttribute("aria-activedescendant", "hit" + cursor); else $("speaker").removeAttribute("aria-activedescendant");
+}
+$("speaker").oninput = () => { if ($("speaker").value) suggest(); else { drawFound(false); if (st.person) pickPerson(null); } };
+$("speaker").onfocus = () => { $("speaker").select(); };
+$("speaker").onblur = () => { drawFound(false); $("speaker").value = people.find(p => p.person === st.person)?.name || ""; };
+$("speaker").onkeydown = ev => {
+  if (ev.key === "Escape") { drawFound(false); return; }
+  if ($("found").hidden || !hits.length) return;
+  if (ev.key === "ArrowDown" || ev.key === "ArrowUp") { ev.preventDefault(); cursor = (cursor + (ev.key === "ArrowDown" ? 1 : hits.length - 1)) % hits.length; drawFound(true); }
+  if (ev.key === "Enter") { ev.preventDefault(); pickPerson(hits[cursor].person); }
+};
+$("found").onmousedown = ev => { ev.preventDefault(); const li = ev.target.closest("li[data-i]"); if (li) pickPerson(hits[+li.dataset.i].person); };
+function pickPerson(id) {
+  if (id) { st.period = "all"; st.month = ""; st.pick = null; st.label = st.only = ""; $("label").value = $("only").value = ""; paintPeriod(); }
+  st.person = id; drawFound(false);
+  $("speaker").value = people.find(p => p.person === id)?.name || "";
+  loadList(true);
+}
+const range = () => st.month ? { from: st.month, to: st.month } : st.period === "all" ? {} : st[st.period];  // "own": a term picked in the comparison
+let speeches = { person: null, list: [] };
+async function drawPerson() {
+  const p = people.find(x => x.person === st.person);
+  $("person").hidden = !p; if (!p) return;
+  if (speeches.person !== p.person) {
+    const d = await call("speaker", { person: p.person });
+    if (st.person !== p.person) return;
+    speeches = { person: p.person, list: d.speeches };
+  }
+  const list = speeches.list, all = counts(list.flatMap(s => s.passages)), per = range();
+  const years = []; for (let y = +list[0].date.slice(0, 4); y <= +list.at(-1).date.slice(0, 4); y++) years.push(y);
+  const perYear = years.map(y => list.filter(s => +s.date.slice(0, 4) === y).length);
+  let w = 14; while (w > 5 && perYear.reduce((a, n) => a + 8 + Math.max(30, n * (w + 2) - 2), -8) > $("page").clientWidth) w--;
+  const h = Math.max(3, Math.min(12, Math.floor(150 / Math.max(...list.map(s => s.passages.length))) - 1));
+  const fits = (s, x) => (!per.from || s.date.slice(0, 7) >= per.from) && (!per.to || s.date.slice(0, 7) <= per.to) && (!st.label || x.labels[st.method] === st.label)
+    && (st.only !== "disagree" || x.labels.llm !== x.labels.embeddings) && (st.only !== "gold" || x.gold);
+  const about = s => `${s.date}, ${counts(s.passages).map(([l, n]) => `${n} ${l}`).join(", ")}${s.topic ? `: ${s.topic}` : ""}`;
+  const idle = "Each column is a speech, each square a climate passage. Click one to read it.";
+  $("person").innerHTML = `<div class="filters"><b style="font-size:18px">${esc(p.name)}</b>${partyTag(p.party)}<button class="link small" id="nobody">all speakers</button></div>
+    <div class="key" style="margin-top:6px"><span>${fmt.int(p.climate_speeches)} of ${fmt.int(p.speeches)} speeches mention climate</span><span>${pct(p.relevant / p.sentences)} climate sentences</span>${all.map(([l, n]) => `<span class="lab" style="--c:var(--${l})">${fmt.int(n)} ${l}</span>`).join("")}
+      <details class="help"><summary aria-label="How far to trust these labels">?</summary><div><p>Stance by ${NAMES[st.method]}, a machine label for each passage. It can be wrong, so read the passages before you say what a person stands for.</p></div></details></div>
+    <div class="years" style="--w:${w}px;--h:${h}px">${years.map(y => `<div><div class="cols">${list.map((s, i) => +s.date.slice(0, 4) === y
+      ? `<button class="sp" data-i="${i}" data-s="${esc(s.speech)}" aria-label="${esc(about(s))}">${s.passages.map(x => `<i class="${fits(s, x) ? "" : "dim"}" data-id="${esc(x.id)}" style="--c:var(--${x.labels[st.method] || "axis"})"></i>`).join("")}</button>` : "").join("")}</div><span class="y">${y}</span></div>`).join("")}</div>
+    <p class="readout" id="readout">${idle}</p>`;
+  $("nobody").onclick = () => pickPerson(null);
+  const box = $("person").querySelector(".years"), at = ev => ev.target.closest(".sp");
+  const read = ev => { const b = at(ev); $("readout").textContent = b ? about(list[+b.dataset.i]) : idle; };
+  box.addEventListener("mouseover", read); box.addEventListener("focusin", read);
+  box.onmouseleave = () => $("readout").textContent = idle;
+  box.onclick = ev => { const b = at(ev); if (b) openPassage(ev.target.dataset.id || (b.querySelector("i:not(.dim)") || b.firstElementChild).dataset.id, b.dataset.s); };
+  mark();
+}
+
+// ------------------------------------------------------------ speeches
+let token = 0, items = [];
+async function loadList(reset) {
+  const tok = ++token;
+  if (reset) { st.offset = 0; items = []; $("list").innerHTML = `<p class="muted" style="padding:0 14px">Loading …</p>`; }
+  const p = range();
+  if (reset) { save(); drawPerson().catch(e => { $("person").innerHTML = `<p class="banner err">${esc(e.message)}</p>`; }); }
+  const chosen = st.pick && st.by === "party" ? [st.pick.key] : [...MAIN, "others"].filter(x => !st.off.has(x));
+  const party = st.person || chosen.length > MAIN.length ? "" : [...new Set(C.map(r => r.party))].filter(x => chosen.includes(group(x))).join("|");
+  const what = [st.pick?.name, st.month ? fmt.month(st.month) : st.period === "own" && periodName(st.own)].filter(Boolean).join(", ");
+  $("pill").innerHTML = what ? `<span class="tag">${esc(what)}</span> <button class="link small" id="clear">clear</button>` : "";
+  if (what) $("clear").onclick = () => { st.pick = null; st.month = ""; if (st.period === "own") st.period = "all"; paintPeriod(); loadList(true); };
+  try {
+    const d = await call("passages", { method: st.method, label: st.label, only: st.only, sort: st.sort, person: st.person, party, gov: st.pick?.gov, from: p.from, to: p.to, lp: p.lp, offset: st.offset });
+    if (tok !== token) return;
+    items.push(...d.items);
+    $("list").innerHTML = `<p class="muted small" style="padding:10px 14px;margin:0" id="total">${fmt.int(d.total)} ${d.total === 1 ? "passage" : "passages"} in ${fmt.int(d.speeches)} ${d.speeches === 1 ? "speech" : "speeches"}</p>` + items.map(x =>
+      `<button class="item" data-id="${esc(x.passages[0].id)}" data-s="${esc(x.speech)}"><span class="t">${x.name ? `<b>${esc(x.name)}</b>` : ""}${partyTag(x.party)}<span class="muted num">${x.date}</span></span>
+        <span class="s">${esc(x.text)}</span><span class="m">${counts(x.passages).map(([l, n]) => `<span class="lab" style="--c:var(--${l})">${n} ${l}</span>`).join("")}</span></button>`).join("")
+      + (items.length < d.speeches ? `<div style="padding:12px 14px"><button class="btn" id="more">Load more</button></div>` : "");
+    if ($("more")) $("more").onclick = () => { st.offset = items.length; loadList(false); };
+    if (reset) { if (st.id && !st.opened) openPassage(st.id); else if (items.length) openPassage(items[0].passages[0].id, items[0].speech); else $("detail").innerHTML = `<p class="muted">No passage matches these filters.</p>`; }
+    else mark();
+  } catch (e) { $("list").innerHTML = `<p class="banner err">${esc(e.message)}</p>`; }
+}
+$("list").onclick = ev => { const b = ev.target.closest(".item"); if (b) { openPassage(b.dataset.id, b.dataset.s); if (innerWidth <= 900) $("detail").scrollIntoView({ behavior: "smooth" }); } };
+const mark = () => document.querySelectorAll(".item, .sp").forEach(i => i.classList.toggle("on", i.dataset.s === st.speech));
+
+const proba = d => `<div class="proba" role="img" aria-label="${LABELS.map(l => `${l} ${pct(d.proba[l], 0)}`).join(", ")}">${LABELS.map(l =>
+  `<span>${l}</span><span class="bar" style="--c:var(--${l});width:${d.proba[l] * 100}%"></span><span class="num">${pct(d.proba[l], 0)}</span>`).join("")}</div>`;
+const quote = w => `“${esc(w)}”`;
+
+// one line per method, visible without opening it
+const topWords = (d, sign, n) => [...d.words].filter(w => sign * w[1] > 0).sort((a, b) => sign * (b[1] - a[1]))
+  .map(w => w[0].replace(/^[^\p{L}\d]+|[^\p{L}\d]+$/gu, "")).filter((w, i, a) => w && a.indexOf(w) === i).slice(0, n);
+const SHORT = {
+  lexicon: x => { const w = x.lexicon.contra.length ? x.lexicon.contra : x.lexicon.pro; return w.length ? `found ${w.map(quote).join(", ")}` : "no word from its lists"; },
+  tfidf: x => `${pct(x.tfidf.proba[x.tfidf.label], 0)} sure, mostly from ${topWords(x.tfidf, 1, 3).map(quote).join(", ")}`,
+  embeddings: x => { const e = x.embeddings.examples.find(e => e.toward === x.embeddings.label); return `${pct(x.embeddings.proba[x.embeddings.label], 0)} sure${e ? `, close to a ${e.gold} example (${esc(e.party || "no party")}, ${e.date.slice(0, 4)})` : ""}`; },
+  llm: () => "reasoning was not saved",
+};
+const open = new Set();   // methods the reader opened stay open for the next passage
+function whyLexicon(x) {
+  const { pro, contra } = x.lexicon;
+  if (contra.length) return `<p>Contains ${contra.map(quote).join(", ")} from the contra list${pro.length ? `, and ${pro.map(quote).join(", ")} from the pro list. Contra wins` : ""}.</p>`;
+  if (pro.length) return `<p>Contains ${pro.map(quote).join(", ")} from the pro list and nothing from the contra list.</p>`;
+  return `<p>None of the ${info.methods.lexicon.markers.pro.length + info.methods.lexicon.markers.contra.length} words on its lists is in the text. Then the rule says neutral.</p>`;
+}
+function whyTfidf(x) {
+  const d = x.tfidf, max = Math.max(...d.words.map(w => Math.abs(w[1])), 1e-9);
+  return `${proba(d)}<p>Words for ${lab(d.label)} and for the runner-up ${lab(d.second)}, stronger colour means more weight.</p>
+    <p class="heat">${d.words.map(([w, s]) => `<span style="background:color-mix(in srgb, var(--${s > 0 ? d.label : d.second}) ${Math.round(Math.abs(s) / max * 60)}%, transparent)" title="${s > 0 ? d.label : d.second} ${Math.abs(s).toFixed(3)}">${esc(w)}</span>`).join(" ")}</p>
+    <p class="muted small">Learned from 100 passages, so everyday words can count as much as climate words.</p>`;
+}
+function whyEmbeddings(x) {
+  const d = x.embeddings;
+  const list = l => d.examples.filter(e => e.toward === l).map(e => `<details class="ex" style="--c:var(--${e.gold})"><summary>${e.self ? "This passage itself, labelled " : "Labelled "}${e.gold} by hand: ${esc(e.party || "no party")}, ${e.date.slice(0, 4)}, similarity ${e.similarity.toFixed(2)}</summary><p>${esc(e.text)}</p></details>`).join("") || `<p class="muted small">No example stands out.</p>`;
+  return `${proba(d)}<p>Labelled examples that pulled toward ${lab(d.label)}</p>${list(d.label)}
+    <p>and toward the runner-up ${lab(d.second)}</p>${list(d.second)}
+    <p class="muted small">Average similarity to all 100 examples: ${d.mean_similarity.toFixed(2)}. The model does not show why two passages are similar.</p>`;
+}
+function whyLlm(x) {
+  return `<p>${esc(info.methods.llm.model)} read our labelling guidelines and the passage. Only its answer was saved.</p>
+    <details><summary>Prompt</summary><pre>${esc(info.methods.llm.prompt)}</pre></details>`;
+}
+let detailToken = 0;
+async function openPassage(id, speech) {
+  const tok = ++detailToken;
+  st.id = id; st.opened = true; if (speech) { st.speech = speech; mark(); } save();
+  try {
+    const x = await call("explain", { id });
+    if (tok !== detailToken) return;
+    st.speech = x.speech; mark();
+    const votes = LABELS.map(l => [l, Object.values(x.labels).filter(v => v === l).length]).filter(v => v[1]);
+    $("detail").innerHTML = `<div class="split"><div>
+        <div class="filters">${!x.name ? "" : st.person === x.person ? `<b>${esc(x.name)}</b>` : `<button class="link" id="who" title="All speeches by ${esc(x.name)}"><b>${esc(x.name)}</b></button>`}${partyTag(x.party)}<span class="muted">${x.date}</span></div>
+        ${x.in_speech.length > 1 ? `<div class="steps"><span class="muted">Passages in this speech</span>${x.in_speech.map((p, i) =>
+          `<button data-id="${esc(p.id)}" class="${p.id === x.id ? "on" : ""}" ${p.id === x.id ? 'aria-current="true"' : ""} style="--c:var(--${p.labels[st.method] || "axis"})" aria-label="Passage ${i + 1}, ${p.labels[st.method] || "no label"}">${i + 1}</button>`).join("")}</div>` : ""}
+        <p class="passage">${x.sentences.map(s => s.relevant ? `<mark>${esc(s.text)}</mark>` : esc(s.text)).join(" ")}</p>
+        <div class="small muted"><a href="${esc(x.pdf)}" target="_blank" rel="noopener">Protocol ${x.lp}/${x.session} (PDF)</a>${STATIC ? "" : `, <a href="explorer.html?speech=${encodeURIComponent(x.speech)}&seq=${x.seq}#speeches">full speech</a>`}
+          <details class="help"><summary aria-label="Why this passage is here">?</summary><div>The marked sentence is a climate sentence because of ${x.matched.map(quote).join(", ")}.</div></details></div>
+      </div><div>
+        <div class="filters" style="gap:4px 16px;margin-bottom:12px">${votes.length === 1 ? `All methods say ${lab(votes[0][0])}` : votes.map(([l, n]) => `<span>${n} × ${lab(l)}</span>`).join("")}${x.gold ? ` <span><span class="muted">By hand:</span> ${lab(x.gold)}</span>${x.split === "train" ? ` <span class="muted small">(training example)</span>` : ""}` : ""}</div>
+        ${[["lexicon", whyLexicon], ["tfidf", whyTfidf], ["embeddings", whyEmbeddings], ["llm", whyLlm]].map(([m, why]) =>
+          `<details class="why" data-m="${m}" ${open.has(m) ? "open" : ""}><summary><b>${NAMES[m]}</b>${lab(x.labels[m])}<span class="r">${SHORT[m](x)}</span></summary><div>${why(x)}</div></details>`).join("")}
+      </div></div>`;
+    if ($("who")) $("who").onclick = () => pickPerson(x.person);
+    $("detail").querySelectorAll(".steps button").forEach(b => b.onclick = () => openPassage(b.dataset.id, x.speech));
+    $("detail").querySelectorAll(".why").forEach(d => d.ontoggle = () => d.open ? open.add(d.dataset.m) : open.delete(d.dataset.m));
+  } catch (e) { $("detail").innerHTML = `<p class="banner err">${esc(e.message)}</p>`; }
+}
+
+// ------------------------------------------------------------ methods
+function drawMethods() {
+  const how = {
+    lexicon: "Two short word lists. A contra word wins, then a pro word, otherwise neutral.",
+    tfidf: `Weights for ${fmt.int(info.methods.tfidf.features)} words, word pairs and letter groups, learned from 100 passages labelled by hand.`,
+    embeddings: `${esc(info.methods.embeddings.model)} turns each passage into numbers for its meaning. A classifier learned from the same 100 passages.`,
+    llm: `${esc(info.methods.llm.model)} gets our labelling guidelines and the passage. No training examples.`,
+  };
+  const why = { lexicon: "yes, by words", tfidf: "yes, by word weights", embeddings: "partly, by examples", llm: "no, only prompt and answer" };
+  $("methods-note").innerHTML = Object.keys(NAMES).map(m => `<p><b>${NAMES[m]}.</b> ${how[m]}</p>`).join("") + `<p>Scores: ${info.n_test} test passages labelled by hand, ${info.n_test_contra} of them contra (${info.n_test_contra_afd} from the AfD), so the contra numbers are rough.</p>`;
+  $("methods-table").innerHTML = `<div class="tbl-wrap"><table><thead><tr><th>Method</th><th>Traceable</th><th>Macro-F1 (95 % interval)</th><th>Contra labels right</th><th>Outside the AfD</th></tr></thead><tbody>${
+    Object.keys(NAMES).map(m => { const i = info.methods[m], c = i.test.contra; return `<tr><td>${NAMES[m]}</td><td>${why[m]}</td><td class="num">${i.macro[0].toFixed(2)} (${i.macro[1].toFixed(2)} to ${i.macro[2].toFixed(2)})</td><td class="num">${c.right} of ${c.n}</td><td class="num">${c.n > c.n_afd ? `${c.right - c.right_afd} of ${c.n - c.n_afd}` : "none given"}</td></tr>`; }).join("")}</tbody></table></div>`;
+}
+
+// ------------------------------------------------------------ help panels: one at a time, close on click outside or Escape
+document.addEventListener("click", ev => document.querySelectorAll(".help[open]").forEach(h => h.contains(ev.target) || h.removeAttribute("open")));
+document.addEventListener("keydown", ev => { if (ev.key === "Escape") document.querySelectorAll(".help[open]").forEach(h => { h.removeAttribute("open"); h.firstElementChild.focus(); }); });
+document.addEventListener("toggle", ev => {   // keep the panel inside the window
+  if (!ev.target.matches?.(".help") || !ev.target.open) return;
+  const box = ev.target.lastElementChild; box.style.left = "0px";
+  const over = box.getBoundingClientRect().right - document.documentElement.clientWidth + 16;
+  if (over > 0) box.style.left = -over + "px";
+}, true);
+
+// ------------------------------------------------------------ start
+function save() {
+  const q = new URLSearchParams({ a: st.a.preset === "own" ? `${st.a.from}_${st.a.to}` : st.a.preset, b: st.b.preset === "own" ? `${st.b.from}_${st.b.to}` : st.b.preset,
+                                  by: st.by, method: st.method, measure: st.measure, cmp: st.cmp, view: st.view });
+  if (st.off.size) q.set("off", [...st.off].join("|"));
+  q.set("period", st.period === "own" ? st.own.preset : st.period);
+  for (const k of ["label", "only", "sort", "month", "person", "id"]) if (st[k]) q.set(k, st[k]);
+  if (st.pick) q.set("group", st.pick.key);
+  history.replaceState(null, "", "?" + q);
+}
+function refresh() { st.pick = null; st.month = ""; if (st.period === "own") { st.period = "b"; paintPeriod(); } drawChart(); drawCompare(); drawWords(); loadList(true); save(); }
+let paintPeriod;
+(async () => {
+  try {
+    const d = await call("analyzer", {}, () => $("status").innerHTML = `<div class="banner" style="margin-top:16px">Loading speeches and methods on the server. The first start takes a minute …</div>`);
+    $("status").innerHTML = "";
+    C = objects(d.counts); T = objects(d.terms); info = d.info;
+    people = objects(d.speakers).map(p => ({ ...p, words: plain(p.name).split(/[\s-]+/) }));
+    if (!people.some(p => p.person === st.person)) st.person = null;
+    $("speaker").value = people.find(p => p.person === st.person)?.name || "";
+    const seen = [...new Set(C.map(r => r.month))].sort();
+    months = [];
+    for (let [y, m] = seen[0].split("-").map(Number); ; m === 12 ? (y++, m = 1) : m++) { const k = `${y}-${String(m).padStart(2, "0")}`; months.push(k); if (k >= seen.at(-1)) break; }
+    terms = [...new Set(C.map(r => r.lp))].sort((a, b) => a - b).map(lp => { const ms = C.filter(r => r.lp === lp).map(r => r.month).sort(); return { lp, from: ms[0], to: ms.at(-1) }; });
+    st.a = preset(U.get("a") || "") || preset("lp19"); st.b = preset(U.get("b") || "") || preset("lp" + terms.at(-1).lp);
+    const per = U.get("period");
+    if (["a", "b", "all"].includes(per)) st.period = per; else if (st.own = preset(per || "")) st.period = "own";
+    st.pick = groups().find(g => g.key === U.get("group") && g.key !== "all") || null;
+    for (const k of ["label", "only", "sort"]) { $(k).value = st[k]; st[k] = $(k).value; }
+    if (!NAMES[st.method]) st.method = "llm";
+    if (!MEASURES[st.measure]) st.measure = "att";
+    $("method").innerHTML = Object.entries(NAMES).map(([m, n]) => `<button data-v="${m}">${n}</button>`).join("");
+    $("page").hidden = false;
+    if (STATIC) { document.querySelector(".find").hidden = true; $("no-names").hidden = false; }
+    periodControl($("pa"), "a"); periodControl($("pb"), "b"); drawParties();
+    seg("by", () => st.by, v => { st.by = v; refresh(); });
+    seg("method", () => st.method, v => { st.method = v; refresh(); });
+    if (st.cmp !== "terms") st.cmp = "ab";
+    seg("cmpmode", () => st.cmp, v => { st.cmp = v; drawCompare(); save(); });
+    seg("measure", () => st.measure, v => { st.measure = v; drawChart(); save(); });
+    seg("span", () => st.span, v => { st.span = +v; drawChart(); });
+    paintPeriod = seg("period", () => st.period, v => { st.period = v; st.month = ""; loadList(true); });
+    $("label").onchange = () => { st.label = $("label").value; loadList(true); };
+    $("sort").onchange = () => { st.sort = $("sort").value; loadList(true); };
+    $("only").onchange = () => { st.only = $("only").value; loadList(true); };
+    drawMethods(); drawChart(); drawCompare(); drawWords(); loadList(true); show(VIEWS.includes(U.get("view")) ? U.get("view") : "periods");
+  } catch (e) { $("status").innerHTML = `<div class="banner err">${esc(e.message)}</div>`; }
+})();
+</script>
+</body>
+</html>

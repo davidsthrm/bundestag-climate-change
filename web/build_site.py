@@ -2,7 +2,8 @@
 
 The pages in web/static/ switch to static mode (const SITE in common.js), repository files are copied
 next to them (the SERVABLE list of web/server.py without annotation/), and the server API answers that
-pages need are written as api/<name>.json. The speech explorer needs data/, the slides are for the talk and
+pages need are written as api/<name>.json. The speech analyzer reads the files in
+web/analyzer_data/. The speech explorer needs data/, the slides are for the talk and
 the hub shows the local pipeline; these three stay local.
 
 Run from the repository root, after `npm run build` in viz/:
@@ -31,7 +32,7 @@ import server  # noqa: E402  (ROOT, SERVABLE, api_results, api_slides; importing
 ROOT = server.ROOT
 LOCAL_ONLY_PAGES = {"explorer.html", "slides.html", "hub.html"}  # speech texts need data/interim; the talk stays off
 # the page; the hub (pipeline status) is a working tool, the public start page is index.html
-LOCAL_ONLY_FILES = ("annotation/", "slides/")  # speech sentences (the page shows aggregates only); the talk
+LOCAL_ONLY_FILES = ("annotation/", "slides/")  # working files of the annotation; the talk
 MARKER = ".site-build"                        # --out is only wiped if it holds this file
 
 
@@ -65,7 +66,7 @@ def check(out: Path, files: list[str]) -> None:
                 problems.append(f"{f}: EM-DAT event rows (licence forbids redistribution)")
             if "text" in header:
                 problems.append(f"{f}: has a text column")
-    for page in ["index.html", "board.html", "results.html", "viz/index.html"]:
+    for page in ["index.html", "board.html", "results.html", "analyzer.html", "analyzer/index.json.gz", "viz/index.html"]:
         if not (out / page).exists():
             problems.append(f"{page}: missing")
     problems += [f"{p}: local-only page" for p in LOCAL_ONLY_PAGES if (out / p).exists()]
@@ -96,6 +97,8 @@ def main() -> None:
     if n != 1:
         sys.exit("common.js: line 'const SITE = null;' not found exactly once")
     js.write_text(text, encoding="utf-8")
+
+    shutil.copytree(WEB / "analyzer_data", out / "analyzer")  # passages without speaker names (server.py --export)
 
     files = repo_files()
     for f in files:
