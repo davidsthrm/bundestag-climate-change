@@ -1,6 +1,9 @@
-"""Local project hub: slides, results, issue board and a speech explorer.
+"""Local project hub: slides, results, issue board, speech explorer and speech analyzer.
 
 Run from the repository root:  python web/server.py   (then open http://localhost:8000)
+In a git worktree without data/:  python web/server.py --data /path/to/main-checkout/data
+Check the speech analyzer against the pipeline tables and exit:  python web/server.py --check
+Write the analyzer files for the project page (web/analyzer_data/):  python web/server.py --export
 
 Reads the pipeline outputs in data/ and results/ (never writes there). On first start it
 writes a cache of the sentence texts with small row groups to web/.cache/ (gitignored), so a
@@ -27,12 +30,11 @@ import pyarrow.parquet as pq
 ROOT = Path(__file__).resolve().parent.parent
 STATIC = Path(__file__).resolve().parent / "static"
 CACHE = Path(__file__).resolve().parent / ".cache"
-SENTENCES = ROOT / "data/interim/sentences_relevant.parquet"
-PROCESSED = ROOT / "data/processed"
+DATA = ROOT / "data"  # --data sets another folder
 RG = 65536  # rows per row group in the text cache (smaller groups made the full-text scan ~15x slower)
 
 META_COLS = ["speech_id", "date", "month", "lp", "sessionno", "agenda_type", "topic", "role",
-             "name", "party", "party_in_government", "speech_n", "speech_hits", "speech_share",
+             "speaker_id", "name", "party", "party_in_government", "speech_n", "speech_hits", "speech_share",
              "main_topic"]
 TEXT_COLS = ["seq_no", "text", "relevant", "energy", "sceptic", "matched"]
 # files that may be served raw (read-only)
@@ -58,8 +60,9 @@ class Corpus:
 
     def load(self) -> None:
         try:
-            if not SENTENCES.exists():
-                raise FileNotFoundError(f"{SENTENCES.relative_to(ROOT)} missing: run src/02_relevance.py")
+            self.source = DATA / "interim/sentences_relevant.parquet"
+            if not self.source.exists():
+                raise FileNotFoundError(f"{self.source} missing: run src/02_relevance.py")
             self._load_meta()
             self._build_cache()
             self.ready = True
@@ -70,7 +73,7 @@ class Corpus:
 
     def _load_meta(self) -> None:
         log("reading speech metadata ...")
-        f = pq.ParquetFile(SENTENCES)
+        f = pq.ParquetFile(self.source)
         firsts, month_rows, offset = [], [], 0
         prev_id = None
         for i in range(f.num_row_groups):
@@ -116,18 +119,18 @@ class Corpus:
         df = tot.copy()
         months = pd.period_range(df["month"].min(), df["month"].max(), freq="M").astype(str)
         df = pd.DataFrame({"month": months}).merge(df, on="month", how="left")
-        temp = PROCESSED / "temperature_monthly.csv"
+        temp = DATA / "processed" / "temperature_monthly.csv"
         if temp.exists():
             df = df.merge(pd.read_csv(temp), on="month", how="left")
-        trends = PROCESSED / "trends_monthly.csv"
+        trends = DATA / "processed" / "trends_monthly.csv"
         if trends.exists():
             tr = pd.read_csv(trends).pivot(index="month", columns="term", values="index")
             tr.columns = [f"trends_{c}" for c in tr.columns]
             df = df.merge(tr.reset_index(), on="month", how="left")
-        dis = PROCESSED / "disasters_monthly.csv"
+        dis = DATA / "processed" / "disasters_monthly.csv"
         if dis.exists():
             df = df.merge(pd.read_csv(dis), on="month", how="left")
-        heat = PROCESSED / "heat_mortality_monthly.csv"
+        heat = DATA / "processed" / "heat_mortality_monthly.csv"
         if heat.exists():
             df = df.merge(pd.read_csv(heat), on="month", how="left")
         df["share"] = df["relevant"] / df["sentences"]
@@ -138,10 +141,10 @@ class Corpus:
     def _build_cache(self) -> None:
         CACHE.mkdir(exist_ok=True)
         stamp = CACHE / "texts.source"
-        src_id = f"{SENTENCES.stat().st_size}:{SENTENCES.stat().st_mtime_ns}:{RG}"
+        src_id = f"{self.source.stat().st_size}:{self.source.stat().st_mtime_ns}:{RG}"
         if not (self.cache_file.exists() and stamp.exists() and stamp.read_text() == src_id):
             log("writing text cache (first start only, ~1 min) ...")
-            f = pq.ParquetFile(SENTENCES)
+            f = pq.ParquetFile(self.source)
             tmp = self.cache_file.with_suffix(".tmp")
             with pq.ParquetWriter(tmp, f.schema_arrow.empty_table().select(TEXT_COLS).schema,
                                   compression="zstd") as w:
@@ -168,6 +171,36 @@ class Corpus:
 
 
 CORPUS = Corpus()
+
+
+class AnalyzerState:
+    """The speech analyzer (web/analyzer.py), loaded after the corpus. Imported here and not at the top:
+    build_site.py imports this module on GitHub, where scikit-learn is not installed."""
+    ready = False
+    error: str | None = None
+    api = None
+
+    def load(self) -> None:
+        if CORPUS.error:
+            self.error = CORPUS.error
+            return
+        try:
+            log("loading the speech analyzer ...")
+            from analyzer import Analyzer
+            self.api = Analyzer(CORPUS, DATA)
+            self.ready = True
+            log("speech analyzer ready")
+        except Exception as e:
+            self.error = f"{type(e).__name__}: {e}"
+            log("speech analyzer failed: " + self.error)
+
+
+ANALYZER = AnalyzerState()
+
+
+def load_all() -> None:
+    CORPUS.load()
+    ANALYZER.load()
 
 
 # ---------------------------------------------------------------- API helpers
@@ -394,8 +427,12 @@ def safe_path(rel: str) -> Path | None:
 
 API = {"overview": api_overview, "monthly": api_monthly, "speeches": api_speeches,
        "speech": api_speech, "search": api_search, "results": api_results, "csv": api_csv,
-       "slides": api_slides, "board": api_board}
-NEEDS_CORPUS = {"monthly", "speeches", "speech", "search"}
+       "slides": api_slides, "board": api_board,
+       "analyzer": lambda q: ANALYZER.api.api_counts(q), "passages": lambda q: ANALYZER.api.api_passages(q),
+       "explain": lambda q: ANALYZER.api.api_explain(q),
+       "speaker": lambda q: ANALYZER.api.api_speaker(q)}
+NEEDS = {**dict.fromkeys(["monthly", "speeches", "speech", "search"], CORPUS),
+         **dict.fromkeys(["analyzer", "passages", "explain", "speaker"], ANALYZER)}
 
 
 # ---------------------------------------------------------------- HTTP
@@ -422,8 +459,9 @@ class Handler(SimpleHTTPRequestHandler):
             name = u.path[5:]
             if name not in API:
                 return self.send_json({"error": "unknown endpoint"}, 404)
-            if name in NEEDS_CORPUS and not CORPUS.ready:
-                return self.send_json({"error": CORPUS.error or "loading", "loading": CORPUS.error is None}, 503)
+            need = NEEDS.get(name)
+            if need and not need.ready:
+                return self.send_json({"error": need.error or "loading", "loading": need.error is None}, 503)
             try:
                 return self.send_json(API[name](q))
             except Exception as e:
@@ -452,11 +490,24 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 def main() -> None:
+    global DATA
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--port", type=int, default=8000)
     ap.add_argument("--host", default="127.0.0.1")
+    ap.add_argument("--data", type=Path, default=DATA, help="data folder (read only)")
+    ap.add_argument("--check", action="store_true", help="check the speech analyzer and exit")
+    ap.add_argument("--export", action="store_true", help="write web/analyzer_data/ for the project page and exit")
     a = ap.parse_args()
-    threading.Thread(target=CORPUS.load, daemon=True).start()
+    DATA = a.data.resolve()
+    if a.check or a.export:
+        load_all()
+        if ANALYZER.error:
+            raise SystemExit(ANALYZER.error)
+        if a.export:
+            ANALYZER.api.export()
+        from analyzer import selfcheck
+        return selfcheck(ANALYZER.api)
+    threading.Thread(target=load_all, daemon=True).start()
     srv = ThreadingHTTPServer((a.host, a.port), Handler)
     log(f"serving on http://{a.host}:{a.port}  (Ctrl+C to stop)")
     try:

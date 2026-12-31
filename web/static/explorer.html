@@ -265,7 +265,7 @@ async function openSpeech(id, seq) {
     $("q").oninput = () => { clearTimeout(t); t = setTimeout(() => loadList(true), state.mode === "search" ? 500 : 250); };
     ["party", "from", "to", "climate", "gov", "sort"].forEach(id => $(id).onchange = () => loadList(true));
     await loadList(true);
-    if (state.current) openSpeech(state.current);
+    if (state.current) openSpeech(state.current, P.get("seq"));
     if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
   } catch (e) { $("status").innerHTML = `<div class="banner err">${esc(e.message)}</div>`; }
 })();

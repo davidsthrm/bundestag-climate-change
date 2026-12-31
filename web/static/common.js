@@ -14,6 +14,7 @@ const PAGES = [
   [VIZ_URL, "Climate explorer"],
   ["results.html", "Results"],
   ["board.html", "Board"],
+  ["analyzer.html", "Speech analyzer"],
   ...(STATIC ? [] : [["hub.html", "Hub"], ["explorer.html", "Data & speeches"], ["slides.html", "Slides"]]),
 ];
 
@@ -130,7 +131,7 @@ function rolling(values, w = 12) {
 
 // ---------------------------------------------------------------- line chart
 // lineChart(el, {x: [months], series: [{name, values, color, width, dash}], yFmt, height,
-//               onClick(month), group}) -> {update(opts)}
+//               onClick(month), group, bands: [{from, to, label}]}) -> {update(opts)}
 const chartGroups = {};
 function lineChart(el, opts) {
   el.classList.add("chart");
@@ -170,6 +171,12 @@ function lineChart(el, opts) {
     svg.setAttribute("height", h);
     const yf = o.yFmt || (v => v);
     let s = "";
+    for (const b of o.bands || []) {   // shaded periods, months inclusive
+      const a = x.findIndex(m => m >= b.from), z = x.findLastIndex(m => m <= b.to);
+      if (a < 0 || z < a) continue;
+      s += `<rect x="${xs(a)}" y="${pad.t}" width="${Math.max(xs(z) - xs(a), 2)}" height="${h - pad.t - pad.b}" fill="var(--accent-wash)"/>
+            <text x="${xs(a) + 5}" y="${pad.t + 14}" font-size="12" font-weight="600" fill="var(--ink-2)">${esc(b.label)}</text>`;
+    }
     for (const v of yt) {
       s += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--grid)" stroke-width="1"/>`;
       s += `<g class="tick"><text x="${pad.l - 6}" y="${ys(v) + 4}" text-anchor="end">${yf(v)}</text></g>`;

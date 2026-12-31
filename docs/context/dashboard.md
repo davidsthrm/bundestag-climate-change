@@ -12,10 +12,37 @@ not the deployment chapter (see [decisions.md](decisions.md)).
 | Board | `gh` CLI on the server, shows GitHub usernames | GitHub REST API from the browser, no usernames, 60 requests per hour per IP |
 | Climate explorer (`viz/`) | `npm run dev` in `viz/` | `/viz/` |
 | Speech explorer (`explorer.html`) | yes (needs `data/interim/`) | no |
+| Speech analyzer (`analyzer.html`, #23) | yes (needs `data/interim/` and `data/processed/predictions/`) | yes, from `web/analyzer_data/`, without speaker names and speaker search |
 | Pipeline file status, `annotation/` files | yes | no |
 
 `const SITE = null;` in `web/static/common.js` switches the pages: `web/build_site.py` replaces it
 with the repo and commit, which turns on static mode.
+
+## Speech analyzer (#23)
+`web/static/analyzer.html` with `web/analyzer.py`: climate attention and stance for two periods or all Bundestag
+terms, by party or government / opposition, with the passages behind every bar. The labels come from the
+prediction files of all four methods. For each passage the page shows how each method decided:
+
+| Method | Explanation | Exact? |
+|---|---|---|
+| Lexicon | marker words found in the text | yes |
+| TF-IDF | weight of every word in the margin between the label and the second-best label | yes, the weights add up to the margin |
+| Embeddings | the train windows that pull most toward each label (the classifier is a weighted sum of the similarities to the 100 train windows) | up to solver tolerance |
+| LLM | prompt and answer | no, the reasoning was not stored |
+
+The speaker search shows all climate speeches of one person as columns (one square per passage, coloured by stance).
+`persons()` in `web/analyzer.py` decides who is one person, because `speaker_id` is empty, doubled or shared in a few cases.
+The speaker search is local only: the project page shows party and date, but no names next to a machine label.
+
+On the project page there is no server. `web/static/analyzer_static.js` filters in the browser and reads
+`web/analyzer_data/`: an index and one compressed file per month with the passages and explanations.
+After a change to speeches, predictions or explanations, write these files again with
+`python web/server.py --export` (about 3 minutes) and commit them.
+
+TF-IDF and embeddings are refit at server start with the functions of `src/03b` and `src/03c`; needs scikit-learn.
+`python web/server.py --check` compares the counts with `10_stance_shares.csv` and 500 explanations with the stored labels.
+It also fails when the index in `web/analyzer_data/` no longer matches the data.
+In a git worktree without `data/`: `python web/server.py --data <main checkout>/data`.
 
 ## Style
 Page chrome (font, background, text colours, top bar, footer) follows the portfolio style of one of the
